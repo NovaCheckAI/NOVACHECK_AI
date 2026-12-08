@@ -1,0 +1,54 @@
+Phase 1: Data Aggregation & Quality Assurance (Version 1)
+This foundational version improves data accessibility and standardizes regional test tracking while establishing the
+core datasets for machine learning.
+• Patient Onboarding: The application runs exclusively on an NPO-supplied mobile device. It automatically
+generates a unique, anonymous patient cryptographic code. The clinician notes this code on the physical
+laboratory report; no Personal Identifiable Information (PII) is entered.
+• Test Input (Standard Workflow Entry): The clinician manually selects the test type (Single or Multiplex) and
+the specific STI panel from a structured dropdown menu. Note: This input step remains identical across all
+upcoming versions until Phase 3.
+• Image Verification & AI Calibration: The clinician enters their manual interpretation of the test result and
+captures a photograph of the cassette. Every picture taken is transferred securely to volatile memory
+buffers, where it is utilized for continuous AI machine learning, refinement, and calibration of line-density
+models.
+• Completion: Once the picture uploads successfully, a printable summary is generated for clinic records, and
+the app automatically closes to secure the terminal.
+• Analytics & Reporting:
+o Data is completely anonymized and standardized for research applications.
+o Real-time analytical dashboards categorize data by geographic area, prevalence, outbreaks,
+hotspots, and temporal trends.
+• Regulatory & Pilot Strategy: Version 1 functions purely as an administrative data aggregation tool.
+Consequently, it requires no specialist medical device approval from SAHPRA. The NPO intends to use this
+initial version to initiate immediate clinical pilot trials once we have secured partnership interest from the
+South African Medical Research Council (SAMRC) or the Africa Health Research Institute (AHRI).
+Phase 2: AI-Assisted Verification (Version 2 Series)
+This phase introduces active AI analysis to verify manual clinician inputs and systematically mitigate human error.
+• Workflow Note: The initial setup remains unchanged. The clinician must still manually select the
+single/multiplex kit type and the STIs being tested.
+• Version 2.0 (AI Double-Check): The clinician places the test kit into a designated, custom-manufactured
+device holder and enters the result manually. The AI scans the cassette lines (Test and Control) to verify the
+entry. It is calibrated to detect faint lines that might be missed due to poor ambient lighting or eyesight. If a
+discrepancy is found, a "false result / mismatch" summary is generated, and immediate retesting is
+recommended.
+• Version 2.1 (Prescription Logging): Retains all features of V2.0 and introduces a mandatory dropdown menu
+at the end of the workflow for the clinician to log the prescribed medication.
+Phase 3: Automated AI Diagnostics & Clinical Decision Support
+This phase introduces autonomous AI reading and evidence-based treatment recommendations, transitioning the
+software into a Class B/C Software as a Medical Device (SaMD).
+• Version 2.2 (AI-Led Interpretation & Auto-Identification):
+o Workflow Update: The clinician no longer needs to manually select the STI types or read the lines.
+o Text Recognition: The AI autonomously uses integrated text-identification software (OCR) to
+recognize and correlate the relevant text printed on the test panel (e.g., automatically identifying TV
+for Trichomonas Vaginalis, BV for Bacterial Vaginosis, CA for Candida Albicans, or NG for Neisseria
+Gonorrhoeae).
+o Autonomous Reading: The AI analyzes the test and control lines to determine positive, negative, or
+invalid results, then generates the summary. The clinician manually logs the prescribed medication
+from a dropdown menu at the end.
+• Version 2.3 (Automated, Protocol-Driven Recommendations): Retains the autonomous diagnostics of V2.2
+and automatically generates antibiotic and medication recommendations based on the detected infection.
+o Clinical Protocol Integration: All treatment recommendations are driven by standard worldwide
+guidelines and gazetted local clinical protocols pre-programmed into the backend.
+o Co-infection Modeling: The AI factors in overlapping co-infections to suggest relevant broadspectrum
+treatments based on official protocols.
+o Decision Support Constraint: This serves purely as a clinical decision support tool; clinician oversight
+is mandatory, and the clinician remains the final clinical authority.

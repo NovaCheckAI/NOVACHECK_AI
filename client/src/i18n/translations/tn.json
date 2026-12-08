@@ -1,0 +1,226 @@
+{
+  "app": {
+    "title": "NOVACHECK AI",
+    "tagline": "Leka. Itse. Alafa.",
+    "loading": "E a tsenya..."
+  },
+  "navigation": {
+    "back": "Kwa morago",
+    "continue": "Tswelela",
+    "next": "Latelang",
+    "finish": "Fedisa",
+    "home": "Legae"
+  },
+  "welcome": {
+    "title": "Re go amogela kwa NOVACHECK AI",
+    "subtitle": "Mogwera wa gago yo o ikanyegang mo ditlhotsweng tsa boitekanelo jwa thobalano",
+    "description": "Ditlhohisiso tse di feletseng tsa STI le diphumela tse di bonako, tse di nepagetseng le go romelwa ga moriana kwa kemiseng ya gago e e kgetshilweng.",
+    "features": {
+      "comprehensive": "Ditlhohisiso tse di feletseng tsa STI",
+      "comprehensive_desc": "Tlhohisisa marang a 10 a a farologaneng ka bonnepo jwa tsa kalafi",
+      "fast": "Diphumela tsa Motsotso o o 30",
+      "fast_desc": "Bone diphumela tsa gago le moriana mo go motsotso o o 30",
+      "convenient": "Go romelwa ga Kemise",
+      "convenient_desc": "Tsaya moriana wa gago kwa kemiseng epe fela ya badirammogo mo nageng yotlhe"
+    },
+    "start_button": "Simolola Tlhohisiso & Dira eScript",
+    "privacy_notice": "Tshedimosetso ya gago ya boitekanelo e a sirelelega thata"
+  },
+  "personal_details": {
+    "title": "Tshedimosetso ya Motho",
+    "step": "Dintlha tsa Motho",
+    "basic_info": "Tshedimosetso ya Motheo",
+    "first_name": "Leina la Ntlha",
+    "last_name": "Sefane",
+    "date_of_birth": "Letsatsi la Matsalo",
+    "phone_number": "Nomoro ya Mogala",
+    "email": "Aterese ya Lengwalo la Elektroniki",
+    "gender": "Bong",
+    "gender_options": {
+      "male": "Monna",
+      "female": "Mosadi",
+      "other": "Sengwe"
+    },
+    "medical_history": "Histori ya Kalafi",
+    "chronic_conditions": "A o na le ope wa malwetse a a lelelang a boitekanelo?",
+    "chronic_conditions_desc": "(Tshwaya otlhe o o go amangtshang)",
+    "conditions": {
+      "diabetes": "Bolwetse jwa sukiri (sukiri e kgolo mo maleng)",
+      "hypertension": "Kgatello e kgolo ya madi",
+      "heart_disease": "Mathata a pelo",
+      "kidney_disease": "Mathata a ditshwene",
+      "liver_disease": "Mathata a sebete",
+      "hiv": "HIV e e molemo",
+      "cancer": "Kankere (mofuta mongwe le mongwe)",
+      "autoimmune": "Mathata a thulaganyo ya go itshireletsa"
+    },
+    "current_medications": "A o dirisa ope wa mefuta ye e latelang ya dihlare jaanong?",
+    "medications": {
+      "blood_thinners": "Dihlare tsa go omelosa madi",
+      "immunosuppressants": "Dihlare tsa thulaganyo ya go itshireletsa",
+      "antibiotics": "Di-antibiotics",
+      "art": "Kalafi ya HIV (ARV/ART)",
+      "diabetes_meds": "Dihlare tsa bolwetse jwa sukiri",
+      "heart_meds": "Dihlare tsa pelo",
+      "other_chronic": "Dihlare dingwe tsa nako e telele"
+    },
+    "allergies": "A o na le di-allergies mo go ope wa dihlare tseno?",
+    "allergy_types": {
+      "penicillin": "Penicillin",
+      "sulfa": "Dihlare tsa Sulfa",
+      "tetracycline": "Tetracycline",
+      "fluoroquinolones": "Di-antibiotics tsa Fluoroquinolone",
+      "macrolides": "Di-antibiotics tsa Macrolide",
+      "other": "Di-allergies dingwe tsa dihlare"
+    },
+    "pregnancy_section": "Ya Basadi Fela",
+    "pregnancy": "A o imaitse jaanong?",
+    "breastfeeding": "A o anyesa jaanong?",
+    "consent": "Ke a dumela go tlhohisiso ya kalafi le kalafi",
+    "privacy_consent": "Ke a dumela mo pholising ya sephiri le melawana ya tirelo"
+  },
+  "test_selection": {
+    "title": "Tlhopha Diphaene tsa Ditlhohisiso",
+    "step": "Tlhopha Ditlhohisiso Tsa Gago",
+    "description": "Tlhopha diphaene tsa ditlhohisiso tse o batlang go di fedisa. O ka dira e le nngwe kgotsa tse pedi.",
+    "panel1": {
+      "title": "STD Blood Panel 1",
+      "description": "Ditlhohisiso tse 6 tse di feletseng tsa STI go tswa mo genital swab",
+      "pathogens": ["Gonorrhea", "Gardnerella", "Trichomonas", "Candidiasis", "Chlamydia", "Mycoplasma"]
+    },
+    "panel2": {
+      "title": "STD Blood Panel 2",
+      "description": "Ditlhohisiso tse 4 tsa marang a a fetiswang ke madi",
+      "pathogens": ["HSV1 (Herpes 1)", "HSV2 (Herpes 2)", "HIV", "Syphilis"]
+    },
+    "select_all": "Tlhopha Ditlhohisiso Tsotlhe",
+    "continue_button": "Tswelela ka Ditlhohisiso Tse Di Tlhophilweng"
+  },
+  "std_test": {
+    "title": "Diphumela tsa STD Blood Panel 1",
+    "step": "Kwala Diphumela tsa STD Blood Panel 1",
+    "upload_title": "Tsenya Setshwantsho sa Strip ya Tlhohisiso",
+    "upload_desc": "Tsaya setshwantsho se se utlwahalang sa strip ya gago ya tlhohisiso ya STD se se bontshang difensetere tsotlhe tsa diphumela",
+    "results_title": "Kwala Diphumela Tsa Gago tsa Tlhohisiso",
+    "results_desc": "Leba fensetere nngwe le nngwe ya tlhohisiso mme o tlhophe phumela e o e bonang",
+    "pathogens": {
+      "gonorrhea": {
+        "name": "Gonorrhea",
+        "description": "Marang a ditwatsi a a bakang go ntsha le botlhoko"
+      },
+      "gardnerella": {
+        "name": "Gardnerella",
+        "description": "Bacterial vaginosis e e bakang go ntsha go sa tlwaelegeng"
+      },
+      "tv": {
+        "name": "TV (Trichomonas)",
+        "description": "Parasite e e bakang go fisa le go ntsha"
+      },
+      "candidiasis": {
+        "name": "Candidiasis",
+        "description": "Marang a tomoso a a bakang go fisa le go ntsha go go tseneletseng"
+      },
+      "ct": {
+        "name": "CT (Chlamydia)",
+        "description": "Marang a ditwatsi a a sa tlwaelegeng go nna le matshwao"
+      },
+      "mg": {
+        "name": "MG (Mycoplasma)",
+        "description": "Marang a ditwatsi a a bakang matshwao a moroto"
+      }
+    },
+    "result_options": {
+      "positive": "Positive (Mothaladi o Teng)",
+      "negative": "Negative (Ga go na Mothaladi)",
+      "invalid": "Ga e bereke/Ga e utlwahale"
+    },
+    "help_guide": "O batla Thuso ya go Buisa Diphumela?",
+    "continue_button": "Tswelela go STD Blood Panel 2"
+  },
+  "blood_test": {
+    "title": "STD Blood Panel 2",
+    "step": "Kwala Diphumela tsa STD Blood Panel 2",
+    "upload_title": "Tsenya Setshwantsho sa Strip ya Tlhohisiso",
+    "upload_desc": "Tsaya setshwantsho se se utlwahalang sa strip ya gago ya tlhohisiso ya madi",
+    "results_title": "Kwala Diphumela tsa Tlhohisiso",
+    "pathogens": {
+      "hsv1": {
+        "name": "HSV1 (Herpes Simplex Virus 1)",
+        "description": "Vaerase e e bakang herpes ya molomo le ya ditho tsa thobalano"
+      },
+      "hsv2": {
+        "name": "HSV2 (Herpes Simplex Virus 2)",
+        "description": "Vaerase e e bakang herpes ya ditho tsa thobalano"
+      },
+      "hiv": {
+        "name": "HIV (Human Immunodeficiency Virus)",
+        "description": "Vaerase e e amang thulaganyo ya go itshireletsa"
+      },
+      "syphilis": {
+        "name": "Syphilis (Treponema Pallidum)",
+        "description": "Marang a ditwatsi a a nang le dikgato tse dintsi"
+      }
+    },
+    "continue_button": "Tswelela go Sekaseka Diphumela"
+  },
+  "review_results": {
+    "title": "Sekaseka Diphumela",
+    "step": "Netefatsa Tshedimosetso",
+    "summary_title": "Kakaretso ya Diphumela tsa Tlhohisiso",
+    "images_title": "Ditshwantsho Tse Di Tsenyitsweng",
+    "panel1_image": "STD Blood Panel 1",
+    "panel2_image": "STD Blood Panel 2",
+    "results": {
+      "positive": "Positive",
+      "negative": "Negative",
+      "invalid": "Ga e bereke",
+      "not_set": "Ga e a bewa"
+    },
+    "confirmation": "Ke netefatsa gore diphumela tsotlhe le ditshwantsho di nepagile",
+    "confirmation_required": "Ka kopo netefatsa gore diphumela tsotlhe le ditshwantsho di nepagile.",
+    "continue_button": "Tswelela go Kgetho ya Lebenkele"
+  },
+  "store_selection": {
+    "title": "Tlhopha Kemise",
+    "step": "Tlhopha Lefelo la go Tsaya",
+    "description": "Tlhopha lefelo le o batlang go tsaya teng dihlare tsa gago tse di kwadilweng",
+    "search_placeholder": "Batla kemise kgotsa lefelo...",
+    "location_permission": "Dumelela phihlelo ya lefelo ya dilemise tse di gaufi",
+    "continue_button": "Netefatsa Kgetho ya Kemise"
+  },
+  "confirmation": {
+    "title": "Prescription e Rometswe",
+    "success_title": "Tlhohisiso e Fedile!",
+    "doctor_review": "Thulaganyo ya go Sekaseka ga Ngaka",
+    "review_desc": "Diphumela tsa gago tsa tlhohisiso jaanong di sekasekwa ke ngaka e e nang le bokgoni. O tla bona prescription ya gago mo go motsotso o o 30.",
+    "timeline": {
+      "submitted": "Diphumela tsa tlhohisiso di rometswe",
+      "review": "Ngaka e sekaseka diphumela (motsotso o o 15-20)",
+      "prescription": "Prescription e rometswe kwa kemiseng (motsotso o o 30)",
+      "pickup": "E siametse go tsewa tsebiso"
+    },
+    "next_steps": "Ke eng se se tla diregang fa morago?",
+    "steps": {
+      "doctor": "Ngaka e e nang le bokgoni e tla sekaseka diphumela tsa gago tsa tlhohisiso le histori ya gago ya kalafi",
+      "prescription": "Fa kalafi e e batlegang, prescription e tla dirwa mme e romellwe kemiseng ya gago e e kgetshilweng",
+      "notification": "O tla bona ditsebiso tsa SMS le lengwalo la elektroniki fa prescription ya gago e siame",
+      "pickup": "Etela kemise ya gago e e kgetshilweng go tsaya dihlare tsa gago ka ID e e berekang"
+    },
+    "patient_id": "ID ya Mokuli",
+    "reference": "Nomoro ya Reference",
+    "pharmacy": "Kemise e e Kgetshilweng",
+    "estimated_time": "Nako e e lekantshweng ya go fedisa",
+    "new_test": "Simolola Tlhohisiso e Nngwe"
+  },
+  "errors": {
+    "incomplete_results": "Ka kopo kwala diphumela tsa diphaene tsotlhe tsa tlhohisiso pele o tswelela.",
+    "image_required": "Ka kopo tsenya setshwantsho sa strip ya gago ya tlhohisiso pele o tswelela.",
+    "storage_warning": "Ga go kgone go boloka tshedimosetso ya tlhohisiso mo teng. Ka kopo tswelela ka bonako go fedisa.",
+    "missing_fields": "Ka kopo tlatsa ditlhaka tsotlhe tse di batlehang.",
+    "network_error": "Phoso ya marangrang. Ka kopo tlhola kgolagano ya gago mme o leke gape."
+  },
+  "medical_info": {
+    "partner_safety": "Tshedimosetso ya Pabalesego ya Molekane",
+    "treatment_recommendations": "Dikgakololo tsa Kalafi"
+  }
+}

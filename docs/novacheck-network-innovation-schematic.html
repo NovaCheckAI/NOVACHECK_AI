@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaCheck AI | Software Network &amp; Core Innovation Schematic</title>
+  <style>
+    :root {
+      --ink: #132a3a;
+      --muted: #4b6272;
+      --line: #c6d4de;
+      --bg: #f1f5f8;
+      --white: #ffffff;
+      --blue-fill: #eaf3fb;
+      --blue-stroke: #5b90bd;
+      --teal-fill: #e4f6f3;
+      --teal-stroke: #0c8084;
+      --gold-fill: #fff4da;
+      --gold-stroke: #c78b24;
+      --purple-fill: #f2edfb;
+      --purple-stroke: #856eb3;
+      --red-fill: #ffefee;
+      --red-stroke: #c45f59;
+      --slate-fill: #f3f6f8;
+      --slate-stroke: #7c93a3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 13px/1.4 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    .page {
+      width: 1120px;
+      margin: 20px auto;
+      padding: 20px 24px 18px;
+      background: var(--white);
+      box-shadow: 0 8px 28px rgba(19, 42, 58, 0.10);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+    .eyebrow {
+      margin: 0 0 3px;
+      color: var(--teal-stroke);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--teal-fill);
+      border: 1.5px solid var(--teal-stroke);
+      color: #085d60;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      margin: 6px 0 8px;
+      padding: 6px 10px;
+      border: 1px solid #dbe4ea;
+      border-radius: 8px;
+      background: #f9fbfc;
+      color: var(--muted);
+      font-size: 9.8px;
+    }
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend svg {
+      width: 28px;
+      height: 18px;
+      flex: none;
+    }
+    .canvas {
+      border: 1px solid #d4dfe7;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .canvas svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    /* SVG styling */
+    .zone-std { fill: #f8fafc; stroke: #cfdbe3; stroke-width: 1.5; }
+    .zone-core { fill: #eefaf8; stroke: #0c8084; stroke-width: 2.5; stroke-dasharray: 8 4; }
+    .zone-title { fill: #4a6475; font-size: 12px; font-weight: 800; letter-spacing: 0.9px; }
+    .zone-core-title { fill: #075f63; font-size: 13px; font-weight: 850; letter-spacing: 0.9px; }
+    .proc { fill: var(--blue-fill); stroke: var(--blue-stroke); stroke-width: 1.8; }
+    .core-proc { fill: var(--teal-fill); stroke: var(--teal-stroke); stroke-width: 2; }
+    .decision { fill: var(--gold-fill); stroke: var(--gold-stroke); stroke-width: 1.9; }
+    .db { fill: var(--slate-fill); stroke: var(--slate-stroke); stroke-width: 1.8; }
+    .ext { fill: var(--purple-fill); stroke: var(--purple-stroke); stroke-width: 1.9; }
+    .stop { fill: var(--red-fill); stroke: var(--red-stroke); stroke-width: 1.8; }
+    .doc { fill: #ffffff; stroke: var(--slate-stroke); stroke-width: 1.8; }
+    .term { fill: #edf3f7; stroke: #648093; stroke-width: 1.8; }
+    .t-tag { fill: #0a7478; font-size: 9px; font-weight: 800; letter-spacing: 0.6px; }
+    .t-tag-blue { fill: #2c6291; font-size: 9px; font-weight: 800; letter-spacing: 0.6px; }
+    .t-tag-purple { fill: #5e478c; font-size: 9px; font-weight: 800; letter-spacing: 0.6px; }
+    .t-head { fill: #132a3a; font-size: 13.5px; font-weight: 780; }
+    .t-body { fill: #3f5767; font-size: 10.6px; }
+    .t-small { fill: #536b7a; font-size: 9.6px; }
+    .t-lbl { fill: #385161; font-size: 10px; font-weight: 750; }
+    .t-lbl-teal { fill: #075f63; font-size: 10px; font-weight: 800; }
+    .t-lbl-red { fill: #a6433d; font-size: 9.8px; font-weight: 750; }
+    .arr { fill: none; stroke: #4b697c; stroke-width: 2; marker-end: url(#arr); }
+    .arr-teal { fill: none; stroke: #0c8084; stroke-width: 2.2; marker-end: url(#arrTeal); }
+    .arr-dash { fill: none; stroke: #0c8084; stroke-width: 2; stroke-dasharray: 6 4; marker-end: url(#arrTeal); }
+    .arr-red { fill: none; stroke: #b8514b; stroke-width: 1.8; marker-end: url(#arrRed); }
+    .arr-purple { fill: none; stroke: #7b63ab; stroke-width: 2; marker-end: url(#arrPurple); }
+
+    .callout-row {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .callout {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #d4dfe7;
+      background: #f9fbfc;
+      font-size: 10px;
+      line-height: 1.35;
+    }
+    .callout.highlight {
+      background: var(--teal-fill);
+      border: 1.5px solid var(--teal-stroke);
+    }
+    .callout.warn {
+      background: var(--gold-fill);
+      border: 1px solid #e1be74;
+    }
+    .callout strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 10.5px;
+      color: var(--ink);
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #dce5ea;
+      color: #607584;
+      font-size: 9px;
+    }
+    @media print {
+      @page { size: letter landscape; margin: 0.28in; }
+      body { background: #fff; }
+      .page {
+        width: auto;
+        height: 7.92in;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        break-after: page;
+        overflow: hidden;
+      }
+      .page:last-child { break-after: auto; }
+      h1 { font-size: 20px; }
+      .subtitle { font-size: 10px; }
+      .legend { margin: 5px 0 6px; padding: 4px 8px; font-size: 9.2px; }
+      .callout-row { margin-top: 6px; gap: 8px; }
+      .callout { padding: 6px 8px; font-size: 9.3px; }
+      .footer { margin-top: 5px; padding-top: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: END-TO-END SOFTWARE NETWORK & DIFFERENTIATION BOUNDARY -->
+  <section class="page">
+    <div class="header">
+      <div>
+        <p class="eyebrow">NovaCheck AI · Software Network Schematic &amp; Innovation Boundary</p>
+        <h1>End-to-end software network: capture, core differentiation, and clinical output</h1>
+        <p class="subtitle">Page 1 of 2 · Shows every software node in the network and pinpoints the exact boundary where NovaCheck separates from generic camera or AI-wrapper apps.</p>
+      </div>
+      <div class="badge">DEVELOPMENTAL-STAGE PROTOTYPE · 3 SUPPORTED KITS</div>
+    </div>
+
+    <div class="legend">
+      <span><svg viewBox="0 0 40 24"><rect x="3" y="3" width="34" height="18" rx="9" fill="#edf3f7" stroke="#648093" stroke-width="1.8"/></svg>Start / Stop</span>
+      <span><svg viewBox="0 0 40 24"><rect x="3" y="3" width="34" height="18" rx="2" fill="#eaf3fb" stroke="#5b90bd" stroke-width="1.8"/></svg>Standard Software Node</span>
+      <span><svg viewBox="0 0 40 24"><rect x="3" y="3" width="34" height="18" rx="2" fill="#e4f6f3" stroke="#0c8084" stroke-width="2"/></svg>Core Differentiation Node</span>
+      <span><svg viewBox="0 0 40 24"><polygon points="20,2 38,12 20,22 2,12" fill="#fff4da" stroke="#c78b24" stroke-width="1.8"/></svg>Validation / Decision Gate</span>
+      <span><svg viewBox="0 0 40 24"><path d="M6 5h28v13H6zM6 5c0-3 28-3 28 0M6 18c0 3 28 3 28 0" fill="#f3f6f8" stroke="#7c93a3" stroke-width="1.8"/></svg>Database / Profile Store</span>
+      <span><svg viewBox="0 0 40 24"><path d="M5 13c0-5 5-8 10-7 3-5 13-3 14 2 6 0 8 9 1 11H11c-4 0-6-2-6-6z" fill="#f2edfb" stroke="#856eb3" stroke-width="1.8"/></svg>External API</span>
+      <span><svg viewBox="0 0 40 24"><path d="M5 3h22l8 7v11H5zM27 3v7h8" fill="#ffffff" stroke="#7c93a3" stroke-width="1.8"/></svg>Signed Report / Output</span>
+      <span><svg viewBox="0 0 40 24"><line x1="3" y1="12" x2="37" y2="12" stroke="#0c8084" stroke-width="2" stroke-dasharray="5 3"/></svg>Shadow Evidence Branch</span>
+    </div>
+
+    <div class="canvas">
+      <svg viewBox="0 0 1440 650" role="img" aria-label="NovaCheck software network schematic showing client capture, backend innovation zone, external AI API, database, and clinician output">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#4b697c"/></marker>
+          <marker id="arrTeal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#0c8084"/></marker>
+          <marker id="arrRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#b8514b"/></marker>
+          <marker id="arrPurple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#7b63ab"/></marker>
+        </defs>
+
+        <!-- ZONE 1: CLIENT CAPTURE -->
+        <rect class="zone-std" x="12" y="12" width="338" height="626" rx="12"/>
+        <text class="zone-title" x="28" y="36">1 · CLINIC PHONE / CLIENT APP</text>
+        <text class="t-small" x="28" y="52">React + Browser Camera · Standard Capture Layer</text>
+
+        <rect class="term" x="28" y="68" width="135" height="36" rx="18"/>
+        <text class="t-head" x="52" y="91">Start Scan</text>
+        <path class="arr" d="M163 86h22"/>
+
+        <rect class="proc" x="190" y="64" width="144" height="58" rx="4"/>
+        <text class="t-tag-blue" x="200" y="80">KIT SELECTION</text>
+        <text class="t-head" x="200" y="97">Select Kit Profile</text>
+        <text class="t-body" x="200" y="112">1 of 3 supported kits</text>
+        <path class="arr" d="M262 122v22"/>
+
+        <rect class="proc" x="28" y="150" width="306" height="86" rx="4"/>
+        <text class="t-tag-blue" x="40" y="168">INFORMATION CAPTURE · CAMERA OR UPLOAD</text>
+        <text class="t-head" x="40" y="187">Live Camera Guide / Photo Input</text>
+        <text class="t-body" x="40" y="204">• Rear camera (ideal 1920×1080) or original upload</text>
+        <text class="t-body" x="40" y="220">• Low-res box detector checks 6 steady fresh frames</text>
+        <path class="arr" d="M181 236v22"/>
+
+        <rect class="proc" x="28" y="264" width="306" height="86" rx="4"/>
+        <text class="t-tag-blue" x="40" y="282">LOCAL IMAGE PREPARATION</text>
+        <text class="t-head" x="40" y="301">Crop, Resize &amp; Stroke Hints</text>
+        <text class="t-body" x="40" y="318">• Crops cassette body if found; max edge ≤ 2048px JPEG</text>
+        <text class="t-body" x="40" y="334">• Scans red/magenta horizontal stroke coordinates</text>
+        <path class="arr" d="M181 350v22"/>
+
+        <polygon class="decision" points="181,378 296,422 181,466 66,422"/>
+        <text class="t-head" x="132" y="418">Client QR Check</text>
+        <text class="t-body" x="128" y="434">jsQR + profile match?</text>
+
+        <path class="arr-red" d="M181 466v28"/>
+        <text class="t-lbl-red" x="190" y="485">NO · Missing / Wrong Kit</text>
+        <rect class="stop" x="78" y="498" width="206" height="36" rx="18"/>
+        <text class="t-head" x="104" y="521">Block Scan → Retake</text>
+
+        <rect class="doc" x="28" y="556" width="306" height="66" rx="6"/>
+        <text class="t-tag-blue" x="40" y="574">HTTPS POST /api/analyze-cassette</text>
+        <text class="t-body" x="40" y="591">Payload: { image (base64 JPEG ≤6MB),</text>
+        <text class="t-body" x="40" y="606">  kitProfileId, bandEvidence (advisory coords) }</text>
+
+        <!-- Arrow from Client QR YES to Backend Layer A -->
+        <path class="arr-teal" d="M296 422h66V138h24"/>
+        <text class="t-lbl-teal" x="298" y="413">YES · HTTPS</text>
+
+        <!-- ZONE 2: CORE DIFFERENTIATION & INNOVATION ZONE -->
+        <rect class="zone-core" x="374" y="12" width="706" height="626" rx="14"/>
+        <rect x="392" y="22" width="670" height="32" rx="6" fill="#0c8084"/>
+        <text x="408" y="43" fill="#ffffff" font-size="13" font-weight="850" letter-spacing="0.8">2 · CORE INNOVATION &amp; DIFFERENTIATION ZONE (NOVACHECK EXPRESS BACKEND)</text>
+        <text class="t-lbl-teal" x="394" y="72">WHERE NOVACHECK SEPARATES FROM GENERIC CAMERA / AI-WRAPPER APPS</text>
+
+        <!-- Step A: Server Gate & Profile Binding -->
+        <rect class="core-proc" x="392" y="84" width="290" height="108" rx="5"/>
+        <text class="t-tag" x="404" y="102">INNOVATION LAYER A · KIT-BOUND PROFILE GATE</text>
+        <text class="t-head" x="404" y="121">Server QR Decode &amp; Kit Binding</text>
+        <text class="t-body" x="404" y="138">• Rate limit (20/min/IP) + 6MB format/size guard</text>
+        <text class="t-body" x="404" y="154">• Re-decodes QR server-side (Sharp + jsQR, all angles)</text>
+        <text class="t-body" x="404" y="170">• Locks scan to 1 of 3 physical kit layouts &amp; targets</text>
+
+        <!-- Profile Store cylinder -->
+        <path class="db" d="M392 224h290v74H392z M392 224c0-10 290-10 290 0 M392 298c0 10 290 10 290 0"/>
+        <text class="t-tag" x="406" y="244">KIT PROFILE REGISTRY (shared/cassette-kits.ts)</text>
+        <text class="t-body" x="406" y="261">• NVC-KIT-V1-001: 3 windows (GV, TV, CA)</text>
+        <text class="t-body" x="406" y="276">• NVC-KIT-V1-002: 1 shared-C window (CHL, GON)</text>
+        <text class="t-body" x="406" y="291">• NVC-KIT-V1-003: 4 windows (HBsAg, HCV, HIV, Syphilis)</text>
+        <path class="arr-teal" d="M537 214v-18"/>
+
+        <!-- Step B: Multi-Pass Consensus -->
+        <path class="arr-teal" d="M682 138h44"/>
+        <rect class="core-proc" x="732" y="84" width="330" height="118" rx="5"/>
+        <text class="t-tag" x="744" y="102">INNOVATION LAYER B · FAIL-CLOSED RECONCILIATION</text>
+        <text class="t-head" x="744" y="121">3-Pass Vision Consensus &amp; Kit Rules</text>
+        <text class="t-body" x="744" y="138">• Fires 3 parallel prompt-varied JSON reads to GPT-4o</text>
+        <text class="t-body" x="744" y="154">• Enforces exact target inventory &amp; physical window count</text>
+        <text class="t-body" x="744" y="170">• Never votes away an observed test band as negative</text>
+        <text class="t-body" x="744" y="186">• Missing C control → invalid (blocks false reassurance)</text>
+
+        <!-- External API Cloud -->
+        <path class="ext" d="M754 242c0-18 22-30 44-22 13-19 54-16 60 4 26-1 35 29 6 38h-82c-18 0-28-8-28-20z"/>
+        <text class="t-tag-purple" x="774" y="236">EXTERNAL AI API</text>
+        <text class="t-head" x="774" y="253">OpenAI GPT-4o</text>
+        <text class="t-small" x="908" y="242">3 high-detail JSON passes</text>
+        <text class="t-small" x="908" y="256">+ spatialMap coordinates</text>
+        <path class="arr-purple" d="M816 202v18"/>
+        <path class="arr-purple" d="M840 220v-14"/>
+
+        <!-- Decision Gate: Valid & Matches Kit? -->
+        <path class="arr-teal" d="M897 272v26"/>
+        <polygon class="decision" points="897,304 1030,350 897,396 764,350"/>
+        <text class="t-head" x="845" y="346">Consensus + Kit</text>
+        <text class="t-body" x="849" y="362">Layout Verified?</text>
+
+        <path class="arr-red" d="M764 350h-56"/>
+        <text class="t-lbl-red" x="720" y="341">NO</text>
+        <rect class="stop" x="524" y="330" width="180" height="40" rx="20"/>
+        <text class="t-head" x="547" y="355">HTTP 422 · Retake</text>
+
+        <!-- Step C: Parallel Geometric & Pixel-Evidence Engine -->
+        <path class="arr-dash" d="M460 308v96"/>
+        <path class="arr-dash" d="M897 396v8"/>
+
+        <rect class="core-proc" x="392" y="410" width="670" height="210" rx="8"/>
+        <text class="t-tag" x="408" y="431">INNOVATION LAYER C · PARALLEL GEOMETRY &amp; PIXEL-EVIDENCE SIDECAR (DEVELOPMENTAL SHADOW MODE)</text>
+        <text class="t-head" x="408" y="451">Deterministic Strip Rectification &amp; Disjoint Marker Measurement (Sharp + Homography)</text>
+
+        <!-- Mini 4-step pipeline inside Innovation Layer C -->
+        <rect class="doc" x="408" y="466" width="146" height="100" rx="5"/>
+        <text class="t-tag" x="416" y="483">C1 · MAP CHECK</text>
+        <text class="t-body" x="416" y="500">≥2 spatialMaps must</text>
+        <text class="t-body" x="416" y="515">agree on corners,</text>
+        <text class="t-body" x="416" y="530">windows, strips &amp;</text>
+        <text class="t-body" x="416" y="545">printed C/T/CHL/GON</text>
+
+        <path class="arr-dash" d="M554 516h16"/>
+        <rect class="doc" x="574" y="466" width="148" height="100" rx="5"/>
+        <text class="t-tag" x="582" y="483">C2 · HOMOGRAPHY</text>
+        <text class="t-body" x="582" y="500">Projective warp of</text>
+        <text class="t-body" x="582" y="515">each strip to fixed</text>
+        <text class="t-body" x="582" y="530">80×320 or 320×80</text>
+        <text class="t-body" x="582" y="545">upright membrane</text>
+
+        <path class="arr-dash" d="M722 516h16"/>
+        <rect class="doc" x="742" y="466" width="148" height="100" rx="5"/>
+        <text class="t-tag" x="750" y="483">C3 · DISJOINT ROIs</text>
+        <text class="t-body" x="750" y="500">Separate region per</text>
+        <text class="t-body" x="750" y="515">marker (C vs CHL vs</text>
+        <text class="t-body" x="750" y="530">GON); never borrows</text>
+        <text class="t-body" x="750" y="545">a neighbour's band</text>
+
+        <path class="arr-dash" d="M890 516h16"/>
+        <rect class="doc" x="910" y="466" width="138" height="100" rx="5"/>
+        <text class="t-tag" x="918" y="483">C4 · PIXEL METRICS</text>
+        <text class="t-body" x="918" y="500">Contrast, noise, SNR,</text>
+        <text class="t-body" x="918" y="515">5-segment support,</text>
+        <text class="t-body" x="918" y="530">9-shift stability +</text>
+        <text class="t-body" x="918" y="545">SHA-256 report hash</text>
+
+        <text class="t-lbl-teal" x="408" y="591">ISOLATION RULE: Shadow evidence is logged alongside the response and NEVER overrides positive / negative / invalid results.</text>
+        <text class="t-small" x="408" y="608">Engineering demo thresholds are uncalibrated; SPII funding enables controlled bench calibration and pilot verification on these 3 kits.</text>
+
+        <!-- Arrow from Decision YES to Zone 3 -->
+        <path class="arr-teal" d="M1030 350h68"/>
+        <text class="t-lbl-teal" x="1038" y="340">YES</text>
+
+        <!-- ZONE 3: PERSISTENCE, GUIDANCE & CLINICIAN REVIEW -->
+        <rect class="zone-std" x="1096" y="12" width="332" height="626" rx="12"/>
+        <text class="zone-title" x="1112" y="36">3 · STORAGE &amp; CLINICIAN OUTPUT</text>
+        <text class="t-small" x="1112" y="52">Signed Proof · Guidelines · Clinician Decision</text>
+
+        <rect class="proc" x="1114" y="298" width="296" height="96" rx="4"/>
+        <text class="t-tag-blue" x="1126" y="316">SIGNED PROOF &amp; GUIDELINE MAPPING</text>
+        <text class="t-head" x="1126" y="335">Collection Proofs &amp; Guidance</text>
+        <text class="t-body" x="1126" y="352">• Signs 24h per-target proof tokens (nonce + kitCode)</text>
+        <text class="t-body" x="1126" y="368">• Maps positives to guideline regimens (diseases.ts)</text>
+        <text class="t-body" x="1126" y="384">• Attaches separate developmentalMapping JSON</text>
+
+        <!-- Database cylinder -->
+        <path class="arr" d="M1262 298v-40"/>
+        <path class="db" d="M1114 148h296v98h-296z M1114 148c0-11 296-11 296 0 M1114 246c0 11 296 11 296 0"/>
+        <text class="t-tag-blue" x="1128" y="170">POSTGRESQL DATABASE (NEON)</text>
+        <text class="t-head" x="1128" y="190">Scan Sessions &amp; Approvals</text>
+        <text class="t-body" x="1128" y="208">• Stores verified scan records &amp; audit trail</text>
+        <text class="t-body" x="1128" y="224">• Separates preliminary reads from clinician sign-off</text>
+        <text class="t-body" x="1128" y="240">• Raw base64 images kept transient in browser</text>
+
+        <!-- Clinician Report Document -->
+        <path class="arr" d="M1262 394v26"/>
+        <path class="doc" d="M1114 426h262l34 30v76h-296z M1376 426v30h34"/>
+        <text class="t-tag-blue" x="1128" y="446">PRELIMINARY CASSETTE REPORT</text>
+        <text class="t-head" x="1128" y="466">Combined Multi-Target Summary</text>
+        <text class="t-body" x="1128" y="484">• All kit targets shown together (pos / neg / invalid)</text>
+        <text class="t-body" x="1128" y="500">• Flags any unassessed labels; never guesses negative</text>
+        <text class="t-body" x="1128" y="516">• Treatment options presented for clinician review</text>
+
+        <!-- End: Clinician Final Decision -->
+        <path class="arr" d="M1262 532v26"/>
+        <rect class="term" x="1114" y="564" width="296" height="54" rx="27"/>
+        <text class="t-head" x="1148" y="587">Clinician Reviews &amp; Approves</text>
+        <text class="t-body" x="1146" y="604">Final clinical interpretation &amp; scripting</text>
+      </svg>
+    </div>
+
+    <div class="callout-row">
+      <div class="callout">
+        <strong>What generic apps do (Zone 1 only)</strong>
+        Capture a photo, send it to a general AI prompt, and display unstructured text—with no physical kit binding, no shared-control layout enforcement, and no strip-level pixel measurement.
+      </div>
+      <div class="callout highlight">
+        <strong>Where NovaCheck differentiates (Zone 2 · Core Innovation)</strong>
+        Binds each scan to a registered kit profile via QR, enforces exact window/marker rules (including 1-window shared-control CHL/GON), reconciles 3 fail-closed passes, and runs projective strip rectification + disjoint pixel-stability measurement.
+      </div>
+      <div class="callout warn">
+        <strong>Developmental honesty for SPII</strong>
+        QR identifies kit design/profile (not single-cassette anti-counterfeit yet). Pixel metrics run in shadow mode; SPII funding supports bench calibration and clinician-led pilot verification on these 3 kits.
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>NovaCheck AI · Software Network &amp; Core Innovation Schematic · Developmental-stage prototype</span>
+      <span>Page 1 of 2</span>
+    </div>
+  </section>
+
+  <!-- PAGE 2: DEEP BREAKDOWN OF THE ANALYSIS & PIXEL-EVIDENCE ENGINE -->
+  <section class="page">
+    <div class="header">
+      <div>
+        <p class="eyebrow">NovaCheck AI · Core Analysis Breakdown</p>
+        <h1>Inside the Innovation Zone: how cassette images are decomposed and verified</h1>
+        <p class="subtitle">Page 2 of 2 · Step-by-step data transformation from raw photograph to kit-locked target results and marker-specific pixel evidence across all three kits.</p>
+      </div>
+      <div class="badge">ALL 3 KITS · SHARED-CONTROL CHL/GON INCLUDED</div>
+    </div>
+
+    <div class="canvas">
+      <svg viewBox="0 0 1440 670" role="img" aria-label="Detailed breakdown of NovaCheck analysis pipeline showing three kit layouts, shared-control geometry rule, homography rectification, and pixel stability metrics">
+        <defs>
+          <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#4b697c"/></marker>
+          <marker id="arrTeal2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#0c8084"/></marker>
+          <marker id="arrRed2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#b8514b"/></marker>
+        </defs>
+
+        <!-- ROW 1: THREE KIT PROFILES -->
+        <rect class="zone-std" x="12" y="12" width="1416" height="170" rx="12"/>
+        <text class="zone-title" x="28" y="36">A · KIT-SPECIFIC STRUCTURAL CONSTRAINTS (WHY THE BACKEND CANNOT BE TREATED AS A GENERIC PHOTO READER)</text>
+
+        <rect class="proc" x="28" y="50" width="440" height="114" rx="6"/>
+        <text class="t-tag-blue" x="42" y="69">KIT 1 · NVC-KIT-V1-001 (VAGINAL SWAB)</text>
+        <text class="t-head" x="42" y="88">Candida / TV / Gardnerella Combo</text>
+        <text class="t-body" x="42" y="106">• Physical layout: 3 separate result windows (GV, TV, CA)</text>
+        <text class="t-body" x="42" y="122">• Rule: Each label maps strictly by spatial column alignment</text>
+        <text class="t-body" x="42" y="138">• Gate: All 3 windows &amp; all 3 controls must be accounted for</text>
+
+        <rect class="core-proc" x="494" y="50" width="452" height="114" rx="6"/>
+        <text class="t-tag" x="508" y="69">KIT 2 · NVC-KIT-V1-002 (URETHRAL SWAB · SPECIAL LAYOUT)</text>
+        <text class="t-head" x="508" y="88">Chlamydia / Gonorrhoea Shared-Control Combo</text>
+        <text class="t-body" x="508" y="106">• Physical layout: 1 window, 1 shared C, 2 distinct lines (CHL, GON)</text>
+        <text class="t-body" x="508" y="122">• Rule: Both targets share windowId &amp; stripQuad; markers stay disjoint</text>
+        <text class="t-body" x="508" y="138">• Gate: CHL never inferred from GON; missing C invalidates both</text>
+
+        <rect class="proc" x="972" y="50" width="440" height="114" rx="6"/>
+        <text class="t-tag-blue" x="986" y="69">KIT 3 · NVC-KIT-V1-003 (BLOOD / SERUM / PLASMA)</text>
+        <text class="t-head" x="986" y="88">HBsAg / HCV / HIV / Syphilis Combo</text>
+        <text class="t-body" x="986" y="106">• Physical layout: 4 separate result windows (HBsAg, HCV, HIV, Syphilis)</text>
+        <text class="t-body" x="986" y="122">• Rule: Each window independently checks its own C and T rows</text>
+        <text class="t-body" x="986" y="138">• Gate: All 4 targets must be present; partial reads are rejected</text>
+
+        <!-- ROW 2: PARALLEL DUAL-TRACK ANALYSIS -->
+        <rect class="zone-core" x="12" y="198" width="1416" height="260" rx="12"/>
+        <text class="zone-core-title" x="28" y="224">B · DUAL-TRACK ANALYSIS ENGINE (PRIMARY STRUCTURED READING + SEPARATE PIXEL-EVIDENCE SIDECAR)</text>
+
+        <!-- Track 1: Primary Reading -->
+        <rect class="proc" x="28" y="242" width="250" height="90" rx="5"/>
+        <text class="t-tag-blue" x="40" y="260">TRACK 1 · STEP 1</text>
+        <text class="t-head" x="40" y="279">3× Prompt-Varied Vision</text>
+        <text class="t-body" x="40" y="296">Pass 1: Read · Pass 2: Verify</text>
+        <text class="t-body" x="40" y="312">Pass 3: Fresh JSON inventory</text>
+        <path class="arr" d="M278 287h28"/>
+
+        <rect class="proc" x="312" y="242" width="265" height="90" rx="5"/>
+        <text class="t-tag-blue" x="324" y="260">TRACK 1 · STEP 2</text>
+        <text class="t-head" x="324" y="279">Consensus &amp; Safety Gate</text>
+        <text class="t-body" x="324" y="296">• ≥2 identical structured reads</text>
+        <text class="t-body" x="324" y="312">• Observed test band never voted out</text>
+        <path class="arr" d="M577 287h28"/>
+
+        <polygon class="decision" points="695,240 780,287 695,334 610,287"/>
+        <text class="t-head" x="652" y="283">Matches Kit</text>
+        <text class="t-body" x="655" y="299">&amp; Control?</text>
+        <path class="arr" d="M780 287h34"/>
+        <text class="t-lbl" x="786" y="278">YES</text>
+
+        <rect class="doc" x="820" y="242" width="275" height="90" rx="5"/>
+        <text class="t-tag-blue" x="832" y="260">TRACK 1 · OUTPUT</text>
+        <text class="t-head" x="832" y="279">Preliminary Clinical Reading</text>
+        <text class="t-body" x="832" y="296">Per-target pos / neg / invalid +</text>
+        <text class="t-body" x="832" y="312">signed 24h collectionProof tokens</text>
+
+        <rect class="stop" x="1125" y="242" width="286" height="90" rx="5"/>
+        <text class="t-lbl-red" x="1138" y="262">FAIL-CLOSED REJECTION PATH (NO)</text>
+        <text class="t-body" x="1138" y="280">• missing_kit_code / kit_mismatch</text>
+        <text class="t-body" x="1138" y="296">• not_a_cassette / no_test_lines</text>
+        <text class="t-body" x="1138" y="312">• low_confidence / unreadable → Retake</text>
+
+        <!-- Track 2: Developmental Pixel Sidecar -->
+        <rect class="core-proc" x="28" y="352" width="250" height="92" rx="5"/>
+        <text class="t-tag" x="40" y="370">TRACK 2 · STEP 1 (SHADOW)</text>
+        <text class="t-head" x="40" y="389">Spatial Map Agreement</text>
+        <text class="t-body" x="40" y="406">≥2 passes agree within 0.025 on</text>
+        <text class="t-body" x="40" y="422">outer corners, windows &amp; strips</text>
+        <path class="arr-dash" d="M278 398h28"/>
+
+        <rect class="core-proc" x="312" y="352" width="265" height="92" rx="5"/>
+        <text class="t-tag" x="324" y="370">TRACK 2 · STEP 2 (HOMOGRAPHY)</text>
+        <text class="t-head" x="324" y="389">Projective Strip Rectification</text>
+        <text class="t-body" x="324" y="406">Warps tilted membrane to upright</text>
+        <text class="t-body" x="324" y="422">80×320 or 320×80 PNG via Sharp</text>
+        <path class="arr-dash" d="M577 398h28"/>
+
+        <rect class="core-proc" x="610" y="352" width="290" height="92" rx="5"/>
+        <text class="t-tag" x="622" y="370">TRACK 2 · STEP 3 (LINE EVIDENCE)</text>
+        <text class="t-head" x="622" y="389">Disjoint Marker Pixel Analysis</text>
+        <text class="t-body" x="622" y="406">• Contrast, median-diff noise, SNR</text>
+        <text class="t-body" x="622" y="422">• 5-segment width + 9-shift stability</text>
+        <path class="arr-dash" d="M900 398h28"/>
+
+        <rect class="doc" x="934" y="352" width="477" height="92" rx="5"/>
+        <text class="t-tag" x="946" y="370">TRACK 2 · OUTPUT (SEPARATE FROM CLINICAL RESULT)</text>
+        <text class="t-head" x="946" y="389">developmentalMapping Evidence Report (SHA-256 Hashed)</text>
+        <text class="t-body" x="946" y="406">• Status: stable-signal | fragile-signal | no-localised-signal | capture-limited</text>
+        <text class="t-body" x="946" y="422">• Kept strictly behind the scenes; never alters Track 1 clinical status</text>
+
+        <!-- ROW 3: SPII ROADMAP / WHAT FUNDING ENABLES -->
+        <rect class="zone-std" x="12" y="474" width="1416" height="184" rx="12"/>
+        <text class="zone-title" x="28" y="498">C · WHAT IS BUILT TODAY VS. WHAT SPII FUNDING ENABLES NEXT</text>
+
+        <rect class="proc" x="28" y="514" width="440" height="128" rx="6"/>
+        <text class="t-tag-blue" x="42" y="533">1 · IMPLEMENTED IN PROTOTYPE TODAY</text>
+        <text class="t-head" x="42" y="552">Working End-to-End Architecture</text>
+        <text class="t-body" x="42" y="570">• 3 kit profiles + client/server QR decoding (all angles)</text>
+        <text class="t-body" x="42" y="586">• 3-pass fail-closed vision reconciliation + CHL/GON rule</text>
+        <text class="t-body" x="42" y="602">• Homography strip warp + disjoint marker pixel metrics</text>
+        <text class="t-body" x="42" y="618">• Signed proof tokens, treatment guidance &amp; clinician UI</text>
+
+        <path class="arr-teal" d="M468 578h22"/>
+
+        <rect class="core-proc" x="494" y="514" width="452" height="128" rx="6"/>
+        <text class="t-tag" x="508" y="533">2 · FUNDED TECHNICAL DEVELOPMENT (SPII PHASE)</text>
+        <text class="t-head" x="508" y="552">Calibration &amp; Controlled-Hardware Binding</text>
+        <text class="t-body" x="508" y="570">• Standardise capture with clinic phone (Samsung A35) + 8cm box</text>
+        <text class="t-body" x="508" y="586">• Collect labelled weak/strong/negative/invalid kit images</text>
+        <text class="t-body" x="508" y="602">• Calibrate Track 2 optical thresholds for faint-line detection</text>
+        <text class="t-body" x="508" y="618">• Upgrade QR to per-lot/per-kit traceability where required</text>
+
+        <path class="arr-teal" d="M946 578h22"/>
+
+        <rect class="doc" x="972" y="514" width="440" height="128" rx="6"/>
+        <text class="t-tag-blue" x="986" y="533">3 · POST-CALIBRATION VERIFICATION</text>
+        <text class="t-head" x="986" y="552">Clinical Pilot &amp; Intended SaMD Pathway</text>
+        <text class="t-body" x="986" y="570">• Clinician-led pilot comparing app vs. reference kit reads</text>
+        <text class="t-body" x="986" y="586">• Measure sensitivity, specificity &amp; faint-line repeatability</text>
+        <text class="t-body" x="986" y="602">• Cross-referenced AMR-aware regimen verification</text>
+        <text class="t-body" x="986" y="618">• Evidence package for regulatory / SaMD progression</text>
+      </svg>
+    </div>
+
+    <div class="footer">
+      <span>NovaCheck AI · Software Network &amp; Core Innovation Schematic · Developmental-stage prototype</span>
+      <span>Page 2 of 2</span>
+    </div>
+  </section>
+
+</body>
+</html>

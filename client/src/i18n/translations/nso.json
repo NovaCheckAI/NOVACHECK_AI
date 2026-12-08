@@ -1,0 +1,226 @@
+{
+  "app": {
+    "title": "NOVACHECK AI",
+    "tagline": "Hlahloba. Tseba. Fodisa.",
+    "loading": "E a laodišwa..."
+  },
+  "navigation": {
+    "back": "Morago",
+    "continue": "Tšwela pele",
+    "next": "Ye e latelago",
+    "finish": "Fetiša",
+    "home": "Gae"
+  },
+  "welcome": {
+    "title": "Re go amogela go NOVACHECK AI",
+    "subtitle": "Mogwera wa gago yo o tšhepegago wa dinyakišišo tša maphelo a thobalano",
+    "description": "Dinyakišišo tše di feletšego tša STI le dipholo tše di lebelelago, tše di nepagetšego le go romelwa ga melemo setolong sa gago se o se kgethegilego.",
+    "features": {
+      "comprehensive": "Dinyakišišo tše di Feletšego tša STI",
+      "comprehensive_desc": "Hlahloba malwetši a 10 a go fapafapana ka nepagalo ya tša kalafo",
+      "fast": "Dipholo tša Metsotso ye 30",
+      "fast_desc": "Hwetša dipholo tša gago le melemo ka gare ga metsotso ye 30",
+      "convenient": "Go Romelwa ga Setolo sa Melemo",
+      "convenient_desc": "Tšea melemo ya gago setológo sefe goba sefe sa melemo sa bahlankedi naga ka moka"
+    },
+    "start_button": "Thoma Nyakišišo & Hlola eScript",
+    "privacy_notice": "Tshedimošo ya gago ya maphelo e šireleditšwe ka botlalo"
+  },
+  "personal_details": {
+    "title": "Tshedimošo ya Motho",
+    "step": "Dintlha tša Motho",
+    "basic_info": "Tshedimošo ya Motheo",
+    "first_name": "Leina la Mathomo",
+    "last_name": "Sefane",
+    "date_of_birth": "Letšatši la Pelego",
+    "phone_number": "Nomoro ya Mogala",
+    "email": "Aterese ya E-mail",
+    "gender": "Bong",
+    "gender_options": {
+      "male": "Monna",
+      "female": "Mosadi",
+      "other": "Se sengwe"
+    },
+    "medical_history": "Histori ya Kalafo",
+    "chronic_conditions": "Na o na le se sengwe sa maemo a a sa felego a maphelo?",
+    "chronic_conditions_desc": "(Swaya ka moka ao go amanago le wena)",
+    "conditions": {
+      "diabetes": "Bolwetši bja sukiri (sukiri ye kgolo maleng)",
+      "hypertension": "Kgatelelo ye kgolo ya madi",
+      "heart_disease": "Mathata a pelo",
+      "kidney_disease": "Mathata a mahlo",
+      "liver_disease": "Mathata a sebete",
+      "hiv": "HIV ye botse",
+      "cancer": "Kankere (mohuta ofe le ofe)",
+      "autoimmune": "Mathata a tshepedišo ya go itšhireletša"
+    },
+    "current_medications": "Na gabjale o šomiša efe ya melemo ye e latelago?",
+    "medications": {
+      "blood_thinners": "Melemo ya go fokotša madi",
+      "immunosuppressants": "Melemo ya tshepedišo ya go itšhireletša",
+      "antibiotics": "Di-antibiotics",
+      "art": "Kalafo ya HIV (ARV/ART)",
+      "diabetes_meds": "Melemo ya bolwetši bja sukiri",
+      "heart_meds": "Melemo ya pelo",
+      "other_chronic": "Melemo ye mengwe ya nako ye telele"
+    },
+    "allergies": "Na o na le di-allergies go ye nngwe ya melemo ye?",
+    "allergy_types": {
+      "penicillin": "Penicillin",
+      "sulfa": "Melemo ya Sulfa",
+      "tetracycline": "Tetracycline",
+      "fluoroquinolones": "Di-antibiotics tša Fluoroquinolone",
+      "macrolides": "Di-antibiotics tša Macrolide",
+      "other": "Tše dingwe tša go se sepelelane le melemo"
+    },
+    "pregnancy_section": "Go Basadi Fela",
+    "pregnancy": "Na o a ima gabjale?",
+    "breastfeeding": "Na o a munogela gabjale?",
+    "consent": "Ke dumela dinyakišišo tša kalafo le kalafo",
+    "privacy_consent": "Ke dumela pholosi ya sephiri le melawana ya tirelo"
+  },
+  "test_selection": {
+    "title": "Kgetha Diphanele tša Dinyakišišo",
+    "step": "Kgetha Dinyakišišo Tša Gago",
+    "description": "Kgetha diphanele tša dinyakišišo tšeo o nyakago go di fetiša. O ka dira e tee goba tše pedi.",
+    "panel1": {
+      "title": "STD Blood Panel 1",
+      "description": "Dinyakišišo tše 6 tše di feletšego tša STI go tloga go genital swab",
+      "pathogens": ["Gonorrhea", "Gardnerella", "Trichomonas", "Candidiasis", "Chlamydia", "Mycoplasma"]
+    },
+    "panel2": {
+      "title": "STD Blood Panel 2",
+      "description": "Dinyakišišo tša 4 tša dilo tšeo di fetišwago ke madi",
+      "pathogens": ["HSV1 (Herpes 1)", "HSV2 (Herpes 2)", "HIV", "Syphilis"]
+    },
+    "select_all": "Kgetha Dinyakišišo ka Moka",
+    "continue_button": "Tšwela pele ka Dinyakišišo tše di Kgethilwego"
+  },
+  "std_test": {
+    "title": "Dipholo tša STD Blood Panel 1",
+    "step": "Ngwala Dipholo tša STD Blood Panel 1",
+    "upload_title": "Laeta Seswantšho sa Strip ya Nyakišišo",
+    "upload_desc": "Tšea seswantšho se se bonalago sa strip ya gago ya nyakišišo ya STD se se bontšhago mafensetere ka moka a dipholo",
+    "results_title": "Ngwala Dipholo Tša Gago tša Nyakišišo",
+    "results_desc": "Lebelela fensetere ye nngwe le ye nngwe ya nyakišišo gomme o kgethe sephetho seo o se bonago",
+    "pathogens": {
+      "gonorrhea": {
+        "name": "Gonorrhea",
+        "description": "Bolwetši bja ditwatsi bjo bo hlolago go ntšha le bohloko"
+      },
+      "gardnerella": {
+        "name": "Gardnerella",
+        "description": "Bacterial vaginosis ye e hlolago go ntšha go go sa tlwaelegago"
+      },
+      "tv": {
+        "name": "TV (Trichomonas)",
+        "description": "Sehlola se se hlolago go haha le go ntšha"
+      },
+      "candidiasis": {
+        "name": "Candidiasis",
+        "description": "Bolwetši bja tomoso bjo bo hlolago go haha le go ntšha go go teteano"
+      },
+      "ct": {
+        "name": "CT (Chlamydia)",
+        "description": "Bolwetši bja ditwatsi bjo bo sa tlwaelegago go ba le matšhwao"
+      },
+      "mg": {
+        "name": "MG (Mycoplasma)",
+        "description": "Bolwetši bja ditwatsi bjo bo hlolago matšhwao a moroto"
+      }
+    },
+    "result_options": {
+      "positive": "Positive (Mothaladi o Gona)",
+      "negative": "Negative (Ga go na Mothaladi)",
+      "invalid": "Ga o šome/Ga o bonala gabotse"
+    },
+    "help_guide": "O Nyaka Thušo ya go Bala Dipholo?",
+    "continue_button": "Tšwela pele go STD Blood Panel 2"
+  },
+  "blood_test": {
+    "title": "STD Blood Panel 2",
+    "step": "Ngwala Dipholo tša STD Blood Panel 2",
+    "upload_title": "Laeta Seswantšho sa Strip ya Nyakišišo",
+    "upload_desc": "Tšea seswantšho se se bonalago sa strip ya gago ya nyakišišo ya madi",
+    "results_title": "Ngwala Dipholo tša Nyakišišo",
+    "pathogens": {
+      "hsv1": {
+        "name": "HSV1 (Herpes Simplex Virus 1)",
+        "description": "Vaerasi ye e hlolago herpes ya molomo le ya ditho tša thobalano"
+      },
+      "hsv2": {
+        "name": "HSV2 (Herpes Simplex Virus 2)",
+        "description": "Vaerasi ye e hlolago herpes ya ditho tša thobalano"
+      },
+      "hiv": {
+        "name": "HIV (Human Immunodeficiency Virus)",
+        "description": "Vaerasi ye e amago tshepedišo ya go itšhireletša"
+      },
+      "syphilis": {
+        "name": "Syphilis (Treponema Pallidum)",
+        "description": "Bolwetši bja ditwatsi bjo bo nago le dikgato tše dintši"
+      }
+    },
+    "continue_button": "Tšwela pele go Hlahloba Dipholo"
+  },
+  "review_results": {
+    "title": "Hlahloba Dipholo",
+    "step": "Netefatša Tshedimošo",
+    "summary_title": "Kakaretšo ya Dipholo tša Nyakišišo",
+    "images_title": "Diswantšho tše di Laetšwego",
+    "panel1_image": "STD Blood Panel 1",
+    "panel2_image": "STD Blood Panel 2",
+    "results": {
+      "positive": "Positive",
+      "negative": "Negative",
+      "invalid": "Ga o šome",
+      "not_set": "Ga o a beakanywa"
+    },
+    "confirmation": "Ke netefatša gore dipholo ka moka le diswantšho di nepagetše",
+    "confirmation_required": "Hle netefatša gore dipholo ka moka le diswantšho di nepagetše.",
+    "continue_button": "Tšwela pele go Kgetho ya Lebenkele"
+  },
+  "store_selection": {
+    "title": "Kgetha Kemese",
+    "step": "Kgetha Lefelo la go Tšea",
+    "description": "Kgetha lefelo leo o nyakago go tšea gona melemo ya gago ye e ngwadilwego",
+    "search_placeholder": "Nyaka kemese goba lefelo...",
+    "location_permission": "Dumelela phihlelelo ya lefelo la dikemese tšeo di haufi",
+    "continue_button": "Netefatša Kgetho ya Kemese"
+  },
+  "confirmation": {
+    "title": "Prescription e Romelwe",
+    "success_title": "Nyakišišo e Fedile!",
+    "doctor_review": "Tshepedišo ya go Hlahloba ga Ngaka",
+    "review_desc": "Dipholo tša gago tša nyakišišo gabjale di a hlahlojwa ke ngaka ye e nago le bokgoni. O tla hwetša prescription ya gago ka gare ga metsotso ye 30.",
+    "timeline": {
+      "submitted": "Dipholo tša nyakišišo di romelwe",
+      "review": "Ngaka e hlahloba dipholo (metsotso ye 15-20)",
+      "prescription": "Prescription e romelwe kemeseng (metsotso ye 30)",
+      "pickup": "E lokišeditšwe go tšewa tsebišo"
+    },
+    "next_steps": "Ke eng seo se tla diregago ka morago?",
+    "steps": {
+      "doctor": "Ngaka ye e nago le bokgoni e tla hlahloba dipholo tša gago tša nyakišišo le histori ya gago ya kalafo",
+      "prescription": "Ge kalafo e nyakwa, prescription e tla hlolwa gomme e romelwe kemeseng ya gago ye e kgethilwego",
+      "notification": "O tla hwetša ditsebišo tša SMS le email ge prescription ya gago e šetše e lokile",
+      "pickup": "Etela kemese ya gago ye e kgethilwego go tšea melemo ya gago le ID ye e šomago"
+    },
+    "patient_id": "ID ya Mokudi",
+    "reference": "Nomoro ya Reference",
+    "pharmacy": "Kemese ye e Kgethilwego",
+    "estimated_time": "Nako ye e akantšwego ya go fetiša",
+    "new_test": "Thoma Nyakišišo ye Nngwe"
+  },
+  "errors": {
+    "incomplete_results": "Hle ngwala dipholo tša diphanele ka moka tša nyakišišo pele o tšwela pele.",
+    "image_required": "Hle laeta seswantšho sa strip ya gago ya nyakišišo pele o tšwela pele.",
+    "storage_warning": "Ga e kgone go boloka tshedimošo ya nyakišišo ka gare. Hle tšwela pele ka lebelo go fetiša.",
+    "missing_fields": "Hle tlatša ditšhemo ka moka tšeo di nyakegago.",
+    "network_error": "Phošo ya netweke. Hle hlahloba kgokagano ya gago gomme o leke gape."
+  },
+  "medical_info": {
+    "partner_safety": "Tshedimošo ya Polokego ya Molekane",
+    "treatment_recommendations": "Dikgakololo tša Kalafo"
+  }
+}

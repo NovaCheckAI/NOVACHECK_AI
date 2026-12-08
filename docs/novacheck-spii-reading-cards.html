@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaCheck — SPII Meeting Reading Cards</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f5;color:#203044;font:18px/1.6 Arial,Helvetica,sans-serif}main{max-width:1100px;margin:auto;padding:32px}
+header{margin-bottom:24px}h1{font-size:32px;line-height:1.2;margin:8px 0 14px}header p{font-size:16px;max-width:780px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:white;border:1px solid #cdd9e2;border-top:5px solid #246078;border-radius:8px;padding:24px;min-width:0}.number{font-size:13px;letter-spacing:1px;color:#496779;text-transform:uppercase;font-weight:bold}
+h2{font-size:23px;line-height:1.3;margin:10px 0 18px}p{margin:12px 0}.limit{font-size:15px;color:#4c5e6c;border-top:1px solid #dce4ea;padding-top:12px}
+footer{margin-top:26px;font-size:13px;color:#4c5e6c}a{color:#20516a}
+@media(max-width:650px){main{padding:20px}.cards{grid-template-columns:1fr}h1{font-size:28px}}
+@media print{@page{size:A4;margin:14mm}body{background:white;font-size:13px;line-height:1.5}main{padding:0}header{margin-bottom:14px}h1{font-size:24px}header p{font-size:11px}.cards{display:block}.card{border:1px solid #aebfcb;border-top:3px solid #246078;border-radius:0;padding:15px 18px;margin:0 0 12px;break-inside:avoid}.number{font-size:10px}h2{font-size:17px;margin:6px 0 10px}p{margin:7px 0}.limit{font-size:11px;padding-top:7px}footer{font-size:9px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>NovaCheck: SPII Reading Cards</h1>
+<p>Short answers to read aloud in the meeting. Start with Card 1. Each card covers one question.</p>
+<p><strong>Draft meeting notes.</strong> Current features and future plans are kept separate. Accuracy, uniqueness and funding eligibility still need evidence.</p>
+</header>
+<div class="cards">
+
+<article class="card">
+<div class="number">Card 01 · The app</div>
+<h2>What does NovaCheck do?</h2>
+<p>NovaCheck helps read supported rapid tests from a photograph.</p>
+<p>One test device can have several windows for different infections.</p>
+<p>We aim to check each window and send the reading into a clinical-review process.</p>
+<p class="limit">An AI reading is not a confirmed diagnosis or permission to prescribe.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 02 · The backend</div>
+<h2>What makes our backend different?</h2>
+<p>The backend is the software running on our server.</p>
+<p>It does not simply display an AI answer.</p>
+<p>Our own code checks the labels, windows and line evidence before accepting a reading.</p>
+<p class="limit">These are custom features. We still need comparisons to prove they are unique or better.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 03 · Our checks</div>
+<h2>What does our own code check?</h2>
+<p>Do the label, window and reading counts match?</p>
+<p>Do the reported lines support the result?</p>
+<p>Is the control line present?</p>
+<p class="limit">A missing control must not become a reassuring negative result. Label-to-window matching still relies mainly on AI.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 04 · Comparing readings</div>
+<h2>Why read the image three times?</h2>
+<p>Our standard method compares three AI readings.</p>
+<p>Two must agree on the result and line evidence.</p>
+<p>If any reading sees a test line that an accepted non-positive result would ignore, this method asks for a retake.</p>
+<p class="limit">All three use the same model. Agreement can still be wrong.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 05 · Line positions</div>
+<h2>Do we check where the lines are?</h2>
+<p>Yes. A separate method groups possible colored lines into rows and columns.</p>
+<p>It supports only certain aligned test layouts.</p>
+<p class="limit">It assumes a top control row and uses browser-supplied positions. Server extraction is future work. Card 4’s retake rule does not apply to this separate method.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 06 · Current stage</div>
+<h2>What works today?</h2>
+<p>We have a working software prototype.</p>
+<p>It analyzes images, checks readings, stores structured scan records and supports authorized clinician approval.</p>
+<p class="limit">Clinical accuracy, broad kit support and user capacity are not yet proven. We have not assigned a completion percentage.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 07 · APIs</div>
+<h2>Which services do we use?</h2>
+<p><strong>OpenAI GPT-4o:</strong> examines the photograph.</p>
+<p><strong>Neon PostgreSQL:</strong> stores structured records.</p>
+<p><strong>SMTP / Nodemailer:</strong> email code in older workflows; live delivery is unverified.</p>
+<p>Our own APIs connect the screens to the backend.</p>
+<p class="limit">An API is a software connection. Using these services is not our invention.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 08 · Amazon Web Services</div>
+<h2>How could AWS help?</h2>
+<p><strong>S3:</strong> private research-image storage.</p>
+<p><strong>SQS / Lambda:</strong> background processing.</p>
+<p><strong>SageMaker:</strong> expert labeling and later experiments.</p>
+<p><strong>CloudWatch:</strong> error monitoring.</p>
+<p class="limit">Future options—not connected today. AWS hosting alone does not establish POPIA compliance.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 09 · Learning</div>
+<h2>Does the app learn from photos?</h2>
+<p>Not today.</p>
+<p>A future research dataset would need separate permission, private storage and expert labels.</p>
+<p>We would test changes before releasing them.</p>
+<p class="limit">An AI prediction is not a verified label. Images go to OpenAI for analysis; provider retention terms need checking.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 10 · Funding</div>
+<h2>What would SPII funding develop?</h2>
+<p>Make the server find and verify line positions itself.</p>
+<p>Improve label matching and faint-line checks on agreed test types.</p>
+<p>Measure whether our combined methods improve on AI alone.</p>
+<p class="limit">The funding case is technical development and testing—not simply adding screens or cloud services.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 11 · Evidence</div>
+<h2>How will we prove it works?</h2>
+<p>Use independently reviewed test images.</p>
+<p>Keep final test images separate from development.</p>
+<p>Measure missed lines, wrong readings, missing controls, retakes and reading time.</p>
+<p class="limit">Agree targets first. Medical accuracy needs a suitable reference standard and qualified oversight.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 12 · Milestones</div>
+<h2>What are the three stages?</h2>
+<p><strong>1. Measure:</strong> define supported tests and record current performance.</p>
+<p><strong>2. Improve:</strong> build and compare the reading methods.</p>
+<p><strong>3. Pilot:</strong> test in an approved setting.</p>
+<p class="limit">Each stage needs a report, agreed targets and a recorded acceptance decision.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 13 · Safety and privacy</div>
+<h2>How will we protect patients?</h2>
+<p>Keep results tied to the correct scan.</p>
+<p>Require authorized clinician approval.</p>
+<p>Check access, storage, logs, deletion and provider data handling.</p>
+<p class="limit">Some controls exist. Older image/data routes need hardening. Full security and POPIA compliance are not established.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 14 · Speed and failures</div>
+<h2>What if a service fails?</h2>
+<p>The app should return an error or retake request—not invent a result.</p>
+<p>We still need load tests, outage tests and clear timeout rules.</p>
+<p class="limit">We do not claim a proven speed or user limit. Another AI model must be tested before replacing the current one.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 15 · Costs</div>
+<h2>How will we justify the budget?</h2>
+<p>List each task, responsible person, hours and supported rate.</p>
+<p><strong>Hours × rate = personnel cost.</strong></p>
+<p>Add milestone costs, supplier quotes and the applicant’s contribution.</p>
+<p class="limit">Funding amount: R[ ]. Duration: [ ]. Confirm current SPII cost and payment rules.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 16 · Ownership and local benefit</div>
+<h2>Who owns the technology?</h2>
+<p>The applicant must prove ownership of our project-created code and other assets.</p>
+<p>Provide company details, contributor agreements and local jobs/skills plans.</p>
+<p class="limit">Company: [ ]. OpenAI and AWS keep ownership of their technology. Research data needs separate use rights.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 17 · Customers</div>
+<h2>Who could use it?</h2>
+<p>Possible customers include clinics, pharmacies and screening programmes.</p>
+<p>We must compare existing readers and confirm buyer demand.</p>
+<p class="limit">Customers, pricing, pilot partners and local benefits still need evidence. These are not confirmed sales.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 18 · Closing answer</div>
+<h2>Why is this worth developing?</h2>
+<p>“We combine AI observations with our own rapid-test checks.</p>
+<p>We want to make those checks independently verifiable and measure whether they improve reliability.</p>
+<p>That is the technical work we are asking SPII to assess.”</p>
+<p class="limit">Do not claim proven uniqueness, clinical accuracy or funding eligibility yet.</p>
+</article>
+
+</div>
+<footer>
+<p>NovaCheck · Applicant-prepared meeting cards · 21 October 2026. Simplified from the complete technical assessment; no new audit or clinical study was performed. Not an official SPII decision or medical approval. The complete assessment is retained separately.</p>
+<p>Programme reference: <a href="https://www.thedtic.gov.za/financial-and-non-financial-support/incentives/support-programme-for-industrial-innovation-spii/">the dtic — SPII</a>. Confirm current programme requirements.</p>
+</footer>
+</main>
+</body>
+</html>

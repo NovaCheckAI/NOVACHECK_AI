@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaCheck | Developmental architecture schematic</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b3a;
+      --muted: #526575;
+      --line: #cfdae2;
+      --paper: #f3f7f9;
+      --white: #fff;
+      --navy: #16364a;
+      --teal: #087e83;
+      --blue: #236ab3;
+      --gold: #a76500;
+      --pale-blue: #eaf3fb;
+      --pale-teal: #e8f6f4;
+      --pale-gold: #fff5df;
+      --green: #286c52;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { max-width: 1200px; margin: 0 auto; padding: 34px 28px 48px; }
+    .eyebrow { color: var(--teal); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 8px 0 8px; max-width: 900px; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+    .intro { max-width: 850px; margin: 0; color: var(--muted); font-size: 17px; }
+    .hero {
+      margin: 24px 0 24px;
+      padding: 18px 21px;
+      border: 1px solid #b7dcd8;
+      border-left: 5px solid var(--teal);
+      border-radius: 14px;
+      background: var(--pale-teal);
+    }
+    .hero strong { display: block; margin-bottom: 4px; color: #075b60; font-size: 16px; }
+    .hero p { margin: 0; }
+    .hero .scope { margin-top: 8px; font-size: 13px; }
+    h2 { margin: 29px 0 12px; font-size: 21px; letter-spacing: -.02em; }
+    .legend { display: flex; flex-wrap: wrap; gap: 9px 18px; margin: 15px 0; color: var(--muted); font-size: 13px; }
+    .legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .implemented { background: var(--blue); }
+    .developmental { background: var(--teal); }
+    .funded { background: var(--gold); }
+    .diagram-wrap {
+      overflow-x: auto;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: 0 8px 28px #16364a0a;
+    }
+    svg { display: block; width: 100%; min-width: 900px; height: auto; }
+    .lane { fill: #f7fafc; stroke: #dce5eb; stroke-width: 1.5; }
+    .node { stroke-width: 1.5; rx: 13; }
+    .node-blue { fill: var(--pale-blue); stroke: #91b9de; }
+    .node-teal { fill: var(--pale-teal); stroke: #87c9c2; }
+    .node-gold { fill: var(--pale-gold); stroke: #e3c078; }
+    .node-white { fill: #fff; stroke: #cbd8e0; }
+    .node-title { fill: var(--ink); font-size: 16px; font-weight: 750; }
+    .node-copy { fill: #42596a; font-size: 12.5px; }
+    .small-label { fill: #64798a; font-size: 11px; font-weight: 750; letter-spacing: .08em; }
+    .arrow { fill: none; stroke: #57778d; stroke-width: 2; marker-end: url(#arrow); }
+    .side-arrow { fill: none; stroke: var(--teal); stroke-width: 2; stroke-dasharray: 6 5; marker-end: url(#arrowTeal); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+    }
+    .card h3 { margin: 0 0 5px; font-size: 15px; }
+    .card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .codebox {
+      margin: 12px 0 0;
+      padding: 18px;
+      overflow-x: auto;
+      border-radius: 13px;
+      background: #102332;
+      color: #e8f2f7;
+      font: 12.5px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: pre;
+    }
+    .caption { margin: 9px 0 0; color: var(--muted); font-size: 12px; }
+    .next {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: #fff5df;
+      border: 1px solid #ead09a;
+    }
+    .next h2 { margin: 0 0 7px; color: #79500b; font-size: 18px; }
+    .next p { margin: 0; color: #614d2a; }
+    footer { margin-top: 20px; color: #6b7e8a; font-size: 11px; }
+    .detail-page { margin-top: 42px; }
+    .compact-page .detail-card { padding: 8px; }
+    .compact-page .detail-card p, .compact-page .detail-card li { font-size: 9.5px; line-height: 1.32; }
+    .compact-page .detail-grid { gap: 6px; }
+    .compact-page .detail-banner { margin: 6px 0; padding: 8px 10px; font-size: 10px; }
+    .compact-page .status-table { font-size: 9px; }
+    .compact-page .status-table th, .compact-page .status-table td { padding: 4px 6px; }
+    .detail-page h2 { margin-top: 0; }
+    .detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .detail-card { border: 1px solid var(--line); border-radius: 10px; padding: 11px; background: #fff; }
+    .detail-card h3 { margin: 0 0 5px; font-size: 13px; }
+    .detail-card p, .detail-card li { margin: 0; color: var(--muted); font-size: 10.5px; line-height: 1.4; }
+    .detail-card ul { padding-left: 16px; margin: 5px 0 0; }
+    .detail-card li + li { margin-top: 3px; }
+    .detail-banner { padding: 10px 12px; border-radius: 10px; background: var(--pale-blue); border: 1px solid #b6d0e5; margin: 9px 0; font-size: 11px; }
+    .micro-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 10px 0; }
+    .micro-step { border: 1px solid #cbd8e0; border-radius: 9px; padding: 8px; background: #fff; min-height: 82px; }
+    .micro-step b { display: block; font-size: 11px; margin-bottom: 4px; }
+    .micro-step span { display: block; color: var(--muted); font-size: 9.5px; line-height: 1.35; }
+    .status-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+    .status-table th, .status-table td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+    .status-table th { background: #edf3f7; }
+    .footnote { color: var(--muted); font-size: 9px; margin-top: 8px; }
+    .detail-footer { margin-top: 9px; padding-top: 6px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; }
+    @media (max-width: 760px) {
+      .detail-grid { grid-template-columns: 1fr; }
+      .micro-flow { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      main { padding: 24px 16px 34px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: letter landscape; margin: 0.42in; }
+      body { background: #fff; }
+      main { max-width: none; padding: 0; }
+      .diagram-wrap, .card, .hero, .next { box-shadow: none; break-inside: avoid; }
+      .diagram-wrap { overflow: visible; }
+      svg { min-width: 0; }
+      h2 { margin: 18px 0 8px; break-after: avoid; }
+      .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .card { padding: 10px; }
+      .codebox { padding: 12px; font-size: 10px; line-height: 1.45; }
+      .next { margin-top: 12px; padding: 12px; }
+      footer { margin-top: 12px; }
+      .detail-page { break-before: page; margin-top: 0; }
+      .detail-page h2 { margin-top: 0; }
+      .detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+      .detail-card { border: 1px solid var(--line); border-radius: 10px; padding: 11px; background: #fff; break-inside: avoid; }
+      .detail-card h3 { margin: 0 0 5px; font-size: 13px; }
+      .detail-card p, .detail-card li { margin: 0; color: var(--muted); font-size: 10.5px; line-height: 1.4; }
+      .detail-card ul { padding-left: 16px; margin: 5px 0 0; }
+      .detail-card li + li { margin-top: 3px; }
+      .detail-banner { padding: 10px 12px; border-radius: 10px; background: var(--pale-blue); border: 1px solid #b6d0e5; margin: 9px 0; font-size: 11px; }
+      .micro-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 10px 0; }
+      .micro-step { border: 1px solid #cbd8e0; border-radius: 9px; padding: 8px; background: #fff; min-height: 82px; }
+      .micro-step b { display: block; font-size: 11px; margin-bottom: 4px; }
+      .micro-step span { display: block; color: var(--muted); font-size: 9.5px; line-height: 1.35; }
+      .code-mini { background: #102332; color: #e8f2f7; padding: 10px; border-radius: 9px; font: 9px/1.45 ui-monospace, monospace; white-space: pre-wrap; }
+      .status-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+      .status-table th, .status-table td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+      .status-table th { background: #edf3f7; }
+      .footnote { color: var(--muted); font-size: 9px; margin-top: 8px; }
+      .detail-footer { margin-top: 9px; padding-top: 6px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; }
+      @media print {
+        .detail-grid { gap: 7px; }
+        .detail-card { padding: 8px; }
+        .micro-flow { gap: 5px; }
+        .micro-step { padding: 6px; min-height: 72px; }
+      }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">NovaCheck AI · Developmental-stage prototype</div>
+  <h1>Kit-bound cassette reading with a separate pixel-evidence pathway</h1>
+  <p class="intro">The prototype links each supported cassette design to its own target inventory and geometry rules, then keeps exploratory image measurements separate from the clinician-facing reading.</p>
+
+  <section class="hero">
+    <strong>Emerging differentiator</strong>
+    <p>A scanned kit code selects the matching cassette profile. That profile constrains which labels, physical windows and marker positions the backend expects—including a single CHL/GON window with one shared control and two distinct targets. A parallel geometry sidecar measures those mapped positions without changing the clinical result.</p>
+    <p class="scope"><strong>Three-kit scope:</strong> this architecture covers NVC-KIT-V1-001, NVC-KIT-V1-002 and NVC-KIT-V1-003. CHL/GON is one special layout within the three-kit system, not the only supported cassette.</p>
+  </section>
+
+  <h2>Application flow and backend architecture</h2>
+  <div class="legend">
+    <span><i class="dot implemented"></i> Prototype workflow and backend</span>
+    <span><i class="dot developmental"></i> Developmental geometry / pixel evidence</span>
+    <span><i class="dot funded"></i> Planned funded development</span>
+  </div>
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 1120 650" role="img" aria-labelledby="diagramTitle diagramDesc">
+      <title id="diagramTitle">NovaCheck scan and evidence flow</title>
+      <desc id="diagramDesc">A cassette photo passes through QR and kit-profile checks to a repeated vision reading and clinician review. A separate developmental branch maps cassette geometry and measures pixels.</desc>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#57778d"/></marker>
+        <marker id="arrowTeal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#087e83"/></marker>
+      </defs>
+      <rect class="lane" x="12" y="16" width="1096" height="220" rx="16"/>
+      <text class="small-label" x="30" y="42">PRIMARY SCAN AND CLINICIAN REVIEW</text>
+
+      <rect class="node node-blue" x="32" y="76" width="178" height="126"/>
+      <text class="node-title" x="50" y="105">1 · Capture</text>
+      <text class="node-copy" x="50" y="130">
+        <tspan x="50" dy="0">Camera scan or photo upload</tspan>
+        <tspan x="50" dy="19">of a supported cassette</tspan>
+        <tspan x="50" dy="19">with its kit code visible</tspan>
+      </text>
+
+      <rect class="node node-blue" x="250" y="76" width="205" height="126"/>
+      <text class="node-title" x="268" y="105">2 · Match kit profile</text>
+      <text class="node-copy" x="268" y="130">
+        <tspan x="268" dy="0">Decode QR / kit code</tspan>
+        <tspan x="268" dy="19">Check selected profile</tspan>
+        <tspan x="268" dy="19">Reject missing or mismatched kit</tspan>
+      </text>
+
+      <rect class="node node-blue" x="495" y="76" width="220" height="126"/>
+      <text class="node-title" x="513" y="105">3 · Read image</text>
+      <text class="node-copy" x="513" y="130">
+        <tspan x="513" dy="0">Three OpenAI vision reads inspect</tspan>
+        <tspan x="513" dy="19">printed labels, windows and</tspan>
+        <tspan x="513" dy="19">C / target-line positions</tspan>
+      </text>
+
+      <rect class="node node-blue" x="755" y="76" width="160" height="126"/>
+      <text class="node-title" x="773" y="105">4 · Check</text>
+      <text class="node-copy" x="773" y="130">
+        <tspan x="773" dy="0">Consensus + profile</tspan>
+        <tspan x="773" dy="19">target/window checks</tspan>
+        <tspan x="773" dy="19">form the scan reading</tspan>
+      </text>
+
+      <rect class="node node-white" x="955" y="76" width="132" height="126"/>
+      <text class="node-title" x="973" y="105">5 · Review</text>
+      <text class="node-copy" x="973" y="130">
+        <tspan x="973" dy="0">Clinician reviews</tspan>
+        <tspan x="973" dy="19">the result and</tspan>
+        <tspan x="973" dy="19">guidance</tspan>
+      </text>
+
+      <path class="arrow" d="M210 139 H242"/>
+      <path class="arrow" d="M455 139 H487"/>
+      <path class="arrow" d="M715 139 H747"/>
+      <path class="arrow" d="M915 139 H947"/>
+
+      <rect class="lane" x="12" y="260" width="1096" height="222" rx="16"/>
+      <text class="small-label" x="30" y="286">PARALLEL DEVELOPMENTAL GEOMETRY / PIXEL-EVIDENCE SIDECAR</text>
+      <rect class="node node-teal" x="250" y="310" width="205" height="126"/>
+      <text class="node-title" x="268" y="339">A · Map the cassette</text>
+      <text class="node-copy" x="268" y="364">
+        <tspan x="268" dy="0">Locate outer border, labels,</tspan>
+        <tspan x="268" dy="19">result windows, strip areas</tspan>
+        <tspan x="268" dy="19">and printed marker positions</tspan>
+      </text>
+
+      <rect class="node node-teal" x="495" y="310" width="220" height="126"/>
+      <text class="node-title" x="513" y="339">B · Enforce kit geometry</text>
+      <text class="node-copy" x="513" y="364">
+        <tspan x="513" dy="0">Rectify the mapped strip;</tspan>
+        <tspan x="513" dy="19">give C and each target its</tspan>
+        <tspan x="513" dy="19">own measurement region</tspan>
+      </text>
+
+      <rect class="node node-teal" x="755" y="310" width="210" height="126"/>
+      <text class="node-title" x="773" y="339">C · Measure evidence</text>
+      <text class="node-copy" x="773" y="364">
+        <tspan x="773" dy="0">Record contrast, background</tspan>
+        <tspan x="773" dy="19">noise, signal-to-noise and</tspan>
+        <tspan x="773" dy="19">spatial / stability measures</tspan>
+      </text>
+
+      <rect class="node node-white" x="982" y="310" width="105" height="126"/>
+      <text class="node-title" x="996" y="339">Report</text>
+      <text class="node-copy" x="996" y="364">
+        <tspan x="996" dy="0">Separate from</tspan>
+        <tspan x="996" dy="19">the clinical</tspan>
+        <tspan x="996" dy="19">reading</tspan>
+      </text>
+
+      <path class="side-arrow" d="M605 202 V300"/>
+      <path class="side-arrow" d="M455 373 H487"/>
+      <path class="side-arrow" d="M715 373 H747"/>
+      <path class="side-arrow" d="M965 373 H974"/>
+
+      <rect class="lane" x="12" y="506" width="1096" height="124" rx="16"/>
+      <text class="small-label" x="30" y="532">KIT PROFILE EXAMPLES</text>
+      <text class="node-title" x="34" y="566">NVC-KIT-V1-001</text>
+      <text class="node-copy" x="34" y="590">3 windows · GV / TV / CA</text>
+      <text class="node-title" x="392" y="566">NVC-KIT-V1-002</text>
+      <text class="node-copy" x="392" y="590">1 shared-control window · CHL / GON</text>
+      <text class="node-title" x="785" y="566">NVC-KIT-V1-003</text>
+      <text class="node-copy" x="785" y="590">4 windows · HBsAg / HCV / HIV / Syphilis</text>
+    </svg>
+  </div>
+
+  <h2>What makes the shared-control kit logic distinctive in this prototype</h2>
+  <div class="cards">
+    <article class="card">
+      <h3>Kit-specific profile</h3>
+      <p>The backend binds a scanned kit code to the expected printed labels, target diseases, physical window count and layout rule.</p>
+    </article>
+    <article class="card">
+      <h3>One physical window, two targets</h3>
+      <p>CHL and GON remain separate target entries while sharing the same window geometry and control position. A CHL line is not treated as a GON line, or vice versa.</p>
+    </article>
+    <article class="card">
+      <h3>Separate pixel-evidence path</h3>
+      <p>Mapped control and target positions each receive their own image region and exploratory measurements. This evidence is kept separate from clinical result formation.</p>
+    </article>
+  </div>
+
+  <h2>Code shaping the CHL/GON geometry rule</h2>
+  <pre class="codebox"><code>const byLabel = new Map(observation.windows.map(
+  (window) =&gt; [normalise(window.printedLabel), window]
+));
+const chl = byLabel.get("chl");
+const gon = byLabel.get("gon");
+
+if (
+  !chl || !gon ||
+  !chl.windowId || chl.windowId !== gon.windowId ||
+  JSON.stringify(chl.windowQuad) !== JSON.stringify(gon.windowQuad) ||
+  JSON.stringify(chl.stripQuad) !== JSON.stringify(gon.stripQuad) ||
+  !chl.markers.some((marker) =&gt; marker.text === "C") ||
+  !chl.markers.some((marker) =&gt; marker.text === "CHL") ||
+  !gon.markers.some((marker) =&gt; marker.text === "C") ||
+  !gon.markers.some((marker) =&gt; marker.text === "GON")
+) {
+  throw new Error("Shared-control target mapping is ambiguous");
+}</code></pre>
+  <p class="caption">This is the structural validation in the developmental mapping code, simplified for readability. It ensures both targets refer to one physical window while retaining their own marker identities.</p>
+
+  <section class="next">
+    <h2>SPII development pathway</h2>
+    <p>Funding would support the next build phase: complete the kit-specific mapping and pixel-evidence engine, work with labelled examples from these same three cassette kits, refine calibration, and proceed into a clinician-led pilot with results checked against the kits’ reference interpretation.</p>
+  </section>
+  <footer>NovaCheck developmental architecture · Internal schematic for funding discussion · Not a claim of national or global exclusivity.</footer>
+
+  <section class="detail-page">
+    <div class="eyebrow">Detailed view · information capture</div>
+    <h2>1. What enters the system, and how a scan is prepared</h2>
+    <p class="intro">The scan starts with a clinician-selected kit profile and a photograph of one cassette. The camera guide helps frame the object; it is not the diagnostic reader.</p>
+    <div class="micro-flow">
+      <div class="micro-step"><b>A · Select supported kit</b><span>The app holds the expected kit code, printed target labels, specimen-use note, physical window count and layout rule for one of three kit profiles.</span></div>
+      <div class="micro-step"><b>B · Capture or upload</b><span>Camera uses the rear-facing camera where available. A saved original photo can also be uploaded. The operator is asked to show the full cassette and printed code.</span></div>
+      <div class="micro-step"><b>C · Guide and steady</b><span>Live frames are reduced for a light cassette-box detector. It checks for a cassette-like rectangle and stable position across six fresh frames. This only triggers capture.</span></div>
+      <div class="micro-step"><b>D · Prepare image</b><span>A small preview detects the cassette boundary. The app crops around it when found, keeps the full frame if not found, limits the long edge to 2,048 px and encodes a JPEG image.</span></div>
+      <div class="micro-step"><b>E · Gather hints</b><span>A browser-side colour scan records candidate red/magenta horizontal strokes as normalized coordinates. These are locations to inspect—not positive, negative, control or validity calls.</span></div>
+    </div>
+    <div class="detail-grid">
+      <article class="detail-card"><h3>Captured / transmitted fields</h3><ul>
+        <li>Image data URL, supported image format and size-limited payload</li>
+        <li>Selected kit profile ID</li>
+        <li>Optional band-candidate coordinates from the same prepared image</li>
+        <li>No specimen-type verification: the clinician follows the insert and performs the specimen workflow</li>
+      </ul></article>
+      <article class="detail-card"><h3>QR profile gate</h3><p>The QR is decoded from the image and must match a registered kit code and the selected profile. Missing, unknown or mismatched codes stop analysis. In this prototype each code identifies a kit design/profile; it is not yet a unique per-cassette serial, anti-counterfeit credential or one-time activation token.</p></article>
+      <article class="detail-card"><h3>Why automatic capture is separate</h3><p>The box detector uses shape, brightness and frame stability to help the user capture a steady image. It does not identify disease, inspect control bands, validate the specimen or decide whether a cassette result is valid.</p></article>
+    </div>
+    <div class="detail-banner"><strong>Capture boundary:</strong> Camera capture is configured with environment-facing camera preference and ideal 1920 × 1080 dimensions. The app does not currently lock exposure, focus, white balance, holder height or illumination; those are planned controlled-capture inputs, not demonstrated app settings.</div>
+    <h2>Image and code hand-off</h2>
+    <pre class="codebox"><code>prepared = encodeScanImage(cameraFrameOrUploadedPhoto)
+  → { image: prepared.dataUrl, bandEvidence: prepared.bandEvidence }
+
+POST /api/analyze-cassette
+  { image, bandEvidence, kitProfileId }
+
+Server: size/type limits → decode QR from image → resolve profile
+        → reject if QR profile does not match selected profile</code></pre>
+    <p class="footnote">The image remains in the current scan/session flow. The geometric sidecar hashes the image for report consistency; a hash alone does not prove who captured the image or where it came from.</p>
+    <div class="detail-footer">NovaCheck AI · Developmental-stage technical schematic · Page 2</div>
+  </section>
+
+  <section class="detail-page">
+    <div class="eyebrow">Detailed view · information processing</div>
+    <h2>2. Backend reading pipeline and decision gates</h2>
+    <div class="micro-flow">
+      <div class="micro-step"><b>1 · Validate request</b><span>Rate limit, require supported profile, validate image data URL and cap image size. Reject unsupported or malformed input.</span></div>
+      <div class="micro-step"><b>2 · Verify kit binding</b><span>Decode the QR from the image; map code to profile; require agreement with the profile selected in the app.</span></div>
+      <div class="micro-step"><b>3 · Read image 3 times</b><span>Three GPT-4o Vision requests use distinct read / verify / fresh-read instructions and request structured JSON for labels, windows, markers and bands.</span></div>
+      <div class="micro-step"><b>4 · Reconcile observations</b><span>Validate each response, normalize labels, compare target inventory and results, and form a consensus. A visible target band cannot be voted away by the other reads.</span></div>
+      <div class="micro-step"><b>5 · Enforce profile rules</b><span>Require the profile’s target set and physical window count. Reject unreadable, low-confidence, unsupported, mismatched or incomplete readings rather than filling gaps as negative.</span></div>
+    </div>
+    <div class="detail-grid">
+      <article class="detail-card"><h3>What the vision output describes</h3><p>Whether the image looks like a cassette; printed panel labels in visual order; physical-window and target counts; visible C/test-marker positions; per-target positive / negative / invalid; confidence and notes. The output is checked against the selected kit’s expected inventory.</p></article>
+      <article class="detail-card"><h3>How statuses are defined in the prototype</h3><ul>
+        <li><strong>Positive:</strong> control position and that target’s own test position are observed.</li>
+        <li><strong>Negative:</strong> control position is observed and no target band is observed.</li>
+        <li><strong>Invalid:</strong> required control is absent or not confirmable; a visible test line without control remains invalid.</li>
+      </ul></article>
+      <article class="detail-card"><h3>What three reads do—and do not—mean</h3><p>They provide prompt-varied readings plus software reconciliation. They are three calls to the same GPT-4o model, not three independent algorithms, cameras, laboratories or clinical confirmations. Agreement improves a consistency gate but does not establish diagnostic accuracy.</p></article>
+    </div>
+    <h2>Kit profile rules applied during reconciliation</h2>
+    <table class="status-table">
+      <thead><tr><th>Profile code</th><th>Expected visible labels</th><th>Physical layout constraint</th><th>Profile-level acceptance check</th></tr></thead>
+      <tbody>
+        <tr><td>NVC-KIT-V1-001</td><td>GV · TV · CA</td><td>3 separate result windows; each label is paired to its spatially aligned window.</td><td>All three configured targets and three physical windows must be represented.</td></tr>
+        <tr><td>NVC-KIT-V1-002</td><td>CHL · GON</td><td>1 physical window; one shared C control; distinct CHL and GON target positions.</td><td>Two target records share one window ID and geometry; own target markers stay distinct. If shared C is absent, both are invalid.</td></tr>
+        <tr><td>NVC-KIT-V1-003</td><td>HBsAg · HCV · HIV · Syphilis</td><td>4 separate result windows; each has its own C/T positions.</td><td>All four configured targets and four physical windows must be represented.</td></tr>
+      </tbody>
+    </table>
+    <div class="detail-banner"><strong>Safe failure behavior:</strong> A missing QR, wrong kit, unreadable labels, disagreement, incomplete result set, invalid response shape, missing control or backend service failure produces an error / retake path. Missing data is not silently converted to a negative result.</div>
+    <div class="detail-footer">NovaCheck AI · Developmental-stage technical schematic · Page 3</div>
+  </section>
+
+  <section class="detail-page">
+    <div class="eyebrow">Detailed view · geometric and pixel evidence</div>
+    <h2>3. Parallel mapping sidecar: from cassette borders to separate line measurements</h2>
+    <p class="intro">Alongside the primary vision read, the developmental sidecar attempts to describe where the cassette, labels, windows, membrane strips and printed C / target markers are in the photograph. It is explicitly shadow-only: it does not change the main reading.</p>
+    <div class="micro-flow">
+      <div class="micro-step"><b>A · Find the outer body</b><span>Vision observations propose four normalized image points for the cassette border and four-point regions for labels, windows and exposed strips.</span></div>
+      <div class="micro-step"><b>B · Require map agreement</b><span>At least two complete observations must agree within coordinate tolerances. Missing, conflicting, ambiguous or out-of-frame geometry returns “unavailable.”</span></div>
+      <div class="micro-step"><b>C · Validate structure</b><span>Check expected label inventory, quadrilateral shape, border area, label-to-window assignment, strip containment, marker uniqueness and non-overlap.</span></div>
+      <div class="micro-step"><b>D · Rectify each strip</b><span>A projective transform maps the photographed membrane to a standard 80 × 320 or 320 × 80 image, according to the strip’s mapped flow axis.</span></div>
+      <div class="micro-step"><b>E · Measure each marker</b><span>Separate, non-overlapping measurement regions are centred on printed marker positions. Control C and each target marker get their own measurement and reported status.</span></div>
+    </div>
+    <div class="detail-grid">
+      <article class="detail-card"><h3>Geometry checks</h3><ul>
+        <li>Coordinates stay inside the photograph and cassette</li><li>Result strip stays inside its physical result window</li>
+        <li>Printed control and target positions have unique names and separation</li><li>Window labels map to the nearest unambiguous window</li>
+        <li>For CHL/GON: same window ID, same physical window and strip geometry, shared C coordinate, separate CHL and GON markers</li>
+      </ul></article>
+      <article class="detail-card"><h3>Pixel evidence calculated</h3><ul>
+        <li>Per-region darkness profile along the mapped flow axis</li><li>Local contrast relative to nearby background</li>
+        <li>Estimated background noise and signal-to-noise ratio</li><li>Spatial support across five strip segments</li>
+        <li>Stability under small position and region-size changes</li><li>Image hash and report hash for consistency checks</li>
+      </ul></article>
+      <article class="detail-card"><h3>Sidecar outcomes</h3><p><strong>Mapped:</strong> geometry was structurally usable for developmental measurements. <strong>Unavailable:</strong> mapping or resolution checks did not support a safe measurement. A localised signal may be described as stable, fragile, absent by the demonstrator, or capture-limited—but none of these labels is a clinical test result.</p></article>
+    </div>
+    <pre class="codebox"><code>for each printed marker in each mapped strip:
+  region = marker-centred span, bounded away from neighbouring markers
+  measurement = analyseLineEvidence(rectifiedStrip, region, flowAxis)
+  report(marker, printedPosition, region, contrast, noise, SNR,
+         spatialSupport, perturbationStability, flags)
+
+Sidecar output: developmentalMapping
+Primary result: visionReading → consensus + kit checks
+There is no code path from sidecar status to positive/negative/invalid.</code></pre>
+    <div class="detail-banner"><strong>Calibration status:</strong> Geometry is derived from the image; optical calibration and manufacturer-verified profiles are not yet established. Current contrast/SNR/stability values are engineering-demonstration parameters—not validated assay thresholds, sensitivity, specificity or diagnostic confidence.</div>
+    <div class="detail-footer">NovaCheck AI · Developmental-stage technical schematic · Page 4</div>
+  </section>
+
+  <section class="detail-page compact-page">
+    <div class="eyebrow">Detailed view · output, limits and development path</div>
+    <h2>4. What is returned, what a clinician sees, and what remains behind the scenes</h2>
+    <div class="detail-grid">
+      <article class="detail-card"><h3>Backend response package</h3><ul>
+        <li>Kit profile ID and kit code</li><li>Panel name, printed labels, window / target counts</li>
+        <li>Per-target result and overall control state</li><li>Confidence and short explanatory notes</li>
+        <li>Signed, time-limited collection-proof tokens for the result workflow</li>
+        <li>Separate developmental mapping report, including marker-level evidence when mapping succeeds</li>
+      </ul></article>
+      <article class="detail-card"><h3>Clinician-facing prototype</h3><p>The app brings the cassette’s recognized targets into one report, displays positive / negative / invalid statuses, surfaces labels it could not assess, and states that the AI reading is preliminary and requires clinician verification. The geometric/pixel sidecar is not the clinician’s diagnostic result.</p></article>
+      <article class="detail-card"><h3>Information boundaries</h3><p>Clinician remains responsible for specimen collection, interpretation in context and final decisions. The prototype does not authenticate a clinician from this scan endpoint, verify specimen type, independently confirm the assay, or claim that pixel measurements prove infection.</p></article>
+    </div>
+    <h2>Processing outcomes and the next action</h2>
+    <table class="status-table">
+      <thead><tr><th>Condition</th><th>System behavior</th><th>Interpretation</th></tr></thead>
+      <tbody>
+        <tr><td>QR absent / unknown / profile mismatch</td><td>Reject before image reading; ask for a matching visible code / selected profile.</td><td>Kit-to-profile gate failed.</td></tr>
+        <tr><td>Unclear or incomplete AI read / target inventory mismatch</td><td>Reject analysis and request a new photo; do not fill in missing targets as negative.</td><td>No usable full-kit report.</td></tr>
+        <tr><td>All required controls and targets are read</td><td>Build per-target preliminary statuses and show combined cassette report.</td><td>Ready for clinician review; not proof of diagnostic performance.</td></tr>
+        <tr><td>Sidecar map disagreement or poor resolution</td><td>Return mapping unavailable; preserve the main vision result path.</td><td>Developmental measurement could not be made reliably.</td></tr>
+        <tr><td>Candidate pixel signal / no local signal</td><td>Record measurement evidence separately.</td><td>Never overrides positive / negative / invalid clinical status.</td></tr>
+      </tbody>
+    </table>
+    <h2>Current prototype versus work the funding would enable</h2>
+    <div class="detail-grid">
+      <article class="detail-card"><h3>Implemented in the prototype</h3><p>Three profile definitions; QR code decoding and profile matching; camera/upload capture; image framing/cropping; structured multi-read vision; profile inventory checks; shared-control CHL/GON mapping rule; separate geometry and pixel-evidence report; clinician review screens.</p></article>
+      <article class="detail-card"><h3>Development work still needed</h3><p>Confirm kit layout/reading instructions against delivered inserts and production cassettes; build labelled examples for each of the same three kits; test image-quality variation using the planned phone/holder/light setup; tune mappings and thresholds on appropriate evidence; measure repeatability and error patterns.</p></article>
+      <article class="detail-card"><h3>Funding-supported next phase</h3><p>Complete the kit-specific image pipeline, run bench calibration and technical verification, work with clinicians on a defined pilot protocol, compare app outputs with agreed reference readings, document discrepancies and revise the engine before any later SaMD pathway.</p></article>
+    </div>
+    <div class="detail-banner"><strong>SPII presentation wording:</strong> “NovaCheck is developing a kit-bound image-reading pipeline that identifies a supported cassette profile, checks its printed targets and physical layout, reconciles a structured reading, and creates separate control/target pixel evidence for development. Funding enables the remaining kit-specific calibration and clinician-led verification using the three intended cassettes.”</div>
+    <p class="footnote">The differentiating proposition is the combination of profile binding, target/window constraints (including shared-control CHL/GON geometry), and marker-specific pixel evidence. Do not claim global exclusivity or validated performance.</p>
+    <div class="detail-footer">NovaCheck AI · Developmental-stage technical schematic · Page 5</div>
+  </section>
+</main>
+</body>
+</html>

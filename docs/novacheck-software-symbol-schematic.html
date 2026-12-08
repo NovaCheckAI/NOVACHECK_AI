@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaCheck | Software-symbol process schematic</title>
+  <style>
+    :root { --ink:#183345; --muted:#536a79; --line:#b9c9d4; --blue:#eaf3fb; --teal:#e7f5f2; --gold:#fff3d8; --red:#fff0ef; --navy:#14364b; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#eef3f6; color:var(--ink); font:14px/1.4 Inter,Arial,sans-serif; }
+    .page { width:1100px; margin:24px auto; padding:24px 28px; background:#fff; box-shadow:0 8px 28px #15374b18; }
+    .eyebrow { margin:0 0 5px; color:#087e83; font-size:11px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    h1 { margin:0 0 5px; font-size:27px; line-height:1.08; }
+    .lead { margin:0 0 12px; color:var(--muted); font-size:12px; }
+    .legend { display:flex; align-items:center; flex-wrap:wrap; gap:8px 15px; margin:9px 0; color:var(--muted); font-size:10px; }
+    .legend span { display:flex; align-items:center; gap:5px; }
+    .legend svg { width:31px; height:20px; }
+    .canvas { width:100%; border:1px solid #d5e0e6; border-radius:10px; background:#fff; }
+    .canvas svg { display:block; width:100%; height:auto; }
+    .lane { fill:#f7fafc; stroke:#d8e2e8; stroke-width:1.4; }
+    .lane-label { fill:#668091; font-size:13px; font-weight:800; letter-spacing:1.1px; }
+    .proc { fill:var(--blue); stroke:#6e9dc0; stroke-width:2; }
+    .data { fill:var(--teal); stroke:#62a99f; stroke-width:2; }
+    .decision { fill:var(--gold); stroke:#c99942; stroke-width:2; }
+    .external { fill:#f1edfa; stroke:#9380b5; stroke-width:2; }
+    .stop { fill:var(--red); stroke:#c77a74; stroke-width:2; }
+    .output { fill:#f2f6f8; stroke:#8da2ae; stroke-width:2; }
+    .title { fill:#183345; font-weight:750; font-size:15px; }
+    .copy { fill:#435d6d; font-size:11px; }
+    .tiny { fill:#536a79; font-size:10px; }
+    .tag { fill:#087e83; font-size:9px; font-weight:800; letter-spacing:.7px; }
+    .arrow { fill:none; stroke:#526f80; stroke-width:2; marker-end:url(#arrow); }
+    .arrow-dash { fill:none; stroke:#087e83; stroke-width:2; stroke-dasharray:7 5; marker-end:url(#arrowTeal); }
+    .arrow-red { fill:none; stroke:#b85d56; stroke-width:2; marker-end:url(#arrowRed); }
+    .label { fill:#536a79; font-size:10px; font-weight:700; }
+    .footer { display:flex; justify-content:space-between; margin-top:8px; padding-top:6px; border-top:1px solid #dce5ea; color:#607481; font-size:9px; }
+    .scope { margin:8px 0 0; border:1px solid #bddbd6; border-left:4px solid #087e83; border-radius:7px; background:var(--teal); padding:8px 10px; color:#254e50; font-size:10px; }
+    .note { margin:8px 0 0; padding:7px 9px; border:1px solid #ead29e; background:var(--gold); border-radius:7px; color:#614d2a; font-size:10px; }
+    @media print {
+      @page { size: letter landscape; margin:.32in; }
+      body { background:white; }
+      .page { width:auto; height:7.86in; margin:0; padding:0; box-shadow:none; break-after:page; overflow:hidden; }
+      .page:last-child { break-after:auto; }
+      h1 { font-size:23px; }
+      .lead { font-size:10px; margin-bottom:7px; }
+      .legend { margin:5px 0; }
+      .canvas { border-radius:0; }
+      .scope,.note { margin-top:5px; padding:6px 8px; }
+      .footer { margin-top:5px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <p class="eyebrow">NovaCheck AI · Developmental-stage architecture</p>
+    <h1>Information capture · from cassette to verified kit profile</h1>
+    <p class="lead">Page 1 of 3 · Swimlanes show which part of the system performs each step. Symbols follow common software flowchart conventions.</p>
+    <div class="legend">
+      <span><svg viewBox="0 0 48 28"><path d="M9 3h30a10 10 0 0 1 0 22H9A10 10 0 0 1 9 3Z" fill="#f2f6f8" stroke="#8da2ae" stroke-width="2"/></svg>Start / stop</span>
+      <span><svg viewBox="0 0 48 28"><rect x="5" y="3" width="38" height="22" rx="3" fill="#eaf3fb" stroke="#6e9dc0" stroke-width="2"/></svg>Software process</span>
+      <span><svg viewBox="0 0 48 28"><path d="M24 2 45 14 24 26 3 14Z" fill="#fff3d8" stroke="#c99942" stroke-width="2"/></svg>Decision</span>
+      <span><svg viewBox="0 0 48 28"><path d="M7 3h34v17H7zM7 20c0 5 34 5 34 0M7 3c0-5 34-5 34 0" fill="#e7f5f2" stroke="#62a99f" stroke-width="2"/></svg>Data / profile</span>
+      <span><svg viewBox="0 0 48 28"><path d="M3 23 13 4h32L35 23Z" fill="#e7f5f2" stroke="#62a99f" stroke-width="2"/></svg>Input / output</span>
+      <span><svg viewBox="0 0 48 28"><path d="M5 14c0-6 6-10 13-9 4-7 17-4 18 3 8 0 10 12 1 14H14C7 22 5 19 5 14Z" fill="#f1edfa" stroke="#9380b5" stroke-width="2"/></svg>External service</span>
+      <span><svg viewBox="0 0 48 28"><path d="M5 3h29l9 9v13H5zM34 3v9h9" fill="#f2f6f8" stroke="#8da2ae" stroke-width="2"/></svg>Report / document</span>
+    </div>
+    <div class="canvas">
+      <svg viewBox="0 0 1400 690" role="img" aria-label="Swimlane flow from clinician kit selection through camera capture, image preparation and QR validation">
+        <defs>
+          <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#526f80"/></marker>
+          <marker id="arrowTeal" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#087e83"/></marker>
+          <marker id="arrowRed" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#b85d56"/></marker>
+        </defs>
+        <rect class="lane" x="10" y="10" width="1380" height="130" rx="12"/><text class="lane-label" x="27" y="36">CLINICIAN / OPERATOR</text>
+        <rect class="lane" x="10" y="150" width="1380" height="300" rx="12"/><text class="lane-label" x="27" y="176">NOVACHECK CLIENT APP · CAMERA + BROWSER</text>
+        <rect class="lane" x="10" y="460" width="1380" height="218" rx="12"/><text class="lane-label" x="27" y="486">NOVACHECK BACKEND · API VALIDATION</text>
+
+        <path class="output" d="M40 75h46a16 16 0 0 1 0 32H40a16 16 0 0 1 0-32Z"/><text class="title" x="49" y="95">Begin</text>
+        <path class="arrow" d="M103 91h29"/>
+        <path class="proc" d="M139 61h188v60H139z"/><text class="tag" x="151" y="78">1 · PROFILE</text><text class="title" x="151" y="97">Choose matching kit</text><text class="copy" x="151" y="113">One of 3 configured cassette profiles</text>
+        <path class="arrow" d="M327 91h28"/>
+        <path class="proc" d="M362 61h195v60H362z"/><text class="tag" x="374" y="78">2 · PREPARE TEST</text><text class="title" x="374" y="97">Clinician prepares cassette</text><text class="copy" x="374" y="113">Specimen workflow follows kit insert</text>
+        <path class="arrow" d="M459 121v45"/>
+
+        <path class="data" d="M55 229h214v92H55zM55 229c0-12 214-12 214 0M55 321c0 12 214 12 214 0"/><text class="tag" x="75" y="253">PROFILE DATA</text><text class="title" x="75" y="275">Expected kit definition</text><text class="copy" x="75" y="293">Code · target labels · window count</text><text class="copy" x="75" y="309">Layout rule · specimen-use note</text>
+        <path class="arrow" d="M269 275h36"/>
+        <path class="proc" d="M311 218h208v108H311z"/><text class="tag" x="328" y="240">3 · CAPTURE</text><text class="title" x="328" y="261">Camera or photo upload</text><text class="copy" x="328" y="281">Rear camera preferred; full cassette</text><text class="copy" x="328" y="297">and printed QR should be visible</text><text class="copy" x="328" y="313">Original image upload is supported</text>
+        <path class="arrow" d="M519 272h35"/>
+        <path class="proc" d="M560 218h210v108H560z"/><text class="tag" x="577" y="240">4 · FRAME GUIDE</text><text class="title" x="577" y="261">Find cassette-like box</text><text class="copy" x="577" y="281">Low-resolution frame detector</text><text class="copy" x="577" y="297">Checks shape + fresh-frame stability</text><text class="copy" x="577" y="313">Guide only; not a result reader</text>
+        <path class="arrow" d="M770 272h29"/>
+        <path class="decision" d="m855 213 57 59-57 59-57-59z"/><text class="title" x="830" y="266">Stable for</text><text class="title" x="832" y="284">6 frames?</text>
+        <path class="arrow" d="M912 272h29"/><text class="label" x="918" y="261">YES</text>
+        <path class="arrow" d="M855 331v79h-190v-77"/><text class="label" x="868" y="350">NO · continue checking</text>
+        <path class="proc" d="M946 218h198v108H946z"/><text class="tag" x="962" y="240">5 · IMAGE PREP</text><text class="title" x="962" y="261">Crop and encode</text><text class="copy" x="962" y="281">Boundary crop if found; otherwise</text><text class="copy" x="962" y="297">retain frame · long edge ≤ 2048px</text><text class="copy" x="962" y="313">JPEG · candidate colour-stroke hints</text>
+        <path class="arrow" d="M1144 272h28"/>
+        <path class="decision" d="m1230 211 64 61-64 61-64-61z"/><text class="title" x="1202" y="266">QR found</text><text class="title" x="1207" y="284">and known?</text>
+        <path class="arrow" d="M1294 272h38"/><text class="label" x="1300" y="260">YES</text>
+        <path class="stop" d="M1186 365h88a14 14 0 0 1 0 28h-88a14 14 0 0 1 0-28Z"/><text class="title" x="1200" y="383">Retake / stop</text><path class="arrow-red" d="M1230 333v25"/><text class="label" x="1241" y="351">NO</text>
+
+        <path class="proc" d="M55 523h224v105H55z"/><text class="tag" x="72" y="546">6 · API GATE</text><text class="title" x="72" y="568">Validate request</text><text class="copy" x="72" y="588">Image type/size · profile ID · rate cap</text><text class="copy" x="72" y="605">Reject malformed or unsupported input</text>
+        <path class="arrow" d="M279 575h39"/>
+        <path class="proc" d="M323 523h237v105H323z"/><text class="tag" x="340" y="546">7 · SERVER QR CHECK</text><text class="title" x="340" y="568">Decode QR again</text><text class="copy" x="340" y="588">Resolve code to registered kit profile</text><text class="copy" x="340" y="605">Compare with selected profile ID</text>
+        <path class="arrow" d="M560 575h40"/>
+        <path class="decision" d="m665 514 66 61-66 61-66-61z"/><text class="title" x="634" y="570">Profiles</text><text class="title" x="631" y="588">match?</text>
+        <path class="arrow" d="M731 575h46"/><text class="label" x="739" y="562">YES</text>
+        <path class="proc" d="M782 523h233v105H782z"/><text class="tag" x="799" y="546">8 · VERIFIED INPUT</text><text class="title" x="799" y="568">Bind image to profile</text><text class="copy" x="799" y="588">Select expected labels, window count</text><text class="copy" x="799" y="605">and kit-specific reading constraints</text>
+        <path class="arrow-red" d="M665 636v25h-390v-28"/><text class="label" x="683" y="657">NO · reject as missing / unknown / mismatched code</text>
+        <path class="arrow" d="M1015 575h47"/>
+        <path class="external" d="M1070 557c0-19 20-29 38-21 9-20 42-17 46 5 22-1 30 31 5 39h-61c-18 0-28-9-28-23Z"/><text class="title" x="1090" y="570">Vision</text><text class="copy" x="1083" y="587">processing · next page</text>
+        <text class="tiny" x="1072" y="617">QR identifies kit design/profile;</text><text class="tiny" x="1072" y="630">not individual-cassette authentication.</text>
+      </svg>
+    </div>
+    <div class="scope"><b>Capture boundary:</b> camera framing and stable-box detection only guide image capture. Clinician handles specimen collection; the app does not verify specimen type. It currently does not lock exposure, focus, white balance, holder height or lighting.</div>
+    <div class="footer"><span>NovaCheck AI · software-symbol flow schematic · developmental stage</span><span>1 / 3</span></div>
+  </section>
+
+  <section class="page">
+    <p class="eyebrow">NovaCheck AI · Processing and result path</p>
+    <h1>Information processing · vision read to clinician report</h1>
+    <p class="lead">Page 2 of 3 · Solid arrows are the primary preliminary-reading path. Dashed teal arrows are developmental mapping/evidence only.</p>
+    <div class="legend">
+      <span><svg viewBox="0 0 48 28"><rect x="5" y="3" width="38" height="22" rx="3" fill="#eaf3fb" stroke="#6e9dc0" stroke-width="2"/></svg>Process</span>
+      <span><svg viewBox="0 0 48 28"><path d="M24 2 45 14 24 26 3 14Z" fill="#fff3d8" stroke="#c99942" stroke-width="2"/></svg>Decision / validation gate</span>
+      <span><svg viewBox="0 0 48 28"><path d="M5 14c0-6 6-10 13-9 4-7 17-4 18 3 8 0 10 12 1 14H14C7 22 5 19 5 14Z" fill="#f1edfa" stroke="#9380b5" stroke-width="2"/></svg>External AI API</span>
+      <span><svg viewBox="0 0 48 28"><path d="M5 3h29l9 9v13H5zM34 3v9h9" fill="#f2f6f8" stroke="#8da2ae" stroke-width="2"/></svg>Report output</span>
+      <span><svg viewBox="0 0 48 28"><path d="M5 14h37" fill="none" stroke="#087e83" stroke-width="2" stroke-dasharray="6 4"/></svg>Separate sidecar path</span>
+    </div>
+    <div class="canvas">
+      <svg viewBox="0 0 1400 690" role="img" aria-label="Backend vision reading, consensus and kit profile validation, including three cassette profile rules">
+        <defs>
+          <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#526f80"/></marker>
+          <marker id="arrowTeal" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#087e83"/></marker>
+          <marker id="arrowRed" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#b85d56"/></marker>
+        </defs>
+        <rect class="lane" x="10" y="10" width="1380" height="295" rx="12"/><text class="lane-label" x="27" y="36">PRIMARY PRELIMINARY READING · SERVER + EXTERNAL VISION SERVICE</text>
+        <rect class="lane" x="10" y="315" width="1380" height="186" rx="12"/><text class="lane-label" x="27" y="341">KIT PROFILE GATES · APPLIED TO ALL THREE CASSETTES</text>
+        <rect class="lane" x="10" y="512" width="1380" height="165" rx="12"/><text class="lane-label" x="27" y="538">PRELIMINARY REPORT · CLINICIAN REVIEW</text>
+
+        <path class="data" d="M42 98h174v90H42zM42 98c0-12 174-12 174 0M42 188c0 12 174 12 174 0"/><text class="tag" x="58" y="121">INPUTS</text><text class="title" x="58" y="143">Image + profile</text><text class="copy" x="58" y="160">Optional colour-candidate hints</text><text class="copy" x="58" y="176">Verified kit ID from page 1</text>
+        <path class="arrow" d="M216 143h30"/>
+        <path class="proc" d="M250 91h319v104H250z"/><text class="tag" x="267" y="114">THREE PARALLEL PROMPT-VARIED READS</text><text class="title" x="267" y="136">Same cassette image · three structured passes</text><text class="copy" x="267" y="155">1 · inventory labels and bands   2 · verify positions and labels</text><text class="copy" x="267" y="171">3 · fresh re-read of targets and line markers</text><text class="copy" x="267" y="187">Each pass requests structured JSON; each uses the same image</text>
+        <path class="arrow" d="M569 143h27"/>
+        <path class="external" d="M604 116c0-20 22-32 42-23 10-21 46-18 49 5 25-2 34 33 6 43h-67c-20 0-30-10-30-25Z"/><text class="title" x="625" y="129">GPT-4o Vision</text><text class="copy" x="625" y="146">external API</text><text class="copy" x="625" y="162">3 requests · same model</text>
+        <path class="arrow" d="M718 170v39h263v-13"/>
+        <path class="proc" d="M884 91h195v104H884z"/><text class="tag" x="901" y="114">SCHEMA + CONSENSUS</text><text class="title" x="901" y="136">Normalize and compare</text><text class="copy" x="901" y="155">Validate label, zone and result shape</text><text class="copy" x="901" y="171">Resolve only when required reads agree</text><text class="copy" x="901" y="187">Never vote away an observed target band</text>
+        <path class="arrow" d="M856 143h24"/>
+        <path class="decision" d="m1150 82 76 61-76 61-76-61z"/><text class="title" x="1110" y="138">Read valid +</text><text class="title" x="1116" y="156">profile fits?</text>
+        <path class="arrow" d="M1226 143h44"/><text class="label" x="1237" y="131">YES</text>
+        <path class="arrow-red" d="M1150 204v40h-247v-44"/><text class="label" x="1113" y="231">NO · reject / retake path</text>
+        <path class="output" d="M1278 93h74v88h-74zM1278 93h58l16 16v72h-74zM1336 93v16h16"/><text class="title" x="1287" y="128">Target</text><text class="title" x="1287" y="146">status</text><text class="copy" x="1287" y="164">+ control</text>
+
+        <path class="proc" d="M45 370h397v93H45z"/><text class="tag" x="62" y="392">PROFILE 001</text><text class="title" x="62" y="414">GV · TV · CA</text><text class="copy" x="62" y="433">Three physical windows; each target label must map</text><text class="copy" x="62" y="449">to its own spatially aligned result window.</text>
+        <path class="proc" d="M501 370h397v93H501z"/><text class="tag" x="518" y="392">PROFILE 002</text><text class="title" x="518" y="414">CHL · GON</text><text class="copy" x="518" y="433">One window + one shared C; distinct CHL and GON</text><text class="copy" x="518" y="449">targets; missing shared C invalidates both.</text>
+        <path class="proc" d="M957 370h397v93H957z"/><text class="tag" x="974" y="392">PROFILE 003</text><text class="title" x="974" y="414">HBsAg · HCV · HIV · Syphilis</text><text class="copy" x="974" y="433">Four physical windows; each label must match its</text><text class="copy" x="974" y="449">own C/T result window. All targets must be present.</text>
+        <path class="arrow-dash" d="M1150 204v150H700v13"/><text class="label" x="907" y="345">EXPECTED PROFILE INVENTORY / WINDOW RULE</text>
+
+        <path class="proc" d="M66 570h264v75H66z"/><text class="tag" x="82" y="592">RESULT LOGIC</text><text class="title" x="82" y="614">C + own target → positive</text><text class="copy" x="82" y="631">C alone → negative · no C → invalid</text>
+        <path class="arrow" d="M330 607h34"/>
+        <path class="proc" d="M369 570h288v75H369z"/><text class="tag" x="385" y="592">SAFETY CHECKS</text><text class="title" x="385" y="614">All expected result keys present</text><text class="copy" x="385" y="631">No missing target is silently set negative</text>
+        <path class="arrow" d="M657 607h35"/>
+        <path class="output" d="M698 564h205v83H698zM698 564h170l35 34v49H698zM868 564v34h35"/><text class="title" x="716" y="600">Combined cassette</text><text class="title" x="716" y="619">report + proof tokens</text><text class="copy" x="716" y="636">preliminary, time-limited workflow proof</text>
+        <path class="arrow" d="M903 607h39"/>
+        <path class="proc" d="M948 570h204v75H948z"/><text class="tag" x="964" y="592">CLIENT REVIEW</text><text class="title" x="964" y="614">Show all recognized</text><text class="copy" x="964" y="631">targets + control status</text>
+        <path class="arrow" d="M1152 607h34"/>
+        <path class="output" d="M1190 570h164v75h-164z"/><text class="title" x="1206" y="600">Clinician</text><text class="title" x="1206" y="619">reviews and decides</text><text class="copy" x="1206" y="636">final clinical action</text>
+      </svg>
+    </div>
+    <div class="note"><b>Interpretation boundary:</b> three calls go to the same model; they are not independent diagnostic tests. Results shown are preliminary and require clinician review.</div>
+    <div class="footer"><span>NovaCheck AI · software-symbol flow schematic · developmental stage</span><span>2 / 3</span></div>
+  </section>
+
+  <section class="page">
+    <p class="eyebrow">NovaCheck AI · Developmental evidence branch</p>
+    <h1>Parallel sidecar · from mapped geometry to pixel evidence</h1>
+    <p class="lead">Page 3 of 3 · This path is deliberately separated from the primary result logic. Its measurements are not diagnostic thresholds and cannot change a target status.</p>
+    <div class="legend">
+      <span><svg viewBox="0 0 48 28"><rect x="5" y="3" width="38" height="22" rx="3" fill="#e7f5f2" stroke="#62a99f" stroke-width="2"/></svg>Mapping / measurement process</span>
+      <span><svg viewBox="0 0 48 28"><path d="M24 2 45 14 24 26 3 14Z" fill="#fff3d8" stroke="#c99942" stroke-width="2"/></svg>Geometry gate</span>
+      <span><svg viewBox="0 0 48 28"><path d="M5 3h29l9 9v13H5zM34 3v9h9" fill="#f2f6f8" stroke="#8da2ae" stroke-width="2"/></svg>Evidence report</span>
+      <span><svg viewBox="0 0 48 28"><path d="M5 14h37" fill="none" stroke="#087e83" stroke-width="2" stroke-dasharray="6 4"/></svg>Sidecar-only connection</span>
+    </div>
+    <div class="canvas">
+      <svg viewBox="0 0 1400 690" role="img" aria-label="Separate developmental mapping branch with geometry agreement, perspective correction, marker-specific pixel measures, and strict separation from result">
+        <defs>
+          <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#526f80"/></marker>
+          <marker id="arrowTeal" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#087e83"/></marker>
+          <marker id="arrowRed" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#b85d56"/></marker>
+        </defs>
+        <rect class="lane" x="10" y="10" width="1380" height="300" rx="12"/><text class="lane-label" x="27" y="36">DEVELOPMENTAL GEOMETRY + PIXEL-EVIDENCE SIDECAR · DOES NOT SET CLINICAL RESULTS</text>
+        <rect class="lane" x="10" y="320" width="1380" height="180" rx="12"/><text class="lane-label" x="27" y="346">MARKER-SPECIFIC OUTPUT · CONTROL AND EVERY TARGET KEPT SEPARATE</text>
+        <rect class="lane" x="10" y="510" width="1380" height="168" rx="12"/><text class="lane-label" x="27" y="536">LIMITS + FUNDED DEVELOPMENT</text>
+
+        <path class="data" d="M42 104h177v100H42zM42 104c0-12 177-12 177 0M42 204c0 12 177 12 177 0"/><text class="tag" x="58" y="128">VISION OBSERVATIONS</text><text class="title" x="58" y="151">Proposed spatial map</text><text class="copy" x="58" y="169">Outer border · label · window</text><text class="copy" x="58" y="185">strip · printed C / target markers</text>
+        <path class="arrow-dash" d="M219 154h36"/>
+        <path class="proc data" d="M260 96h205v115H260z"/><text class="tag" x="277" y="120">1 · MAP INVENTORY</text><text class="title" x="277" y="143">Schema + coordinates</text><text class="copy" x="277" y="162">Normalized image points and quads</text><text class="copy" x="277" y="179">Expected labels and marker types</text><text class="copy" x="277" y="196">Exclude wells, text and reflections</text>
+        <path class="arrow-dash" d="M465 154h29"/>
+        <path class="decision" d="m566 92 72 62-72 62-72-62z"/><text class="title" x="532" y="148">At least 2</text><text class="title" x="533" y="166">maps agree?</text>
+        <path class="arrow-dash" d="M638 154h33"/><text class="label" x="646" y="142">YES</text>
+        <path class="stop" d="M498 243h136a14 14 0 0 1 0 28H498a14 14 0 0 1 0-28Z"/><text class="title" x="516" y="261">Mapping unavailable</text><path class="arrow-red" d="M566 216v24"/><text class="label" x="579" y="233">NO / AMBIGUOUS</text>
+        <path class="proc data" d="M676 96h210v115H676z"/><text class="tag" x="693" y="120">2 · GEOMETRY VALIDATION</text><text class="title" x="693" y="143">Check layout constraints</text><text class="copy" x="693" y="162">Inside image/body · valid corners</text><text class="copy" x="693" y="179">Strip inside window · labels align</text><text class="copy" x="693" y="196">No marker overlap / duplicate labels</text>
+        <path class="arrow-dash" d="M886 154h31"/>
+        <path class="decision" d="m1015 89 72 65-72 65-72-65z"/><text class="title" x="982" y="148">Kit rule</text><text class="title" x="979" y="166">satisfied?</text>
+        <path class="arrow-dash" d="M1087 154h31"/><text class="label" x="1095" y="142">YES</text>
+        <path class="arrow-red" d="M1015 219v30h-183v-33"/><text class="label" x="1026" y="239">NO · unavailable</text>
+        <path class="proc data" d="M1123 96h220v115h-220z"/><text class="tag" x="1140" y="120">3 · RECTIFY STRIP</text><text class="title" x="1140" y="143">Perspective transform</text><text class="copy" x="1140" y="162">Map exposed membrane to standard</text><text class="copy" x="1140" y="179">80×320 or 320×80 strip orientation</text><text class="copy" x="1140" y="196">Separate region per printed marker</text>
+
+        <path class="proc data" d="M49 383h253v82H49z"/><text class="tag" x="66" y="406">4 · MEASURE EACH POSITION</text><text class="title" x="66" y="428">C separate from target</text><text class="copy" x="66" y="447">No borrowing a neighbour’s region</text>
+        <path class="arrow-dash" d="M302 424h37"/>
+        <path class="proc data" d="M344 383h255v82H344z"/><text class="tag" x="361" y="406">5 · PIXEL METRICS</text><text class="title" x="361" y="428">Contrast · local noise · SNR</text><text class="copy" x="361" y="447">Five-segment spatial support + stability</text>
+        <path class="arrow-dash" d="M599 424h37"/>
+        <path class="proc data" d="M641 383h267v82H641z"/><text class="tag" x="658" y="406">6 · EVIDENCE STATUS</text><text class="title" x="658" y="428">Stable / fragile / none / limited</text><text class="copy" x="658" y="447">Engineering descriptor—not test status</text>
+        <path class="arrow-dash" d="M908 424h37"/>
+        <path class="output" d="M950 378h384v93H950zM950 378h345l39 38v55H950zM1295 378v38h39"/><text class="title" x="969" y="411">Separate developmentalMapping report</text><text class="copy" x="969" y="433">Image/mapping hashes · coordinates · per-marker measurements</text><text class="copy" x="969" y="451">Unavailable when mapping or resolution is not adequate</text>
+
+        <path class="output" d="M64 565h317v78H64z"/><text class="title" x="83" y="591">No clinical threshold</text><text class="copy" x="83" y="610">Demonstration parameters are uncalibrated</text><text class="copy" x="83" y="627">No sensitivity/specificity is established</text>
+        <path class="output" d="M541 565h317v78H541z"/><text class="title" x="560" y="591">No result override</text><text class="copy" x="560" y="610">Sidecar never changes positive / negative /</text><text class="copy" x="560" y="627">invalid in the primary reading pathway</text>
+        <path class="output" d="M1018 565h317v78H1018z"/><text class="title" x="1037" y="591">Funding enables next phase</text><text class="copy" x="1037" y="610">Labelled examples, controlled bench checks,</text><text class="copy" x="1037" y="627">calibration and clinician-led verification</text>
+        <path class="arrow-dash" d="M777 465v90"/>
+      </svg>
+    </div>
+    <div class="scope"><b>Distinctive developmental combination:</b> QR-bound kit-profile selection + layout/target-window constraints + marker-specific geometry/pixel evidence, including the one-window shared-control CHL/GON cassette. A QR code alone is not the innovation or proof of global exclusivity.</div>
+    <div class="footer"><span>NovaCheck AI · software-symbol flow schematic · developmental stage</span><span>3 / 3</span></div>
+  </section>
+</body>
+</html>

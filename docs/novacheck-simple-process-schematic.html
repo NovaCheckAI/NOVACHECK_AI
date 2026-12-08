@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaCheck AI | Simplified 3-Cassette Process Schematic</title>
+  <style>
+    :root {
+      --ink: #132a3a;
+      --muted: #4b6272;
+      --line: #cbd8e1;
+      --bg: #f1f5f8;
+      --white: #ffffff;
+      --blue-fill: #eaf3fb;
+      --blue-stroke: #5b90bd;
+      --teal-fill: #e4f6f3;
+      --teal-stroke: #0c8084;
+      --gold-fill: #fff4da;
+      --gold-stroke: #c78b24;
+      --red-fill: #ffefee;
+      --red-stroke: #c45f59;
+      --slate-fill: #f3f6f8;
+      --slate-stroke: #7c93a3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.4 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    .page {
+      width: 1120px;
+      margin: 20px auto;
+      padding: 22px 26px 18px;
+      background: var(--white);
+      box-shadow: 0 8px 28px rgba(19, 42, 58, 0.10);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+    .eyebrow {
+      margin: 0 0 3px;
+      color: var(--teal-stroke);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--teal-fill);
+      border: 1.5px solid var(--teal-stroke);
+      color: #085d60;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 16px;
+      margin: 6px 0 10px;
+      padding: 6px 12px;
+      border: 1px solid #dbe4ea;
+      border-radius: 8px;
+      background: #f9fbfc;
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend svg {
+      width: 28px;
+      height: 17px;
+      flex: none;
+    }
+    .canvas {
+      border: 1px solid #d4dfe7;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .canvas svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .zone-core { fill: #eefaf8; stroke: #0c8084; stroke-width: 2.4; stroke-dasharray: 8 4; }
+    .proc { fill: var(--blue-fill); stroke: var(--blue-stroke); stroke-width: 1.9; }
+    .core-proc { fill: var(--teal-fill); stroke: var(--teal-stroke); stroke-width: 2; }
+    .kit-box { fill: #ffffff; stroke: #0c8084; stroke-width: 1.8; }
+    .kit-box-special { fill: #e4f6f3; stroke: #08686b; stroke-width: 2.2; }
+    .decision { fill: var(--gold-fill); stroke: var(--gold-stroke); stroke-width: 1.9; }
+    .stop { fill: var(--red-fill); stroke: var(--red-stroke); stroke-width: 1.9; }
+    .doc { fill: #ffffff; stroke: var(--slate-stroke); stroke-width: 1.9; }
+    .term { fill: #edf3f7; stroke: #648093; stroke-width: 1.9; }
+    .t-step { fill: #2c6291; font-size: 9.8px; font-weight: 800; letter-spacing: 0.6px; }
+    .t-step-teal { fill: #076c70; font-size: 9.8px; font-weight: 800; letter-spacing: 0.6px; }
+    .t-head { fill: #132a3a; font-size: 14.5px; font-weight: 780; }
+    .t-head-sm { fill: #132a3a; font-size: 12.8px; font-weight: 780; }
+    .t-body { fill: #3f5767; font-size: 11px; }
+    .t-mini { fill: #3f5767; font-size: 9.5px; }
+    .t-lbl { fill: #385161; font-size: 10.2px; font-weight: 800; }
+    .t-lbl-teal { fill: #075f63; font-size: 10.2px; font-weight: 800; }
+    .t-lbl-red { fill: #a6433d; font-size: 10.2px; font-weight: 800; }
+    .arr { fill: none; stroke: #4b697c; stroke-width: 2.1; marker-end: url(#arr); }
+    .arr-teal { fill: none; stroke: #0c8084; stroke-width: 2.2; marker-end: url(#arrTeal); }
+    .arr-dash { fill: none; stroke: #0c8084; stroke-width: 2; stroke-dasharray: 6 4; marker-end: url(#arrTeal); }
+    .arr-red { fill: none; stroke: #b8514b; stroke-width: 1.9; marker-end: url(#arrRed); }
+    .win-bg { fill: #f3f7fa; stroke: #8aa3b4; stroke-width: 1.2; }
+    .line-c { stroke: #c63963; stroke-width: 2.2; }
+    .line-t { stroke: #c63963; stroke-width: 1.8; stroke-dasharray: 2 1.5; }
+    .win-lbl { fill: #132a3a; font-size: 7.5px; font-weight: 800; text-anchor: middle; }
+    .marker-lbl { fill: #4b6272; font-size: 7px; font-weight: 800; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #dce5ea;
+      color: #607584;
+      font-size: 9.5px;
+    }
+    @media print {
+      @page { size: letter landscape; margin: 0.28in; }
+      body { background: #fff; }
+      .page {
+        width: auto;
+        height: 7.90in;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        overflow: hidden;
+      }
+      h1 { font-size: 21.5px; }
+      .subtitle { font-size: 10.5px; }
+      .legend { margin: 5px 0 7px; padding: 5px 10px; font-size: 9.4px; }
+      .footer { margin-top: 7px; padding-top: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <div class="header">
+      <div>
+        <p class="eyebrow">NovaCheck AI · Simplified 3-Cassette Application Process</p>
+        <h1>How NovaCheck reads all 3 specific cassettes from photo to clinician decision</h1>
+        <p class="subtitle">Shows how QR identification routes each scan to the exact structural rules for Kit 1, Kit 2 (shared-control CHL/GON), or Kit 3 before consensus reading and clinician review.</p>
+      </div>
+      <div class="badge">3 SUPPORTED CASSETTES · DEVELOPMENTAL PROTOTYPE</div>
+    </div>
+
+    <div class="legend">
+      <span><svg viewBox="0 0 40 24"><rect x="3" y="3" width="34" height="18" rx="9" fill="#edf3f7" stroke="#648093" stroke-width="1.8"/></svg>Start / End</span>
+      <span><svg viewBox="0 0 40 24"><rect x="3" y="3" width="34" height="18" rx="3" fill="#eaf3fb" stroke="#5b90bd" stroke-width="1.8"/></svg>Standard Step</span>
+      <span><svg viewBox="0 0 40 24"><rect x="3" y="3" width="34" height="18" rx="3" fill="#e4f6f3" stroke="#0c8084" stroke-width="2"/></svg>Core Differentiating Step</span>
+      <span><svg viewBox="0 0 40 24"><polygon points="20,2 38,12 20,22 2,12" fill="#fff4da" stroke="#c78b24" stroke-width="1.8"/></svg>Decision Gate</span>
+      <span><svg viewBox="0 0 40 24"><path d="M5 3h22l8 7v11H5zM27 3v7h8" fill="#ffffff" stroke="#7c93a3" stroke-width="1.8"/></svg>Report Output</span>
+      <span><svg viewBox="0 0 40 24"><line x1="3" y1="12" x2="37" y2="12" stroke="#0c8084" stroke-width="2" stroke-dasharray="5 3"/></svg>Parallel Shadow Evidence</span>
+    </div>
+
+    <div class="canvas">
+      <svg viewBox="0 0 1440 650" role="img" aria-label="Simplified NovaCheck process flow showing QR routing into three specific cassette layouts, 3-pass consensus reading, parallel pixel evidence, and clinician review">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#4b697c"/></marker>
+          <marker id="arrTeal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#0c8084"/></marker>
+          <marker id="arrRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#b8514b"/></marker>
+        </defs>
+
+        <!-- CORE DIFFERENTIATION ZONE -->
+        <rect class="zone-core" x="234" y="14" width="960" height="622" rx="14"/>
+        <rect x="252" y="26" width="924" height="30" rx="6" fill="#0c8084"/>
+        <text x="270" y="46" fill="#ffffff" font-size="13" font-weight="850" letter-spacing="0.8">CORE DIFFERENTIATION ZONE — QR PROFILE ROUTING FOR ALL 3 CASSETTES, FAIL-CLOSED READING &amp; PIXEL EVIDENCE</text>
+
+        <!-- STEP 1: START + CAPTURE -->
+        <rect class="term" x="24" y="138" width="182" height="42" rx="21"/>
+        <text class="t-head" x="62" y="164">1 · Start Scan</text>
+        <path class="arr" d="M115 180v34"/>
+
+        <rect class="proc" x="20" y="220" width="190" height="146" rx="6"/>
+        <text class="t-step" x="34" y="242">CAPTURE</text>
+        <text class="t-head" x="34" y="263">Photograph Kit</text>
+        <text class="t-body" x="34" y="286">• Select kit or scan QR</text>
+        <text class="t-body" x="34" y="304">• Auto-capture or upload</text>
+        <text class="t-body" x="34" y="322">• Crop &amp; encode image</text>
+        <text class="t-body" x="34" y="340">• Send over HTTPS</text>
+
+        <path class="arr-teal" d="M210 293h40"/>
+
+        <!-- STEP 2: QR & PROFILE GATE -->
+        <polygon class="decision" points="338,225 422,293 338,361 254,293"/>
+        <text class="t-head-sm" x="291" y="288">2 · QR Matches</text>
+        <text class="t-body" x="296" y="306">1 of 3 kits?</text>
+
+        <!-- NO branch -->
+        <path class="arr-red" d="M338 361v44"/>
+        <text class="t-lbl-red" x="348" y="388">NO</text>
+        <rect class="stop" x="260" y="411" width="156" height="40" rx="20"/>
+        <text class="t-head-sm" x="282" y="436">Reject &amp; Retake</text>
+
+        <!-- BRANCH ARROWS FROM QR GATE TO THE 3 SPECIFIC CASSETTES -->
+        <path class="arr-teal" d="M422 293h26V132h32"/>
+        <path class="arr-teal" d="M422 293h58"/>
+        <path class="arr-teal" d="M422 293h26V444h32"/>
+        <text class="t-lbl-teal" x="424" y="283">YES</text>
+
+        <!-- CASSETTE 1: NVC-KIT-V1-001 (VAGINAL 3-WINDOW) -->
+        <rect class="kit-box" x="486" y="72" width="318" height="122" rx="8"/>
+        <text class="t-step-teal" x="500" y="92">KIT 1 · NVC-KIT-V1-001 (VAGINAL)</text>
+        <text class="t-head-sm" x="500" y="110">Candida / TV / Gardnerella</text>
+        <text class="t-mini" x="500" y="128">• 3 separate result windows</text>
+        <text class="t-mini" x="500" y="143">• Reads GV, TV, CA by column</text>
+        <text class="t-mini" x="500" y="158">• Each window checks own C &amp; T</text>
+        <text class="t-mini" x="500" y="173">• Rejects if any window missing</text>
+        <!-- Mini 3-window cassette schematic -->
+        <rect x="706" y="88" width="84" height="90" rx="6" fill="#f7fafc" stroke="#8aa3b4" stroke-width="1.4"/>
+        <text class="win-lbl" x="724" y="102">GV</text>
+        <text class="win-lbl" x="748" y="102">TV</text>
+        <text class="win-lbl" x="772" y="102">CA</text>
+        <rect class="win-bg" x="718" y="108" width="12" height="54" rx="2"/>
+        <rect class="win-bg" x="742" y="108" width="12" height="54" rx="2"/>
+        <rect class="win-bg" x="766" y="108" width="12" height="54" rx="2"/>
+        <line class="line-c" x1="719" y1="123" x2="729" y2="123"/>
+        <line class="line-t" x1="719" y1="145" x2="729" y2="145"/>
+        <line class="line-c" x1="743" y1="123" x2="753" y2="123"/>
+        <line class="line-t" x1="743" y1="145" x2="753" y2="145"/>
+        <line class="line-c" x1="767" y1="123" x2="777" y2="123"/>
+        <line class="line-t" x1="767" y1="145" x2="777" y2="145"/>
+
+        <!-- CASSETTE 2: NVC-KIT-V1-002 (URETHRAL SHARED-CONTROL) -->
+        <rect class="kit-box-special" x="486" y="214" width="318" height="148" rx="8"/>
+        <text class="t-step-teal" x="500" y="234">KIT 2 · NVC-KIT-V1-002 (URETHRAL · SPECIAL)</text>
+        <text class="t-head-sm" x="500" y="252">Chlamydia / Gonorrhoea Combo</text>
+        <text class="t-mini" x="500" y="271">• 1 physical window, 1 shared C</text>
+        <text class="t-mini" x="500" y="286">• 2 separate targets: CHL &amp; GON</text>
+        <text class="t-mini" x="500" y="301">• CHL never inferred from GON</text>
+        <text class="t-mini" x="500" y="316">• Missing shared C invalidates both</text>
+        <text class="t-mini" x="500" y="331">• Separate pixel ROI per marker</text>
+        <!-- Mini 1-window shared-C cassette schematic -->
+        <rect x="706" y="236" width="84" height="106" rx="6" fill="#ffffff" stroke="#0c8084" stroke-width="1.6"/>
+        <text class="win-lbl" x="752" y="251">CGC</text>
+        <text class="marker-lbl" x="716" y="274">C</text>
+        <text class="marker-lbl" x="712" y="294">CHL</text>
+        <text class="marker-lbl" x="712" y="314">GON</text>
+        <rect class="win-bg" x="742" y="259" width="22" height="68" rx="3"/>
+        <line class="line-c" x1="744" y1="271" x2="762" y2="271"/>
+        <line class="line-t" x1="744" y1="291" x2="762" y2="291"/>
+        <line class="line-t" x1="744" y1="311" x2="762" y2="311"/>
+
+        <!-- CASSETTE 3: NVC-KIT-V1-003 (BLOOD 4-WINDOW) -->
+        <rect class="kit-box" x="486" y="382" width="318" height="122" rx="8"/>
+        <text class="t-step-teal" x="500" y="402">KIT 3 · NVC-KIT-V1-003 (BLOOD)</text>
+        <text class="t-head-sm" x="500" y="420">HBsAg / HCV / HIV / Syphilis</text>
+        <text class="t-mini" x="500" y="438">• 4 separate result windows</text>
+        <text class="t-mini" x="500" y="453">• Independently reads each C &amp; T</text>
+        <text class="t-mini" x="500" y="468">• All 4 targets required in report</text>
+        <text class="t-mini" x="500" y="483">• Partial reads rejected for retake</text>
+        <!-- Mini 4-window cassette schematic -->
+        <rect x="700" y="404" width="94" height="86" rx="6" fill="#f7fafc" stroke="#8aa3b4" stroke-width="1.4"/>
+        <rect class="win-bg" x="708" y="415" width="13" height="46" rx="2"/>
+        <rect class="win-bg" x="729" y="415" width="13" height="46" rx="2"/>
+        <rect class="win-bg" x="750" y="415" width="13" height="46" rx="2"/>
+        <rect class="win-bg" x="771" y="415" width="13" height="46" rx="2"/>
+        <line class="line-c" x1="709" y1="428" x2="720" y2="428"/>
+        <line class="line-t" x1="709" y1="448" x2="720" y2="448"/>
+        <line class="line-c" x1="730" y1="428" x2="741" y2="428"/>
+        <line class="line-t" x1="730" y1="448" x2="741" y2="448"/>
+        <line class="line-c" x1="751" y1="428" x2="762" y2="428"/>
+        <line class="line-t" x1="751" y1="448" x2="762" y2="448"/>
+        <line class="line-c" x1="772" y1="428" x2="783" y2="428"/>
+        <line class="line-t" x1="772" y1="448" x2="783" y2="448"/>
+        <text class="win-lbl" x="714" y="476">HBs</text>
+        <text class="win-lbl" x="735" y="476">HCV</text>
+        <text class="win-lbl" x="756" y="476">HIV</text>
+        <text class="win-lbl" x="777" y="476">SYP</text>
+
+        <!-- CONVERGE ARROWS FROM 3 KITS TO STEP 3 -->
+        <path class="arr-teal" d="M804 132h26v66h30"/>
+        <path class="arr-teal" d="M804 288h26V198h30"/>
+        <path class="arr-teal" d="M804 444h26V198h30"/>
+
+        <!-- STEP 3: KIT-LOCKED CONSENSUS READING -->
+        <rect class="core-proc" x="866" y="138" width="298" height="120" rx="6"/>
+        <text class="t-step-teal" x="882" y="160">3 · KIT-LOCKED READING</text>
+        <text class="t-head" x="882" y="182">3-Pass Vision Consensus</text>
+        <text class="t-body" x="882" y="203">• Enforces selected kit's exact layout</text>
+        <text class="t-body" x="882" y="221">• Reads all printed labels &amp; C/T lines</text>
+        <text class="t-body" x="882" y="239">• Never votes away an observed test line</text>
+
+        <path class="arr-teal" d="M1015 258v36"/>
+
+        <!-- STEP 4: SAFETY & CONTROL GATE -->
+        <polygon class="decision" points="1015,300 1138,358 1015,416 892,358"/>
+        <text class="t-head-sm" x="965" y="353">4 · Valid Read</text>
+        <text class="t-body" x="964" y="371">&amp; kit complete?</text>
+
+        <!-- NO branch for Step 4 -->
+        <path class="arr-red" d="M1015 416v30"/>
+        <text class="t-lbl-red" x="1025" y="438">NO</text>
+        <rect class="stop" x="936" y="452" width="158" height="40" rx="20"/>
+        <text class="t-head-sm" x="958" y="477">Reject &amp; Retake</text>
+
+        <!-- PARALLEL SHADOW PIXEL EVIDENCE BAR -->
+        <path class="arr-dash" d="M645 504v20"/>
+        <rect class="core-proc" x="254" y="528" width="920" height="90" rx="8"/>
+        <text class="t-step-teal" x="274" y="550">PARALLEL DEVELOPMENTAL ENGINE · SHADOW PIXEL EVIDENCE (RUNS FOR ALL 3 KITS · NEVER OVERRIDES CLINICAL STATUS)</text>
+        <text class="t-head" x="274" y="573">Map Cassette Borders &amp; Windows → Projective Strip Rectification → Disjoint Pixel Measurement per Marker</text>
+        <text class="t-body" x="274" y="596">Records contrast, noise, SNR, width support &amp; stability separately for C and each target · SPII funding enables bench calibration &amp; pilot verification</text>
+
+        <!-- YES BRANCH FROM STEP 4 TO STEP 5 -->
+        <path class="arr-teal" d="M1138 358h72"/>
+        <text class="t-lbl-teal" x="1146" y="348">YES</text>
+
+        <!-- STEP 5: REPORT & GUIDANCE -->
+        <path class="doc" d="M1216 254h174l28 28v132h-202z M1390 254v28h28"/>
+        <text class="t-step" x="1232" y="278">5 · REPORT</text>
+        <text class="t-head" x="1232" y="300">Combined Results</text>
+        <text class="t-body" x="1232" y="322">• Positive / negative /</text>
+        <text class="t-body" x="1232" y="339">  invalid per target</text>
+        <text class="t-body" x="1232" y="357">• Guideline treatment</text>
+        <text class="t-body" x="1232" y="374">  options attached</text>
+        <text class="t-body" x="1232" y="392">• Signed proof token</text>
+
+        <path class="arr" d="M1317 414v58"/>
+
+        <!-- STEP 6: CLINICIAN REVIEW -->
+        <rect class="term" x="1216" y="478" width="202" height="72" rx="36"/>
+        <text class="t-head" x="1240" y="510">6 · Clinician Review</text>
+        <text class="t-body" x="1248" y="530">Final clinical decision</text>
+      </svg>
+    </div>
+
+    <div class="footer">
+      <span>NovaCheck AI · Simplified 3-Cassette Process Schematic · Developmental-stage prototype (clinician handles specimens and makes final decisions)</span>
+      <span>Page 1 of 1</span>
+    </div>
+  </section>
+</body>
+</html>

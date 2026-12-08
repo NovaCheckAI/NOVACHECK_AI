@@ -1,0 +1,228 @@
+{
+  "app": {
+    "title": "NOVACHECK AI",
+    "tagline": "Test. Know. Treat.",
+    "loading": "Loading..."
+  },
+  "navigation": {
+    "back": "Back",
+    "continue": "Continue",
+    "next": "Next",
+    "finish": "Finish",
+    "home": "Home"
+  },
+  "welcome": {
+    "title": "Welcome to NOVACHECK AI",
+    "subtitle": "Your trusted partner for sexual health testing",
+    "description": "Complete STI testing with fast, accurate results and prescription delivery to your chosen pharmacy.",
+    "features": {
+      "comprehensive": "Comprehensive STI Testing",
+      "comprehensive_desc": "Test for 10 different infections with medical-grade accuracy",
+      "fast": "30-Minute Results",
+      "fast_desc": "Get your results and prescription within 30 minutes",
+      "convenient": "Pharmacy Delivery",
+      "convenient_desc": "Pick up your medication at any partner pharmacy nationwide"
+    },
+    "start_button": "Start Test & Generate eScript",
+    "privacy_notice": "Your health information is completely private and secure"
+  },
+  "personal_details": {
+    "title": "Personal Information",
+    "step": "Personal Details",
+    "basic_info": "Basic Information",
+    "first_name": "First Name",
+    "last_name": "Last Name",
+    "date_of_birth": "Date of Birth",
+    "phone_number": "Phone Number",
+    "email": "Email Address",
+    "gender": "Gender",
+    "gender_options": {
+      "male": "Male",
+      "female": "Female",
+      "other": "Other"
+    },
+    "medical_history": "Medical History",
+    "chronic_conditions": "Do you have any of these long-term health conditions?",
+    "chronic_conditions_desc": "(Check all that apply to you)",
+    "conditions": {
+      "diabetes": "Diabetes (high blood sugar)",
+      "hypertension": "High blood pressure",
+      "heart_disease": "Heart problems",
+      "kidney_disease": "Kidney problems",
+      "liver_disease": "Liver problems",
+      "hiv": "HIV positive",
+      "cancer": "Cancer (any type)",
+      "autoimmune": "Immune system problems"
+    },
+    "current_medications": "Are you currently taking any of these medications?",
+    "medications": {
+      "blood_thinners": "Blood thinning medication",
+      "immunosuppressants": "Immune system medication", 
+      "antibiotics": "Antibiotics",
+      "art": "HIV treatment (ARV/ART)",
+      "diabetes_meds": "Diabetes medication",
+      "heart_meds": "Heart medication",
+      "other_chronic": "Other long-term medication"
+    },
+    "allergies": "Do you have allergies to any of these medications?",
+    "allergy_types": {
+      "penicillin": "Penicillin",
+      "sulfa": "Sulfa drugs", 
+      "tetracycline": "Tetracycline",
+      "fluoroquinolones": "Fluoroquinolone antibiotics",
+      "macrolides": "Macrolide antibiotics",
+      "other": "Other drug allergies"
+    },
+    "pregnancy_section": "For Women Only",
+    "pregnancy": "Are you currently pregnant?",
+    "breastfeeding": "Are you currently breastfeeding?",
+    "consent": "I consent to medical testing and treatment",
+    "privacy_consent": "I agree to the privacy policy and terms of service"
+  },
+  "test_selection": {
+    "title": "Select Test Panels",
+    "step": "Choose Your Tests",
+    "description": "Select the test panels you want to complete. You can do one or both panels.",
+    "panel1": {
+      "title": "STD Blood Panel 1",
+      "pathogens": ["Gonorrhea", "Gardnerella", "Trichomonas", "Candidiasis", "Chlamydia", "Mycoplasma"]
+    },
+    "panel2": {
+      "title": "STD Blood Panel 2", 
+      "pathogens": ["HSV1 (Herpes 1)", "HSV2 (Herpes 2)", "HIV", "Syphilis"]
+    },
+    "guide": {
+      "title": "Test Selection Guide",
+      "description": "Both test panels are recommended for comprehensive STI screening. Panel 1 tests common genital infections, while Panel 2 tests blood-borne infections. You can do both panels together for complete testing."
+    },
+    "select_all": "Select All Tests",
+    "continue_button": "Continue with Selected Tests"
+  },
+  "std_test": {
+    "title": "STD Blood Panel 1 Results",
+    "step": "Record STD Blood Panel 1 Results",
+    "upload_title": "Upload Test Strip Photo", 
+    "upload_desc": "Take a clear photo of your STD test strip showing all result windows",
+    "results_title": "Record Your Test Results",
+    "results_desc": "Look at each test window and select the result you see",
+    "pathogens": {
+      "gonorrhea": {
+        "name": "Gonorrhea",
+        "description": "Bacterial infection causing discharge and pain"
+      },
+      "gardnerella": {
+        "name": "Gardnerella", 
+        "description": "Bacterial vaginosis causing unusual discharge"
+      },
+      "tv": {
+        "name": "TV (Trichomonas)",
+        "description": "Parasite causing itching and discharge"
+      },
+      "candidiasis": {
+        "name": "Candidiasis",
+        "description": "Yeast infection causing itching and thick discharge"
+      },
+      "ct": {
+        "name": "CT (Chlamydia)",
+        "description": "Bacterial infection often without symptoms"
+      },
+      "mg": {
+        "name": "MG (Mycoplasma)",
+        "description": "Bacterial infection causing urinary symptoms"
+      }
+    },
+    "result_options": {
+      "positive": "Positive (Line Present)",
+      "negative": "Negative (No Line)",
+      "invalid": "Invalid/Unclear"
+    },
+    "help_guide": "Need Help Reading Results?",
+    "continue_button": "Continue to STD Blood Panel 2"
+  },
+  "blood_test": {
+    "title": "STD Blood Panel 2",
+    "step": "Record STD Blood Panel 2 Results", 
+    "upload_title": "Upload Test Strip Image",
+    "upload_desc": "Take a clear photo of your blood test strip",
+    "results_title": "Record Test Results",
+    "pathogens": {
+      "hsv1": {
+        "name": "HSV1 (Herpes Simplex Virus 1)",
+        "description": "Virus causing oral and genital herpes"
+      },
+      "hsv2": {
+        "name": "HSV2 (Herpes Simplex Virus 2)", 
+        "description": "Virus causing genital herpes"
+      },
+      "hiv": {
+        "name": "HIV (Human Immunodeficiency Virus)",
+        "description": "Virus affecting the immune system"
+      },
+      "syphilis": {
+        "name": "Syphilis (Treponema Pallidum)",
+        "description": "Bacterial infection with multiple stages"
+      }
+    },
+    "continue_button": "Continue to Review Results"
+  },
+  "review_results": {
+    "title": "Review Results",
+    "step": "Verify Information", 
+    "summary_title": "Test Results Summary",
+    "images_title": "Uploaded Images",
+    "panel1_image": "STD Blood Panel 1",
+    "panel2_image": "STD Blood Panel 2",
+    "results": {
+      "positive": "Positive",
+      "negative": "Negative", 
+      "invalid": "Invalid",
+      "not_set": "Not Set"
+    },
+    "confirmation": "I confirm that all results and images are accurate",
+    "confirmation_required": "Please confirm that all results and images are accurate.",
+    "continue_button": "Continue to Store Selection"
+  },
+  "store_selection": {
+    "title": "Choose Pharmacy",
+    "step": "Select Pickup Location",
+    "description": "Choose where you'd like to collect your prescription medication",
+    "search_placeholder": "Search for pharmacy or location...",
+    "location_permission": "Allow location access for nearby pharmacies",
+    "continue_button": "Confirm Pharmacy Selection"
+  },
+  "confirmation": {
+    "title": "Prescription Submitted",
+    "success_title": "Test Complete!",
+    "doctor_review": "Doctor Review Process",
+    "review_desc": "Your test results are now being reviewed by a qualified doctor. You'll receive your prescription within 30 minutes.",
+    "timeline": {
+      "submitted": "Test results submitted",
+      "review": "Doctor reviewing results (15-20 minutes)",
+      "prescription": "Prescription sent to pharmacy (30 minutes)",
+      "pickup": "Ready for pickup notification"
+    },
+    "next_steps": "What happens next?",
+    "steps": {
+      "doctor": "A qualified doctor will review your test results and medical history",
+      "prescription": "If treatment is needed, a prescription will be generated and sent to your chosen pharmacy",
+      "notification": "You'll receive SMS and email notifications when your prescription is ready",
+      "pickup": "Visit your chosen pharmacy to collect your medication with a valid ID"
+    },
+    "patient_id": "Patient ID",
+    "reference": "Reference Number",
+    "pharmacy": "Selected Pharmacy",
+    "estimated_time": "Estimated completion time",
+    "new_test": "Start Another Test"
+  },
+  "errors": {
+    "incomplete_results": "Please record results for all test panels before continuing.",
+    "image_required": "Please upload a photo of your test strip before continuing.", 
+    "storage_warning": "Unable to save test data locally. Please continue to completion quickly.",
+    "missing_fields": "Please fill in all required fields.",
+    "network_error": "Network error. Please check your connection and try again."
+  },
+  "medical_info": {
+    "partner_safety": "Partner Safety Information",
+    "treatment_recommendations": "Treatment Recommendations"
+  }
+}

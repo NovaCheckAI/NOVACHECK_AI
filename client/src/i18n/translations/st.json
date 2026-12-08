@@ -1,0 +1,226 @@
+{
+  "app": {
+    "title": "NOVACHECK AI",
+    "tagline": "Leka. Tseba. Phekola.",
+    "loading": "E a lata..."
+  },
+  "navigation": {
+    "back": "Morao",
+    "continue": "Tsoela Pele",
+    "next": "E latelang",
+    "finish": "Qetella",
+    "home": "Hae"
+  },
+  "welcome": {
+    "title": "Rea u amohela ho NOVACHECK AI",
+    "subtitle": "Motswalle wa hau ya tshepehang bakeng sa liteko tsa bophelo bo botle ba thobalano",
+    "description": "Liteko tse felletseng tsa STI le liphello tse potlakileng, tse nepahetseng le ho fanoa ka lithethefatsi sebenkeleng sa hau se khethellong.",
+    "features": {
+      "comprehensive": "Liteko tse Felletseng tsa STI",
+      "comprehensive_desc": "Lekola mafu a 10 a fapaneng ka nepo ea bongaka",
+      "fast": "Liphello tsa Metsotso e 30",
+      "fast_desc": "Fumana liphello tsa hau le lithethefatsi ka har'a metsotso e 30",
+      "convenient": "Ho Fanoa ka Sethethefatsi",
+      "convenient_desc": "Nka lithethefatsi tsa hau sebenkeleng sefe kapa sefe sa balekane naha ka bophara"
+    },
+    "start_button": "Qala Liteko & Hlahisa eScript",
+    "privacy_notice": "Tlhahisoleseding ea hau ea bophelo bo botle e bolokehile ho felletse"
+  },
+  "personal_details": {
+    "title": "Tlhahisoleseding ea Motho",
+    "step": "Lintlha tsa Motho",
+    "basic_info": "Tlhahisoleseding ea Mantlha",
+    "first_name": "Lebitso la Pele",
+    "last_name": "Sefane",
+    "date_of_birth": "Letsatsi la Tsoalo",
+    "phone_number": "Nomoro ea Mohala",
+    "email": "Aterese ea Lengolo-tsoibila",
+    "gender": "Boleng",
+    "gender_options": {
+      "male": "Monna",
+      "female": "Mosali",
+      "other": "E meng"
+    },
+    "medical_history": "Nalane ea Bongaka",
+    "chronic_conditions": "Na u na le efe ea mafu ana a nakoana ea bophelo bo botle?",
+    "chronic_conditions_desc": "(Kenya letšoao ho tsohle tse u amehangtshang)",
+    "conditions": {
+      "diabetes": "Lefu la tsoekere (tsoekere e phahameng maleng)",
+      "hypertension": "Khatello e phahameng ea mali",
+      "heart_disease": "Mathata a pelo",
+      "kidney_disease": "Mathata a mahlo",
+      "liver_disease": "Mathata a sebete",
+      "hiv": "HIV e ntle",
+      "cancer": "Kankere (mofuta ofe kapa ofe)",
+      "autoimmune": "Mathata a sistimi ea ho itšireletsa"
+    },
+    "current_medications": "Na hajoale u noa efe ea lithethefatsi tsena?",
+    "medications": {
+      "blood_thinners": "Lithethefatsi tsa ho fokotsa mali",
+      "immunosuppressants": "Lithethefatsi tsa sistimi ea ho itšireletsa",
+      "antibiotics": "Li-antibiotics",
+      "art": "Kalafo ea HIV (ARV/ART)",
+      "diabetes_meds": "Lithethefatsi tsa lefu la tsoekere",
+      "heart_meds": "Lithethefatsi tsa pelo",
+      "other_chronic": "Lithethefatsi tse ling tsa nako e telele"
+    },
+    "allergies": "Na u na le li-allergies ho efe ea lithethefatsi tsena?",
+    "allergy_types": {
+      "penicillin": "Penicillin",
+      "sulfa": "Lithethefatsi tsa Sulfa",
+      "tetracycline": "Tetracycline",
+      "fluoroquinolones": "Li-antibiotics tsa Fluoroquinolone",
+      "macrolides": "Li-antibiotics tsa Macrolide",
+      "other": "Li-allergies tse ling tsa lithethefatsi"
+    },
+    "pregnancy_section": "Bakeng sa Basali Feela",
+    "pregnancy": "Na hajoale u ithata?",
+    "breastfeeding": "Na hajoale u nyolletsa?",
+    "consent": "Kea lumellana le liteko tsa bongaka le kalafo",
+    "privacy_consent": "Kea lumellana le pholisi ea lekunutu le melawana ea tšebeletso"
+  },
+  "test_selection": {
+    "title": "Khetha Liphanele tsa Liteko",
+    "step": "Khetha Liteko Tsa Hau",
+    "description": "Khetha liphanele tsa liteko tseo u batlang ho li qetella. U ka etsa e le 'ngoe kapa tse peli.",
+    "panel1": {
+      "title": "STD Blood Panel 1",
+      "description": "Liteko tse 6 tse felletseng tsa STI ho tloha ho genital swab",
+      "pathogens": ["Gonorrhea", "Gardnerella", "Trichomonas", "Candidiasis", "Chlamydia", "Mycoplasma"]
+    },
+    "panel2": {
+      "title": "STD Blood Panel 2",
+      "description": "Liteko tse 4 bakeng sa likokoana-hloko tse fetisuoang ke mali",
+      "pathogens": ["HSV1 (Herpes 1)", "HSV2 (Herpes 2)", "HIV", "Syphilis"]
+    },
+    "select_all": "Khetha Liteko Tsohle",
+    "continue_button": "Tsoela Pele ka Liteko Tse Khethellong"
+  },
+  "std_test": {
+    "title": "Liphello tsa STD Blood Panel 1",
+    "step": "Ngola Liphello tsa STD Blood Panel 1",
+    "upload_title": "Tlatsa Setšoantšo sa Strip ea Liteko",
+    "upload_desc": "Nka setšoantšo se hlakile sa strip ea hau ea liteko tsa STD se bontšang lifensetere tsohle tsa liphello",
+    "results_title": "Ngola Liphello Tsa Hau tsa Liteko",
+    "results_desc": "Sheba fensetere e 'ngoe le e 'ngoe ea liteko 'me u khethe sephetho seo u se bonang",
+    "pathogens": {
+      "gonorrhea": {
+        "name": "Gonorrhea",
+        "description": "Kokoana-hloko ea likokoana-hloko e bakang ho falla le bohloko"
+      },
+      "gardnerella": {
+        "name": "Gardnerella",
+        "description": "Bacterial vaginosis e bakang ho falla ho sa tloaelehang"
+      },
+      "tv": {
+        "name": "TV (Trichomonas)",
+        "description": "Parasaete e bakang ho haha le ho falla"
+      },
+      "candidiasis": {
+        "name": "Candidiasis",
+        "description": "Kokoana-hloko ea tomoso e bakang ho haha le ho falla ho teteaneng"
+      },
+      "ct": {
+        "name": "CT (Chlamydia)",
+        "description": "Kokoana-hloko ea likokoana-hloko e sa tloaelehang ho ba le matšoao"
+      },
+      "mg": {
+        "name": "MG (Mycoplasma)",
+        "description": "Kokoana-hloko ea likokoana-hloko e bakang matšoao a moroto"
+      }
+    },
+    "result_options": {
+      "positive": "E ntle (Mola o Teng)",
+      "negative": "E mpe (Ha ho Mola)",
+      "invalid": "Ha e sebetse/Ha e hlakileng"
+    },
+    "help_guide": "U hloka Thuso ea ho Bala Liphello?",
+    "continue_button": "Tsoela Pele ho STD Blood Panel 2"
+  },
+  "blood_test": {
+    "title": "STD Blood Panel 2",
+    "step": "Ngola Liphello tsa STD Blood Panel 2",
+    "upload_title": "Tlatsa Setšoantšo sa Strip ea Liteko",
+    "upload_desc": "Nka setšoantšo se hlakile sa strip ea hau ea liteko tsa mali",
+    "results_title": "Ngola Liphello tsa Liteko",
+    "pathogens": {
+      "hsv1": {
+        "name": "HSV1 (Herpes Simplex Virus 1)",
+        "description": "Vaerase e bakang herpes ea molomo le ea litho tsa thobalano"
+      },
+      "hsv2": {
+        "name": "HSV2 (Herpes Simplex Virus 2)",
+        "description": "Vaerase e bakang herpes ea litho tsa thobalano"
+      },
+      "hiv": {
+        "name": "HIV (Human Immunodeficiency Virus)",
+        "description": "Vaerase e amang sistimi ea ho itšireletsa"
+      },
+      "syphilis": {
+        "name": "Syphilis (Treponema Pallidum)",
+        "description": "Kokoana-hloko ea likokoana-hloko e nang le mekhahlelo e mengata"
+      }
+    },
+    "continue_button": "Tsoela Pele ho Hlahloba Liphello"
+  },
+  "review_results": {
+    "title": "Hlahloba Liphello",
+    "step": "Netefatsa Tlhahisoleseding",
+    "summary_title": "Kakaretso ea Liphello tsa Liteko",
+    "images_title": "Litšoantšo Tse Tlatsitsoeng",
+    "panel1_image": "STD Blood Panel 1",
+    "panel2_image": "STD Blood Panel 2",
+    "results": {
+      "positive": "E ntle",
+      "negative": "E mpe",
+      "invalid": "Ha e sebetse",
+      "not_set": "Ha ea Behoa"
+    },
+    "confirmation": "Kea tiisa hore liphello tsohle le litšoantšo li nepahetse",
+    "confirmation_required": "Ka kopo tiisa hore liphello tsohle le litšoantšo li nepahetse.",
+    "continue_button": "Tsoela Pele ho Khetho ea Lebenkele"
+  },
+  "store_selection": {
+    "title": "Khetha Ntlo ea Lithethefatsi",
+    "step": "Khetha Sebaka sa ho Nka",
+    "description": "Khetha moo u batlang ho nka teng lithethefatsi tsa hau tse ngotsoeng",
+    "search_placeholder": "Batla ntlo ea lithethefatsi kapa sebaka...",
+    "location_permission": "Dumella phihlello ea sebaka bakeng sa lintlo tsa lithethefatsi tse haufi",
+    "continue_button": "Tiisa Khetho ea Ntlo ea Lithethefatsi"
+  },
+  "confirmation": {
+    "title": "Prescription e Rometsoe",
+    "success_title": "Liteko li Phethahetse!",
+    "doctor_review": "Ts'ebetso ea ho Hlahloba ha Ngaka",
+    "review_desc": "Liphello tsa hau tsa liteko hajoale li hlahlojoa ke ngaka e nang le bokhabane. U tla fumana prescription ea hau ka har'a metsotso e 30.",
+    "timeline": {
+      "submitted": "Liphello tsa liteko li rometsoe",
+      "review": "Ngaka e hlahloba liphello (metsotso e 15-20)",
+      "prescription": "Prescription e rometsoe ntlong ea lithethefatsi (metsotso e 30)",
+      "pickup": "E loketse ho nkoa tsebiso"
+    },
+    "next_steps": "Ho etsahalang kamora mona?",
+    "steps": {
+      "doctor": "Ngaka e nang le bokhabane e tla hlahloba liphello tsa hau tsa liteko le nalane ea hau ea bongaka",
+      "prescription": "Haeba kalafo e hlokahala, prescription e tla hlahisoa 'me e romelloe ntlong ea hau ea lithethefatsi e khethellong",
+      "notification": "U tla fumana litsebiso tsa SMS le lengolo-tsoibila ha prescription ea hau e loketse",
+      "pickup": "Etela ntlo ea hau ea lithethefatsi e khethellong ho nka lithethefatsi tsa hau ka ID e sebetsang"
+    },
+    "patient_id": "ID ea Mokuli",
+    "reference": "Nomoro ea Reference",
+    "pharmacy": "Ntlo ea Lithethefatsi e Khethellong",
+    "estimated_time": "Nako e lekantsoeng ea ho qeta",
+    "new_test": "Qala Liteko tse Ling"
+  },
+  "errors": {
+    "incomplete_results": "Ka kopo ngola liphello tsa liphanele tsohle tsa liteko pele u tsoela pele.",
+    "image_required": "Ka kopo tlatsa setšoantšo sa strip ea hau ea liteko pele u tsoela pele.",
+    "storage_warning": "Ha ho khone ho boloka lintlha tsa liteko lehae. Ka kopo tsoela pele ka potlako ho qetella.",
+    "missing_fields": "Ka kopo tlatsa libaka tsohle tse hlokahalang.",
+    "network_error": "Phoso ea marang-rang. Ka kopo sheba khokahanyo ea hau 'me u leke hape."
+  },
+  "medical_info": {
+    "partner_safety": "Tlhahisoleseding ea Ts'ireletso ea Mokhanni",
+    "treatment_recommendations": "Likhothaletso tsa Kalafo"
+  }
+}

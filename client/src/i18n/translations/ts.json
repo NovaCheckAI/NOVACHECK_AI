@@ -1,0 +1,226 @@
+{
+  "app": {
+    "title": "NOVACHECK AI",
+    "tagline": "Kambela. Tiva. Phasa.",
+    "loading": "Yi karhele layisha..."
+  },
+  "navigation": {
+    "back": "Endzhaku",
+    "continue": "Yisa pambheni",
+    "next": "Loklandzelako",
+    "finish": "Hetisa",
+    "home": "Kaya"
+  },
+  "welcome": {
+    "title": "Hi ku amukela eka NOVACHECK AI",
+    "subtitle": "Munghani wa wena wa ntitirho wa rihanyu ra manyulo",
+    "description": "Ku kamberiwa loku helekeke ka STI na mijonono leyi hatlisako, leyi ringakeke na ku fikeriwa ka rivokodla eka xiveneko xa wena lexihlawulako.",
+    "features": {
+      "comprehensive": "Ku kamberiwa ko Helela ka STI",
+      "comprehensive_desc": "Kambela swilo swo hambana-hambana leswikomhi-10 hi ku ringeka ka rixaka ra vutivi",
+      "fast": "Mijonono ya Timinete ta 30",
+      "fast_desc": "Kuma mijonono ya wena na rivokodla hi ndzeni ka timinete ta 30",
+      "convenient": "Ku Fikeriwa ka Xitolo xa Mirhi",
+      "convenient_desc": "Teka mirhi ya wena kuna xihi na xihi xitolo xa mirhi xa valekeni ehenhla ka rixaka hinkwaro"
+    },
+    "start_button": "Sungula Ku Kambela & Endla eScript",
+    "privacy_notice": "Vuxokoxoko bya rihanyu ra wena byi hlayisekile naswona byi sirhelelekile hi ku heleka"
+  },
+  "personal_details": {
+    "title": "Vuxokoxoko bya Munhu",
+    "step": "Swibonanji swa Munhu",
+    "basic_info": "Vuxokoxoko bya Xiseko",
+    "first_name": "Vito ra Xisungulo",
+    "last_name": "Vito ra Matshambi",
+    "date_of_birth": "Siku ra ku Veleka",
+    "phone_number": "Nombolo ya Riqingho",
+    "email": "Adirese ya E-mail",
+    "gender": "Vuxaka",
+    "gender_options": {
+      "male": "Wanhwanyana",
+      "female": "Wansati",
+      "other": "Xin'wana"
+    },
+    "medical_history": "Histori ya Rivokodla",
+    "chronic_conditions": "Xana u na xin'wana xa swilo leswi swin'we swa rihanyu ra ku tiya?",
+    "chronic_conditions_desc": "(Maka hinkwaswo leswi swi ku khomeke)",
+    "conditions": {
+      "diabetes": "Xivabya xa swikiri (swikiri swo tala ematini)",
+      "hypertension": "Mintlhamo wa mati wo tala",
+      "heart_disease": "Swiphiqo swa mbilu",
+      "kidney_disease": "Swiphiqo swa swivindi",
+      "liver_disease": "Swiphiqo swa xibindzi",
+      "hiv": "HIV leyi rhandzu",
+      "cancer": "Khensara (muxaka wo wun'wana na wo wun'wana)",
+      "autoimmune": "Swiphiqo swa xiyenge xa ku tisirhelela"
+    },
+    "current_medications": "Xana u tirhisa xin'wana xa mirhi leyi landzelako sweswi?",
+    "medications": {
+      "blood_thinners": "Mirhi yo olova mati",
+      "immunosuppressants": "Mirhi ya xiyenge xa ku tisirhelela",
+      "antibiotics": "Mirhi leyi lwisanako na swilo",
+      "art": "Rivokodla ra HIV (ARV/ART)",
+      "diabetes_meds": "Mirhi ya xivabya xa swikiri",
+      "heart_meds": "Mirhi ya mbilu",
+      "other_chronic": "Mirhi yin'wana ya nkarhi wo leha"
+    },
+    "allergies": "Xana u na ku fanganisa na yin'wana ya mirhi leyi?",
+    "allergy_types": {
+      "penicillin": "Penicillin",
+      "sulfa": "Mirhi ya Sulfa",
+      "tetracycline": "Tetracycline",
+      "fluoroquinolones": "Mirhi ya Fluoroquinolone antibiotics",
+      "macrolides": "Mirhi ya Macrolide antibiotics",
+      "other": "Swin'wana swa ku fanganisa na mirhi"
+    },
+    "pregnancy_section": "Eka Vasati Ntsena",
+    "pregnancy": "Xana u mitirile sweswi?",
+    "breastfeeding": "Xana u nyisa sweswi?",
+    "consent": "Ndzi pfumela ku kamberiwa ka rivokodla na rivokodla",
+    "privacy_consent": "Ndzi pfumela na pholisi ya ku hlayisa na miehleketo ya ntirho"
+  },
+  "test_selection": {
+    "title": "Hlawula Tiphanele ta ku Kambela",
+    "step": "Hlawula Ku Kambela ka Wena",
+    "description": "Hlawula tiphanele ta ku kambela leti u lavaka ku ti hetisa. U nga endla yin'we kumbe hinkweti.",
+    "panel1": {
+      "title": "STD Blood Panel 1",
+      "description": "Ku kambela ka-6 ko helela ka STI ku suka eka genital swab",
+      "pathogens": ["Gonorrhea", "Gardnerella", "Trichomonas", "Candidiasis", "Chlamydia", "Mycoplasma"]
+    },
+    "panel2": {
+      "title": "STD Blood Panel 2",
+      "description": "Ku kambela ka-4 ka swilo leswi hungutiwako hi mati",
+      "pathogens": ["HSV1 (Herpes 1)", "HSV2 (Herpes 2)", "HIV", "Syphilis"]
+    },
+    "select_all": "Hlawula Ku Kambela Hinkwako",
+    "continue_button": "Yi pambheni na ku Kambela loku Hlawulako"
+  },
+  "std_test": {
+    "title": "Mijonono ya STD Blood Panel 1",
+    "step": "Tsala Mijonono ya STD Blood Panel 1",
+    "upload_title": "Layisha Xifaniso xa Strip ya ku Kambela",
+    "upload_desc": "Teka xifaniso lexi vonakako xa strip ya wena ya ku kambela ya STD lexi kombisako fhenstera hinkwayo ya mijonono",
+    "results_title": "Tsala Mijonono ya Wena ya ku Kambela",
+    "results_desc": "Languta fhenstera yin'we na yin'we ya ku kambela naswona u hlawula xijonono lexi u xi vonako",
+    "pathogens": {
+      "gonorrhea": {
+        "name": "Gonorrhea",
+        "description": "Xivabya xa swivengana lexi vangako ku humesa na ku vava"
+      },
+      "gardnerella": {
+        "name": "Gardnerella",
+        "description": "Bacterial vaginosis leyi vangako ku humesa loku nga tolovelekangiki"
+      },
+      "tv": {
+        "name": "TV (Trichomonas)",
+        "description": "Xihlovo lexi vangako ku kava na ku humesa"
+      },
+      "candidiasis": {
+        "name": "Candidiasis",
+        "description": "Xivabya xa yeast lexi vangako ku kava na ku humesa ko nonoka"
+      },
+      "ct": {
+        "name": "CT (Chlamydia)",
+        "description": "Xivabya xa swivengana lexi nga tolovelekangiki ku va na swikombiso"
+      },
+      "mg": {
+        "name": "MG (Mycoplasma)",
+        "description": "Xivabya xa swivengana lexi vangako swikombiso swa mucamo"
+      }
+    },
+    "result_options": {
+      "positive": "Positive (Layini yi kona)",
+      "negative": "Negative (A ku na Layini)",
+      "invalid": "A yi tirhi/A yi vonakali"
+    },
+    "help_guide": "U lava Mpfuno wa ku Hlaya Mijonono?",
+    "continue_button": "Yi pambheni eka STD Blood Panel 2"
+  },
+  "blood_test": {
+    "title": "STD Blood Panel 2",
+    "step": "Tsala Mijonono ya STD Blood Panel 2",
+    "upload_title": "Layisha Xifaniso xa Strip ya ku Kambela",
+    "upload_desc": "Teka xifaniso lexi vonakako xa strip ya wena ya ku kambela ya mati",
+    "results_title": "Tsala Mijonono ya ku Kambela",
+    "pathogens": {
+      "hsv1": {
+        "name": "HSV1 (Herpes Simplex Virus 1)",
+        "description": "Vayirasi leyi vangako herpes ya muromo na ya swilo swa ribyalano"
+      },
+      "hsv2": {
+        "name": "HSV2 (Herpes Simplex Virus 2)",
+        "description": "Vayirasi leyi vangako herpes ya swilo swa ribyalano"
+      },
+      "hiv": {
+        "name": "HIV (Human Immunodeficiency Virus)",
+        "description": "Vayirasi leyi khomako xiyenge xa ku tisirhelela"
+      },
+      "syphilis": {
+        "name": "Syphilis (Treponema Pallidum)",
+        "description": "Xivabya xa swivengana lexi nga na switepu swo hambana-hambana"
+      }
+    },
+    "continue_button": "Yi pambheni eka ku Kambela Mijonono"
+  },
+  "review_results": {
+    "title": "Kambela Mijonono",
+    "step": "Tiyisisa Vuxokoxoko",
+    "summary_title": "Nkateko wa Mijonono ya ku Kambela",
+    "images_title": "Swifaniso leswi Layishiweke",
+    "panel1_image": "STD Blood Panel 1",
+    "panel2_image": "STD Blood Panel 2",
+    "results": {
+      "positive": "Positive",
+      "negative": "Negative",
+      "invalid": "A yi tirhi",
+      "not_set": "A yi vekiwanga"
+    },
+    "confirmation": "Ndzi tiyisisa leswaku mijonono hinkwayo na swifaniso swi ringene",
+    "confirmation_required": "Hi kombela u tiyisisa leswaku mijonono hinkwayo na swifaniso swi ringene.",
+    "continue_button": "Yi pambheni eka ku Hlawula Veneto"
+  },
+  "store_selection": {
+    "title": "Hlawula Xitolo xa Mirhi",
+    "step": "Hlawula Ndhawu ya ku Teka",
+    "description": "Hlawula ndhawu leyi u lavaka ku teka kona mirhi ya wena leyi tsalako",
+    "search_placeholder": "Lava xitolo xa mirhi kumbe ndhawu...",
+    "location_permission": "Pfumela ku nghenelela ka ndhawu ya switolo swa mirhi leswi nga lena xikombiso",
+    "continue_button": "Tiyisisa ku Hlawula Xitolo xa Mirhi"
+  },
+  "confirmation": {
+    "title": "Prescription yi Rhumeriwe",
+    "success_title": "Ku Kambela ku Hetisekile!",
+    "doctor_review": "Endlelo ra ku Kambela ra Dokotara",
+    "review_desc": "Mijonono ya wena ya ku kambela sweswi yi kamberiwa hi dokotara loyi a nga na mavoni. U ta kuma prescription ya wena hi ndzeni ka timinete ta 30.",
+    "timeline": {
+      "submitted": "Mijonono ya ku kambela yi rhumeriwe",
+      "review": "Dokotara u kambela mijonono (timinete ta 15-20)",
+      "prescription": "Prescription yi rhumeriwe eka xitolo xa mirhi (timinete ta 30)",
+      "pickup": "Yi lulamile ku tekiwa rivombelo"
+    },
+    "next_steps": "I yini leyi ta endleka eka makomba?",
+    "steps": {
+      "doctor": "Dokotara loyi a nga na mavoni u ta kambela mijonono ya wena ya ku kambela na histori ya wena ya rivokodla",
+      "prescription": "Loko rivokodla ri laveka, prescription yi ta endliwa naswona yi rhumeleriwe eka xitolo xa wena xa mirhi lexihlawulako",
+      "notification": "U ta kuma switiviso swa SMS na email loko prescription ya wena yi lulamile",
+      "pickup": "Endzela xitolo xa wena xa mirhi lexihlawulako ku teka mirhi ya wena na ID leyi tirhako"
+    },
+    "patient_id": "ID ya Mukamberi",
+    "reference": "Nombolo ya Reference",
+    "pharmacy": "Xitolo xa Mirhi lexihlawulako",
+    "estimated_time": "Nkarhi lowu ringanyetiweke wa ku hetisa",
+    "new_test": "Sungula ku Kambela kun'wana"
+  },
+  "errors": {
+    "incomplete_results": "Hi kombela u tsala mijonono ya tiphanele hinkwato ta ku kambela un'gasi yi pambheni.",
+    "image_required": "Hi kombela u layisha xifaniso xa strip ya wena ya ku kambela un'gasi yi pambheni.",
+    "storage_warning": "A swi koti ku hlayisa data ya ku kambela endzeni. Hi kombela u yi pambheni hi rivilo ku hetisa.",
+    "missing_fields": "Hi kombela u tata tindhawu hinkwato leti lavekako.",
+    "network_error": "Xiphiqo xa netiweke. Hi kombela u languta ku khandziyana ka wena naswona u ringeta nakambe."
+  },
+  "medical_info": {
+    "partner_safety": "Vuxokoxoko bya Vuhlayiseki bya Munghani",
+    "treatment_recommendations": "Swiphakamiso swa Rivokodla"
+  }
+}

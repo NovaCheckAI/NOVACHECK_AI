@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaCheck — Backend, Code and Innovation Schematic</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#183043;font:16px/1.5 Arial,Helvetica,sans-serif}main{max-width:1140px;margin:auto;padding:36px 28px}header{background:#153549;color:white;padding:30px;border-radius:12px}h1{font-size:32px;line-height:1.18;margin:10px 0 16px}header p{max-width:900px;margin:9px 0}.eyebrow{text-transform:uppercase;font-size:12px;letter-spacing:1.3px;font-weight:bold}.badge{display:inline-block;background:#fff0cc;color:#644409;padding:5px 10px;border-radius:4px;font-size:12px;font-weight:bold}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin:20px 0}.key{padding-left:12px;border-left:5px solid #147b74}.key.proposed{border-color:#b77d16}.key.external{border-color:#657389}section{margin-top:24px;background:white;border:1px solid #d3dfe7;padding:25px;border-radius:10px}h2{font-size:24px;margin:0 0 8px}h3{font-size:17px;margin:3px 0 8px}.sub{color:#526677;font-size:14px;margin:0 0 18px}.node{border:1px solid #b4c6d1;border-left:5px solid #147b74;border-radius:6px;padding:14px 17px;background:#f6fafb}.node.external{border-left-color:#657389;background:#f3f5f8}.node.proposed{border:1px dashed #b77d16;border-left:5px solid #b77d16;background:#fffaf0}.node p{margin:5px 0;font-size:14px}.node small{font-size:12px;color:#4d6272}.arrow{text-align:center;font-size:24px;line-height:1.2;padding:5px;color:#526b7c}.split,.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.branch{border:1px solid #c6d9de;background:#f3faf9;padding:16px;border-radius:6px}.branch .tag{color:#10635e}.tag{font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:.7px}.branch p{font-size:14px;margin:8px 0}.important{background:#fff6df;border-left:4px solid #b77d16;padding:12px 15px;font-size:13px;margin:16px 0}.codecard{border:1px solid #cddbe4;border-radius:7px;padding:17px;min-width:0}pre{background:#163143;color:#f1f8fc;border-radius:5px;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 monospace}code{font:12px/1.5 monospace;overflow-wrap:anywhere}.codecard p{font-size:14px}.codecard .path{font-size:12px;color:#526677}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.steps .node{min-width:0}.note{font-size:13px;color:#526677}ul{padding-left:20px;margin:8px 0}li{margin:6px 0}footer{font-size:12px;color:#526677;margin-top:20px}a{color:#17647d}
+@media(max-width:700px){main{padding:16px}header,section{padding:20px}h1{font-size:26px}.split,.grid,.steps{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:12mm}body{background:white;font-size:12px}main{padding:0}header{background:white;color:#183043;border:2px solid #153549;padding:18px}h1{font-size:25px}h2{font-size:20px}section{padding:16px;break-before:page}.node,.branch,.codecard{break-inside:avoid}pre{background:#f0f4f6;color:#183043;font-size:10px}.legend{margin:12px 0}.note,footer{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">NovaCheck · SPII technical-development schematic</div>
+<h1>Kit-specific analysis and cross-referenced treatment recommendations.</h1>
+<p><strong>Existing custom functionality:</strong> window-evidence validation, a test-band dissent veto in the standard consensus pathway, and a separate constrained panel-reconstruction algorithm.</p>
+<p><strong>Primary product objective:</strong> reduce interpretation errors and incorrect prescribing through kit-specific line analysis, faint-band investigation, result summaries and treatment recommendations cross-referenced with South African government and WHO guidance. These benefits remain to be demonstrated.</p>
+<span class="badge">DEVELOPMENTAL STAGE · NOT CLINICALLY VALIDATED</span>
+</header>
+<div class="legend" aria-label="Diagram legend">
+<span class="key">Implemented prototype software</span>
+<span class="key external">Established third-party service</span>
+<span class="key proposed">Proposed / intended, not completed</span>
+</div>
+
+<section aria-labelledby="architecture">
+<div class="eyebrow">01 · Current backend architecture</div>
+<h2 id="architecture">Where NovaCheck’s own decision logic runs</h2>
+<p class="sub">Read from top to bottom. The geometric route is attempted first; standard consensus follows if no geometric reading is returned.</p>
+<div class="node proposed">
+<h3>Intended clinic capture hardware</h3>
+<p>Supplied standard phone + boxed fixed-position holder + dedicated light. Two intended kit profiles: blood panel and five-target urethral-swab panel.</p>
+<small>Hardware calibration and full integration of the new kit profiles are not established by the existing prototype.</small>
+</div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="node">
+<h3>Existing capture client → Express / TypeScript API</h3>
+<p><code>POST /api/analyze-cassette</code> · Checks image format/size and the structure of optional band evidence. The browser currently supplies candidate band coordinates.</p>
+<small>The clinician is responsible for specimen selection, collection and preparation. Specimen verification is not an app function.</small>
+</div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="node external">
+<h3>OpenAI Chat Completions API · GPT-4o</h3>
+<p>Three calls on the same photograph return structured label, window and line observations. All calls use the same model—not three independent diagnostic systems.</p>
+<small>External image processing. OpenAI itself is not NovaCheck’s invention.</small>
+</div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="split">
+<div class="branch">
+<div class="tag">A · Attempt restricted geometry</div>
+<h3>Label inventory + candidate-band reconstruction</h3>
+<p><code>readHorizontalPanelFromPixelEvidence()</code></p>
+<p>Normalise observations → require label/window inventory agreement → group candidate bands into rows → require a candidate control per window in the assumed top row → assign lower bands to bounded columns.</p>
+<p><strong>Accepted reconstruction:</strong> return its reading.<br><strong>No reconstruction:</strong> fall through to pathway B.</p>
+<small>Restricted aligned layouts; server does not currently extract these candidates independently from pixels.</small>
+</div>
+<div class="branch">
+<div class="tag">B · Standard fallback pathway</div>
+<h3>Exact evidence consensus + dissent veto</h3>
+<p><code>consensusReading()</code></p>
+<p>Normalise observations → find two exact matching readings and zone-evidence signatures → check other inventories → reject non-positive acceptance if any observation reports a possible test band.</p>
+<p><strong>Agreement passes:</strong> return reading.<br><strong>Conflict / unreadable evidence:</strong> retake or error.</p>
+<small>The dissent veto is specific to this pathway; it is not applied after a successful geometric return.</small>
+</div>
+</div>
+<div class="important"><strong>Per-window validity:</strong> <code>normaliseReading()</code> checks control/test positions, label consistency and malformed evidence. Missing control evidence cannot become a valid positive or negative window. These software checks are not independently verified optical measurements.</div>
+<div class="arrow" aria-hidden="true">↓ returned reading</div>
+<div class="node">
+<h3>Signed result fields → verified scan submission → Neon PostgreSQL</h3>
+<p><code>POST /api/patient-scan-sessions</code> verifies signed disease/result/control fields before saving the structured scan. Patient summary access uses a scan-bound token.</p>
+<small>Standard cryptography and database services support integrity; they do not establish medical correctness. Active patient scan records have no image field.</small>
+</div>
+<div class="arrow" aria-hidden="true">↓ eligible scans</div>
+<div class="node">
+<h3>Authenticated clinician-review workflow · prototype</h3>
+<p><code>GET /api/doctor/patient-scan-reviews/pending</code><br><code>POST /api/doctor/patient-scan-reviews/:id/approve</code></p>
+<p>Eligible valid-positive active scans enter review. Patient-facing approved instructions are separate from AI interpretation.</p>
+<small>Existing workflow implementation—not authorisation for patient use. Current models remain developmental prototypes.</small>
+</div>
+</section>
+
+<section aria-labelledby="code">
+<div class="eyebrow">02 · Actual code evidence</div>
+<h2 id="code">Inspect the decisions—not just the API connections</h2>
+<p class="sub">Exact excerpts from <code>server/cassette-vision.ts</code>. These are parts of larger functions, not standalone programs.</p>
+<div class="grid">
+<article class="codecard">
+<div class="tag">Standard consensus · agreement</div>
+<h3>Match the underlying window evidence</h3>
+<pre data-source="cassette"><code>if (a.reading &amp;&amp; b.reading &amp;&amp;
+    readingsAgree(a.reading, b.reading) &amp;&amp;
+    zoneEvidence(a.raw) === zoneEvidence(b.raw)) {
+  agreedPair = [a, b];
+  break;
+}</code></pre>
+<p><strong>Function:</strong> <code>consensusReading()</code><br>Agreement must cover the validated reading and zone-evidence signature, not just a positive/negative label.</p>
+</article>
+<article class="codecard">
+<div class="tag">Standard consensus · dissent veto</div>
+<h3>Do not vote away a possible test band</h3>
+<pre data-source="cassette"><code>for (const [diseaseKey, result] of Object.entries(reading.results)) {
+  if (result !== "positive" &amp;&amp; rawHasTestBandForDisease(pass.raw, diseaseKey)) {
+    throw new ReadingError("low_confidence");
+  }
+}</code></pre>
+<p><strong>Demonstration:</strong> two agreeing negative observations plus another possible test-band observation → rejection, not a majority negative.</p>
+</article>
+<article class="codecard">
+<div class="tag">Restricted geometric pathway</div>
+<h3>Adapt grouping to candidate-band size</h3>
+<pre data-source="cassette"><code>const medianHeight = candidates.map((candidate) =&gt; candidate.y1 - candidate.y0)
+  .sort((a, b) =&gt; a - b)[Math.floor(candidates.length / 2)];
+const rowTolerance = Math.max(0.012, Math.min(0.03, medianHeight * 0.7));</code></pre>
+<p><strong>Function:</strong> <code>readHorizontalPanelFromPixelEvidence()</code><br>Derives a bounded grouping tolerance rather than relying only on fixed image coordinates. This is a heuristic, not a clinically calibrated threshold.</p>
+</article>
+<article class="codecard">
+<div class="tag">Restricted geometric pathway</div>
+<h3>Require a complete candidate control row</h3>
+<pre data-source="cassette"><code>const controlRow = rows[0];
+if (!controlRow || controlRow.candidates.length !== first.windowCount) return undefined;</code></pre>
+<p>Rejects reconstruction when the assumed control row does not match the agreed window count. Other checks constrain column assignment and reject ambiguity.</p>
+</article>
+</div>
+<p class="note"><strong>Software evidence:</strong> existing tests in <code>server/cassette-vision.test.ts</code> cover dissenting test bands, label/window mismatches and geometric cases. The 22-test suite previously passed. Constructed-input tests demonstrate behaviour—not clinical accuracy, comparative superiority or original authorship.</p>
+</section>
+
+<section aria-labelledby="innovation">
+<div class="eyebrow">03 · Remaining development · Not implemented as shown</div>
+<h2 id="innovation">Line analysis → result summary → guideline checks → regimen review</h2>
+<p class="sub">The clinician performs specimen collection, preparation and test administration. The app reads the supplied kit; it does not verify the specimen. The development below complements the existing prototype and still requires evaluation.</p>
+<div class="grid">
+<div class="node proposed"><div class="tag">1 · Supplied-kit mapping</div><h3>Locate the expected control and test lines</h3><p>Use the correct window geometry and interpretation rules for the supplied blood or five-target swab cassette. Define these from the exact manufacturer instructions—not by verifying specimen type in the app.</p></div>
+<div class="node proposed"><div class="tag">2 · Faint-line investigation</div><h3>Measure band evidence on the server</h3><p>Align windows; assess blur, glare and exposure; measure expected line regions against local background. Calibrate for the fixed phone/holder/light setup. Evaluate faint bands against labelled reference cases; enhancement must not turn noise into a positive result.</p></div>
+<div class="node proposed"><div class="tag">3 · Reconcile and summarise</div><h3>Report positive, negative or invalid per target</h3><p>Compare optical measurements and AI observations under explicit evidence rules. Preserve separate target results and control validity. An unreadable photograph or unresolved disagreement requires review/retake, not a fabricated negative or a claim that the assay itself is invalid.</p></div>
+<div class="node proposed"><div class="tag">4 · Primary medication decision-support function</div><h3>Cross-reference guidance before recommending a regimen</h3><p>Use clinically reviewed, versioned South African government rules with WHO cross-checks. Evaluate confirmed clinical indications, co-detections, treatment overlap, interactions, allergies and relevant patient information. Prefer a single antibiotic only where its guideline-supported regimen safely covers the relevant bacterial infections. Do not suppress necessary combinations.</p></div>
+</div>
+<div class="arrow" aria-hidden="true">↓ recommendation must pass clinical safety checks</div>
+<div class="node proposed"><h3>Intended encoded workflow: positive targets → per-infection protocol lookup → shared-antibiotic matching → regimen validation → clinician approval</h3><p><strong>Encode each infection’s reviewed protocol:</strong> target identity, eligibility and confirmation rules, first-line/alternative regimens, active ingredients, dosage form, strength/concentration, dose, route, frequency, duration, required companion medicines, exclusions and a guideline/version/section reference. Retrieve the applicable records when a positive target is reported; retain clinical confirmation requirements. Include the indicated medication class, not antibiotics alone.</p><p><strong>Identify shared antibiotics:</strong> build a list of active ingredients shared by the applicable protocols. Each candidate must carry an explicit list of the positive infections its regimen would treat and the separate protocol reference supporting each coverage claim.</p><p><strong>Validate before consolidating:</strong> a shared ingredient is only a candidate, not automatically one prescription. Consolidate only if the same supported regimen meets each relevant indication’s formulation, strength, dose, route, frequency, duration and combination requirements and passes patient-specific safety checks. Oral and topical forms are not interchangeable. Preserve infections needing different treatment, required companion medicines and referral pathways. Flag unresolved conflicts instead of assuming coverage.</p><p><strong>Show the clinician:</strong> medication, formulation and complete regimen → positive infections covered → supporting references → infections not covered or requiring another action. Select capsules, tablets, creams, gels, ointments, injections or other preparations only where supported for the indication; never offer a douche merely as a generic treatment option. Include the reason for consolidation and unresolved issues. No patient-facing prescription is issued without authenticated clinician approval.</p></div>
+<div class="important"><strong>Single-agent and AMR boundary:</strong> use the minimum necessary guideline-supported treatment, not “one antibiotic at any cost.” Some infections require combinations, antifungals, antivirals or referral, and a reactive screening result may require confirmation before a treatment decision. These cassette results do not establish antimicrobial susceptibility. Error reduction and responsible antimicrobial use are evaluation goals—not proven prevention of AMR. Broad-spectrum treatment is not the default.</div>
+<p class="note"><strong>Source framework:</strong> South African National Department of Health <a href="https://www.health.gov.za/nhi-edp-stgs-eml/">Standard Treatment Guidelines and Essential Medicines List</a>, plus relevant national HIV/hepatitis and STI guidance; cross-reference <a href="https://www.who.int/publications/i/item/9789240090767">WHO’s updated gonorrhoea, chlamydia and syphilis recommendations</a> and its other applicable infection-specific guidance. WHO guidance is not a substitute for resolving local-policy differences. The national source was identified but was not accessible for full-text verification during this document update. No medication rule catalogue or automated guideline-sync service is claimed to exist.</p>
+<div class="arrow" aria-hidden="true">↓ evaluate before clinical use</div>
+<div class="node proposed">
+<h3>Independent evaluation → readiness review → supervised pilot → applicable SaMD pathway</h3>
+<p>Compare single AI reads, current NovaCheck rules and the proposed calibrated approach on separate, locked evaluation cases. Measure erroneous accepted readings, invalid controls, unresolved cases, repeatability, time and cost. Evaluate medication decision support separately using clinician-reviewed cases before patient use.</p>
+<small>Ethics, safety and regulatory planning start during development; a pilot is not automatically permitted by successful bench tests.</small>
+</div>
+<div class="important"><strong>SPII distinction:</strong> the opportunity is a substantial, measurable functional advance—not merely use of HSV, supplied hardware or an AI API. Kit profiles are configuration. The particular measurement and decision method needs comparison with existing readers. SPII supports eligible technical development, not basic/applied research or ordinary commercial rollout.</div>
+</section>
+
+<section aria-labelledby="claim">
+<div class="eyebrow">04 · What this schematic substantiates</div>
+<h2 id="claim">A clear technical contribution, with an honest evidence boundary</h2>
+<div class="node"><h3>Now implemented: developmental line-evidence stability workbench</h3><p>At <code>/development/line-evidence</code>, the server measures actual uploaded image pixels independently of AI observations. It compares local signal/background evidence, tests nine boundary perturbations and checks five spatial segments, then exports a versioned report with reproducible fingerprints. Labelled synthetic band, spot and blank images demonstrate the behaviour.</p><p><strong>New source:</strong> <code>server/line-evidence.ts</code> and <code>server/line-evidence-routes.ts</code>. Fifteen new automated tests pass, alongside the existing cassette tests. A real-browser smoke test verifies demo submissions, uploads, report download and mobile layout.</p><p><strong>Boundary:</strong> this isolated workbench does not identify genuine assay bands, validate controls, diagnose infection or recommend treatment. Its engineering thresholds are not kit-calibrated, and it is not connected to patient result decisions. Its implementation is evidence of custom functionality, not proof of worldwide novelty.</p></div>
+<div class="grid">
+<div><h3>Demonstrable today</h3><ul><li>Implemented app-specific decision rules and rejection handling.</li><li>Source-code excerpts and constructed-input software tests.</li><li>A prototype scan-to-clinician-review architecture.</li></ul></div>
+<div><h3>Still to establish</h3><ul><li>Calibrated hardware and integration of the new kit profiles.</li><li>Independent optical/clinical performance and clinic workflow benefits.</li><li>Comparative novelty, IP provenance and applicable regulatory readiness.</li></ul></div>
+</div>
+<p><strong>Suggested SPII explanation:</strong> “NovaCheck’s primary development objective is to reduce interpretation and prescribing errors by combining kit-specific line analysis with guideline-cross-referenced treatment recommendations. The existing prototype demonstrates cassette-specific evidence rules and clinician approval. Funding would advance faint-band measurement and build the evaluated regimen-validation and consolidation logic needed to recommend appropriate, non-duplicative treatment for clinician review. A single antibiotic would be preferred only when its supported regimen meets all relevant indications. Comparative benefit and novelty remain to be established.”</p>
+<p class="note">The AHRI-reported 3–7-day online-availability delay supports investigation of a workflow need; it is not proof of algorithmic novelty or a validated NovaCheck outcome. Proposed epidemiological reporting is not shown as an implemented validated surveillance pipeline.</p>
+<p class="note">Funding reference: <a href="https://www.thedtic.gov.za/wp-content/uploads/SPII_Guidelines_Matching_Scheme.pdf">SPII Matching Scheme guidelines, section 6 and Annexure 1</a>. Confirm applicable current scheme terms with SPII.</p>
+</section>
+<footer>NovaCheck · Developmental-stage architecture brief · Existing source distinguished from intended hardware and proposed development. No claim of worldwide uniqueness, clinical approval or funding eligibility. The supplied Python example has not been installed as this architecture’s engine.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,226 @@
+{
+  "app": {
+    "title": "NOVACHECK AI",
+    "tagline": "Toets. Weet. Behandel.",
+    "loading": "Laai..."
+  },
+  "navigation": {
+    "back": "Terug",
+    "continue": "Gaan voort",
+    "next": "Volgende",
+    "finish": "Voltooi",
+    "home": "Tuis"
+  },
+  "welcome": {
+    "title": "Welkom by NOVACHECK AI",
+    "subtitle": "Jou vertroude vennoot vir seksuele gesondheidstoetse",
+    "description": "Volledige SOI-toetse met vinnige, akkurate resultate en voorskrifaflewering na jou gekose apteek.",
+    "features": {
+      "comprehensive": "Omvattende SOI-toetse",
+      "comprehensive_desc": "Toets vir 10 verskillende infeksies met mediese-graad akkuraatheid",
+      "fast": "30-Minuut Resultate",
+      "fast_desc": "Kry jou resultate en voorskrif binne 30 minute",
+      "convenient": "Apteek Aflewering",
+      "convenient_desc": "Haal jou medikasie op by enige vennoot-apteek landwyd"
+    },
+    "start_button": "Begin Toets & Genereer eVoorskrif",
+    "privacy_notice": "Jou gesondheidsinligting is volledig privaat en veilig"
+  },
+  "personal_details": {
+    "title": "Persoonlike Inligting",
+    "step": "Persoonlike Besonderhede",
+    "basic_info": "Basiese Inligting",
+    "first_name": "Voornaam",
+    "last_name": "Van",
+    "date_of_birth": "Geboortedatum",
+    "phone_number": "Telefoonnommer",
+    "email": "E-posadres",
+    "gender": "Geslag",
+    "gender_options": {
+      "male": "Manlik",
+      "female": "Vroulik",
+      "other": "Ander"
+    },
+    "medical_history": "Mediese Geskiedenis",
+    "chronic_conditions": "Het jy enige van hierdie langdurige gesondheidstoestande?",
+    "chronic_conditions_desc": "(Merk alles wat op jou van toepassing is)",
+    "conditions": {
+      "diabetes": "Diabetes (hoë bloedsuiker)",
+      "hypertension": "Hoë bloeddruk",
+      "heart_disease": "Hartprobleme",
+      "kidney_disease": "Nierprobleme",
+      "liver_disease": "Lewerprobleme",
+      "hiv": "MIV positief",
+      "cancer": "Kanker (enige tipe)",
+      "autoimmune": "Immuunstelselprobleme"
+    },
+    "current_medications": "Gebruik jy tans enige van hierdie medikasies?",
+    "medications": {
+      "blood_thinners": "Bloedverdunnende medikasie",
+      "immunosuppressants": "Immuunstelsel medikasie",
+      "antibiotics": "Antibiotika",
+      "art": "MIV-behandeling (ARV/ART)",
+      "diabetes_meds": "Diabetes medikasie",
+      "heart_meds": "Hart medikasie",
+      "other_chronic": "Ander langdurige medikasie"
+    },
+    "allergies": "Het jy allergieë vir enige van hierdie medikasies?",
+    "allergy_types": {
+      "penicillin": "Penisillien",
+      "sulfa": "Sulfa middels",
+      "tetracycline": "Tetrasiklien",
+      "fluoroquinolones": "Fluorokinoloon antibiotika",
+      "macrolides": "Makrolied antibiotika",
+      "other": "Ander dwelmallergieë"
+    },
+    "pregnancy_section": "Slegs vir Vroue",
+    "pregnancy": "Is jy tans swanger?",
+    "breastfeeding": "Gee jy tans bors?",
+    "consent": "Ek stem in tot mediese toetse en behandeling",
+    "privacy_consent": "Ek stem in tot die privaatheidsbeleid en diensbepalings"
+  },
+  "test_selection": {
+    "title": "Kies Toetspanele",
+    "step": "Kies Jou Toetse",
+    "description": "Kies die toetspanele wat jy wil voltooi. Jy kan een of albei panele doen.",
+    "panel1": {
+      "title": "SOI Bloed Paneel 1",
+      "description": "6-paneel omvattende SOI-toetse vanaf genitale uitstrykie",
+      "pathogens": ["Gonorroe", "Gardnerella", "Trigomonas", "Kandidiase", "Chlamydia", "Mykoplasma"]
+    },
+    "panel2": {
+      "title": "SOI Bloed Paneel 2",
+      "description": "4-paneel toetse vir bloedgedraagde infeksies",
+      "pathogens": ["HSV1 (Herpes 1)", "HSV2 (Herpes 2)", "MIV", "Sifilis"]
+    },
+    "select_all": "Kies Alle Toetse",
+    "continue_button": "Gaan voort met Gekose Toetse"
+  },
+  "std_test": {
+    "title": "SOI Bloed Paneel 1 Resultate",
+    "step": "Teken SOI Bloed Paneel 1 Resultate Op",
+    "upload_title": "Laai Toetsstrook Foto Op",
+    "upload_desc": "Neem 'n duidelike foto van jou SOI-toetsstrook wat alle resultaatvensters wys",
+    "results_title": "Teken Jou Toetsresultate Op",
+    "results_desc": "Kyk na elke toetsvenster en kies die resultaat wat jy sien",
+    "pathogens": {
+      "gonorrhea": {
+        "name": "Gonorroe",
+        "description": "Bakteriële infeksie wat afskeiding en pyn veroorsaak"
+      },
+      "gardnerella": {
+        "name": "Gardnerella",
+        "description": "Bakteriële vaginose wat ongewone afskeiding veroorsaak"
+      },
+      "tv": {
+        "name": "TV (Trigomonas)",
+        "description": "Parasiet wat jeuk en afskeiding veroorsaak"
+      },
+      "candidiasis": {
+        "name": "Kandidiase",
+        "description": "Gisinfeksie wat jeuk en dik afskeiding veroorsaak"
+      },
+      "ct": {
+        "name": "CT (Chlamydia)",
+        "description": "Bakteriële infeksie dikwels sonder simptome"
+      },
+      "mg": {
+        "name": "MG (Mykoplasma)",
+        "description": "Bakteriële infeksie wat urinêre simptome veroorsaak"
+      }
+    },
+    "result_options": {
+      "positive": "Positief (Lyn Teenwoordig)",
+      "negative": "Negatief (Geen Lyn)",
+      "invalid": "Ongeldig/Onduidelik"
+    },
+    "help_guide": "Hulp Nodig om Resultate te Lees?",
+    "continue_button": "Gaan voort na SOI Bloed Paneel 2"
+  },
+  "blood_test": {
+    "title": "SOI Bloed Paneel 2",
+    "step": "Teken SOI Bloed Paneel 2 Resultate Op",
+    "upload_title": "Laai Toetsstrook Beeld Op",
+    "upload_desc": "Neem 'n duidelike foto van jou bloedtoetsstrook",
+    "results_title": "Teken Toetsresultate Op",
+    "pathogens": {
+      "hsv1": {
+        "name": "HSV1 (Herpes Simplex Virus 1)",
+        "description": "Virus wat orale en genitale herpes veroorsaak"
+      },
+      "hsv2": {
+        "name": "HSV2 (Herpes Simplex Virus 2)",
+        "description": "Virus wat genitale herpes veroorsaak"
+      },
+      "hiv": {
+        "name": "MIV (Menslike Immuniteitsgebrekvirus)",
+        "description": "Virus wat die immuunstelsel beïnvloed"
+      },
+      "syphilis": {
+        "name": "Sifilis (Treponema Pallidum)",
+        "description": "Bakteriële infeksie met veelvuldige stadiums"
+      }
+    },
+    "continue_button": "Gaan voort na Hersiening Resultate"
+  },
+  "review_results": {
+    "title": "Hersien Resultate",
+    "step": "Verifieer Inligting",
+    "summary_title": "Toetsresultate Opsomming",
+    "images_title": "Opgelaai Beelde",
+    "panel1_image": "SOI Bloed Paneel 1",
+    "panel2_image": "SOI Bloed Paneel 2",
+    "results": {
+      "positive": "Positief",
+      "negative": "Negatief",
+      "invalid": "Ongeldig",
+      "not_set": "Nie Gestel"
+    },
+    "confirmation": "Ek bevestig dat alle resultate en beelde akkuraat is",
+    "confirmation_required": "Bevestig asseblief dat alle resultate en beelde akkuraat is.",
+    "continue_button": "Gaan voort na Winkel Keuse"
+  },
+  "store_selection": {
+    "title": "Kies Apteek",
+    "step": "Kies Optel Lokasie",
+    "description": "Kies waar jy jou voorskrifmedikasie wil gaan haal",
+    "search_placeholder": "Soek vir apteek of lokasie...",
+    "location_permission": "Laat ligging-toegang toe vir nabygeleë apteke",
+    "continue_button": "Bevestig Apteek Keuse"
+  },
+  "confirmation": {
+    "title": "Voorskrif Ingedien",
+    "success_title": "Toets Voltooi!",
+    "doctor_review": "Dokter Hersiening Proses",
+    "review_desc": "Jou toetsresultate word nou deur 'n gekwalifiseerde dokter hersien. Jy sal jou voorskrif binne 30 minute ontvang.",
+    "timeline": {
+      "submitted": "Toetsresultate ingedien",
+      "review": "Dokter hersien resultate (15-20 minute)",
+      "prescription": "Voorskrif gestuur na apteek (30 minute)",
+      "pickup": "Gereed vir optel kennisgewing"
+    },
+    "next_steps": "Wat gebeur vervolgens?",
+    "steps": {
+      "doctor": "'n Gekwalifiseerde dokter sal jou toetsresultate en mediese geskiedenis hersien",
+      "prescription": "As behandeling nodig is, sal 'n voorskrif gegenereer en na jou gekose apteek gestuur word",
+      "notification": "Jy sal SMS en e-pos kennisgewings ontvang wanneer jou voorskrif gereed is",
+      "pickup": "Besoek jou gekose apteek om jou medikasie met 'n geldige ID te haal"
+    },
+    "patient_id": "Pasiënt ID",
+    "reference": "Verwysing Nommer",
+    "pharmacy": "Gekose Apteek",
+    "estimated_time": "Geskatte voltooiing tyd",
+    "new_test": "Begin Nog 'n Toets"
+  },
+  "errors": {
+    "incomplete_results": "Teken asseblief resultate vir alle toetspanele op voordat jy voortgaan.",
+    "image_required": "Laai asseblief 'n foto van jou toetsstrook op voordat jy voortgaan.",
+    "storage_warning": "Kan nie toetsdata plaaslik stoor nie. Gaan asseblief vinnig voort tot voltooiing.",
+    "missing_fields": "Vul asseblief alle vereiste velde in.",
+    "network_error": "Netwerk fout. Gaan asseblief jou verbinding na en probeer weer."
+  },
+  "medical_info": {
+    "partner_safety": "Vennoot Veiligheid Inligting",
+    "treatment_recommendations": "Behandeling Aanbevelings"
+  }
+}

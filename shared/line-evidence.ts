@@ -1,0 +1,31 @@
+export type EvidenceRegion = { x: number; y: number; width: number; height: number };
+export type EvidenceInput = {
+  image: string;
+  region: EvidenceRegion;
+  orientation: "horizontal" | "vertical";
+  channel: "darkness" | "magenta";
+};
+export type EvidenceReport = {
+  algorithmVersion: string;
+  purpose: "developmental-measurement-only";
+  imageHash: string;
+  inputHash: string;
+  reportHash: string;
+  imageSize: { width: number; height: number };
+  region: EvidenceRegion;
+  orientation: EvidenceInput["orientation"];
+  channel: EvidenceInput["channel"];
+  status: "stable-signal" | "fragile-signal" | "no-localised-signal" | "capture-limited";
+  profile: number[];
+  peakFraction: number;
+  contrast: number;
+  backgroundNoise: number;
+  signalToNoise: number;
+  spatialSupport: number;
+  perturbations: { offset: number; scale: number; contrast: number; signalToNoise: number; supported: boolean }[];
+  stabilityCount: number;
+  flags: string[];
+  explanation: string;
+  parameters: { minimumContrast: number; minimumSignalToNoise: number; requiredStableVariants: number; requiredSpatialSegments: number };
+  limitations: string[];
+};

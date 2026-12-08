@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaCheck — Key Cards, Backend Architecture and APIs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f5;color:#203044;font:18px/1.55 Arial,Helvetica,sans-serif}main{max-width:1040px;margin:auto;padding:30px}h1{font-size:30px;margin:0 0 10px}header p{font-size:15px;margin:0 0 24px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:white;border:1px solid #ccd9e2;border-top:4px solid #246078;border-radius:7px;padding:22px;min-width:0}.number{font-size:12px;color:#526879;font-weight:bold;text-transform:uppercase}h2{font-size:22px;line-height:1.3;margin:9px 0 14px}p{margin:10px 0}.note{font-size:14px;color:#526274}footer{font-size:12px;color:#526274;margin-top:22px}
+@media(max-width:650px){main{padding:20px}.cards{grid-template-columns:1fr}}
+.architecture{grid-column:1/-1}.architecture ol{padding-left:24px;margin:12px 0}.architecture li{margin:8px 0}.architecture .flow{padding:12px 15px;background:#edf6f8;border-left:3px solid #246078;font-weight:bold}
+code{display:block;font-size:13px;line-height:1.5;overflow-wrap:anywhere;background:#f1f5f8;padding:5px 7px;margin-top:4px}
+@media print{@page{size:A4;margin:14mm}body{background:white;font-size:12px}main{padding:0}h1{font-size:24px}header p{font-size:11px}.cards{display:block}.card{margin-bottom:10px;padding:12px 16px;break-inside:avoid}h2{font-size:16px;margin:5px 0 8px}.number{font-size:9px}.note{font-size:10px}p{margin:6px 0}footer{font-size:9px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>NovaCheck: Key Technical Reading Cards</h1>
+<p>11 easy-to-read SPII cards, with a little more detail on the backend, APIs and proposed development.</p>
+</header>
+<div class="cards">
+
+<article class="card">
+<div class="number">Card 1 · Purpose</div>
+<h2>What does the app do?</h2>
+<p>NovaCheck helps interpret supported STI rapid-test cassettes from a photograph. A cassette is the plastic device holding one or more test windows.</p>
+<p>The app checks each window’s label and line evidence, then supports a structured handoff for clinician review.</p>
+<p class="note">An AI reading is not a confirmed diagnosis or a prescription.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 2 · Backend innovation</div>
+<h2>What makes our backend different?</h2>
+<p>Our server does not simply display an AI answer.</p>
+<p>Our own code checks that the label, window and reading counts agree, and that control/test-line evidence supports the result.</p>
+<p>The standard method compares three AI readings. If any sees a test line that an accepted non-positive result would ignore, it asks for a retake instead of voting that line away.</p>
+<p class="note">All three use the same model. Better accuracy and uniqueness still need proof.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 3 · Current stage</div>
+<h2>What works now?</h2>
+<p>A working prototype analyzes images, checks readings and stores structured scan records. Eligible positive, valid patient scans can enter clinician review.</p>
+<p>A separate method groups possible colored lines into rows and columns for limited aligned layouts. It currently uses browser-supplied coordinates.</p>
+<p class="note">Server-side extraction, broader kit support and clinical validation remain development work. The separate geometric method has different acceptance rules.</p>
+</article>
+
+<article class="card architecture">
+<div class="number">Card 4 · Backend architecture</div>
+<h2>How does a photo move through the system?</h2>
+<p class="flow">Phone photo → Server API → AI observations → Our reading checks → Signed result → Database → Summary and review</p>
+<ol>
+<li><strong>Express / TypeScript API:</strong> validates image type, size and supplied line-evidence structure.</li>
+<li><strong>OpenAI GPT-4o:</strong> receives the photo and returns three sets of structured label and line observations.</li>
+<li><strong>Our backend rules:</strong> use a supported line-position method or standard consistency/consensus checks.</li>
+<li><strong>Signed result fields:</strong> help detect changes to disease, result and control fields when the scan is confirmed.</li>
+<li><strong>Neon PostgreSQL:</strong> stores the confirmed scan, clinical context and review status.</li>
+<li><strong>Patient and clinician APIs:</strong> provide the scan summary and authorized review of eligible scans.</li>
+</ol>
+<p class="note">The active patient scan record does not store the cassette photo. OpenAI receives it for analysis; provider retention needs verification. Signing protects handoff fields, not medical correctness. AWS is proposed, not part of this current architecture.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 5 · APIs used today</div>
+<h2>What APIs does the app use?</h2>
+<p><strong>OpenAI Chat Completions API:</strong> the server sends image-reading instructions and the photo to GPT-4o. It requests structured JSON observations, which our code validates before use.</p>
+<p><strong>NovaCheck REST APIs:</strong> our Express endpoints analyze scans, save records, return summaries and support clinician review. See Cards 6–7.</p>
+<p><strong>Browser Camera API:</strong> <code>navigator.mediaDevices.getUserMedia()</code> opens the device camera with permission.</p>
+<p class="note"><strong>Other connections:</strong> Neon PostgreSQL is the database; Nodemailer uses SMTP for older email workflows, with delivery unverified. These are not separate medical web APIs.</p>
+<p class="note"><strong>Not currently connected:</strong> AWS services remain proposals. SendGrid is installed, but no active server use was found.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 6 · Patient scan APIs</div>
+<h2>How does the app analyze and save a scan?</h2>
+<p><strong>Analyze:</strong> sends the photo; returns a checked reading and signed result proofs, or a retake/error response.<code>POST /api/analyze-cassette</code></p>
+<p><strong>Confirm and save:</strong> validates those proofs, stores the scan and returns its ID and access/update token.<code>POST /api/patient-scan-sessions</code></p>
+<p><strong>Read review status:</strong> uses the scan’s token to return review status and approved instructions when available.<code>GET /api/patient-scan-sessions/:id/summary</code></p>
+<p><strong>Update context:</strong> uses the token to update permitted safety information, such as allergy category or red flags.<code>PATCH /api/patient-scan-sessions/:id/clinical-context</code></p>
+<p class="note">POST sends data; GET reads it; PATCH updates it. “:id” identifies the scan.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 7 · Clinician APIs</div>
+<h2>How do clinicians read and review?</h2>
+<p><strong>Verify access:</strong> supports clinician workflow verification.<code>POST /api/clinician/verify</code></p>
+<p><strong>Read a cassette:</strong> an authenticated clinician submits a photo and receives a reading with signed proof.<code>POST /api/clinician/read</code></p>
+<p><strong>Find reviews:</strong> an authenticated doctor retrieves patient scans awaiting review, including their clinical context.<code>GET /api/doctor/patient-scan-reviews/pending</code></p>
+<p><strong>Approve:</strong> an authorized doctor records approved medication details and/or patient instructions.<code>POST /api/doctor/patient-scan-reviews/:id/approve</code></p>
+<p class="note">Clinician reading and active patient-scan approval are separate workflows. AI output does not automatically authorize treatment.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 8 · AWS</div>
+<h2>How could AWS help?</h2>
+<p><strong>S3:</strong> private research-image storage with restricted access, encryption and deletion rules.</p>
+<p><strong>SQS/Lambda:</strong> queue and process research images in the background, separately from patient care.</p>
+<p><strong>SageMaker:</strong> support expert labeling and later experiments using verified, permitted data.</p>
+<p class="note">Proposed only—not connected. Keep the existing app and database initially. Research needs permission; local storage alone does not establish POPIA compliance.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 9 · Funding</div>
+<h2>What would funding develop?</h2>
+<p>Make the server extract line evidence directly from the submitted photo, instead of relying on browser coordinates.</p>
+<p>Improve label/window matching and faint/control-line interpretation across agreed kits, phones and lighting conditions.</p>
+<p>Compare AI-only and combined methods on independently reviewed data to measure the value of our custom checks.</p>
+<p class="note">This is proposed technical development—not automatic learning from patient photos.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 10 · Evidence</div>
+<h2>How will progress be proved?</h2>
+<p><strong>1. Baseline:</strong> agree supported tests, labeling rules and success targets; report current performance.</p>
+<p><strong>2. Development:</strong> improve the reader and compare methods using final test images kept separate from development.</p>
+<p><strong>3. Pilot:</strong> run a controlled trial setting with clinical oversight, security checks and documented limitations.</p>
+<p class="note">Measure errors, missing-control detection, retakes and reading time. Clinical claims need an appropriate reference standard—not only passing software tests.</p>
+</article>
+
+<article class="card">
+<div class="number">Card 11 · SPII requirements</div>
+<h2>What must we show assessors?</h2>
+<p><strong>Technical evidence:</strong> named alternatives, baseline comparisons and measurable improvement—not just a claim that using AI is innovative.</p>
+<p><strong>Execution:</strong> named developers, relevant CVs, hours × supported rates, milestone outputs and applicant cash contribution.</p>
+<p><strong>Ownership and local benefit:</strong> proof of project-IP assignments, South African development/skills benefits and safe data handling. External models remain third-party property.</p>
+<p class="note">Confirm current SPII rules. Funding eligibility and POPIA compliance are not established here.</p>
+</article>
+
+</div>
+<footer>Applicant-prepared meeting summary · 21 October 2026 · Condensed from the earlier NovaCheck documents. Not an official SPII assessment or medical approval. Detailed versions are retained separately.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaCheck — SPII Technical Application Answers</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f5;color:#203044;font:17px/1.6 Arial,Helvetica,sans-serif}main{max-width:1050px;margin:auto;padding:30px}h1{font-size:30px;line-height:1.2;margin:0 0 12px}header p{margin:8px 0;font-size:15px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}.card{background:#fff;border:1px solid #ccd9e2;border-top:4px solid #246078;border-radius:7px;padding:22px;min-width:0}.wide{grid-column:1/-1}.label{font-size:12px;font-weight:bold;text-transform:uppercase;color:#526879}h2{font-size:22px;line-height:1.3;margin:8px 0 14px}p{margin:10px 0}ul,ol{padding-left:23px}li{margin:8px 0}.note{font-size:14px;color:#526274}.flow{padding:14px;background:#edf6f8;border-left:3px solid #246078;font-weight:bold}code{font-size:13px;overflow-wrap:anywhere}footer{margin-top:22px;font-size:12px;color:#526274}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3f6;border-left:3px solid #246078;padding:14px;font:13px/1.5 monospace}pre code{font:inherit}
+@media(max-width:680px){main{padding:20px}.cards{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:14mm}body{background:#fff;font-size:12px}main{padding:0}h1{font-size:24px}header p{font-size:11px}.cards{display:block}.card{break-inside:avoid;margin-bottom:12px;padding:14px}h2{font-size:17px}.label,footer{font-size:9px}.note{font-size:10px}code{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>NovaCheck: SPII Technical Application Answers</h1>
+<article class="card">
+<div class="label">Start here · Existing code, not a future concept</div>
+<h2>NovaCheck checks whether the evidence supports the AI result—and rejects it when it does not.</h2>
+<p><strong>The app-specific engineering:</strong> NovaCheck implements cassette-specific rules for comparing window evidence, preserving a possible test-band observation, mapping a restricted panel layout, and checking each window’s control validity. These rules run in our backend code; they are not supplied automatically by calling OpenAI.</p>
+<p class="flow">AI observations → NovaCheck’s own evidence rules → Accepted interpretation, invalid window or retake</p>
+<p><strong>Concrete example:</strong> Two observations say “negative,” but another reports a possible test band. The standard consensus code rejects the non-positive reading instead of treating a two-to-one vote as sufficient.</p>
+<p><strong>What the following code demonstrates:</strong> A domain-specific implementation with explicit failure handling—not just an upload button, prompt or API call. It does not, by itself, demonstrate that nobody has developed similar logic.</p>
+<p class="note"><strong>Important distinction:</strong> Existing source and tests demonstrate implemented behaviour. Authorship, non-copying, patentable novelty and improved clinical performance require separate evidence. The Evidence Challenge engine described later remains proposed R&amp;D and is not evidence of existing code.</p>
+</article>
+<article class="card" style="margin-top:18px">
+<div class="label">Opening code card A · Implemented in the current backend</div>
+<h2>The code that refuses to vote away a possible test band</h2>
+<p><strong>Source:</strong> <code>server/cassette-vision.ts</code>, inside <code>consensusReading()</code>. This is an exact excerpt from the existing standard reading pathway:</p>
+<pre data-kind="actual-source"><code>if (a.reading &amp;&amp; b.reading &amp;&amp;
+    readingsAgree(a.reading, b.reading) &amp;&amp;
+    zoneEvidence(a.raw) === zoneEvidence(b.raw)) {
+  agreedPair = [a, b];
+  break;
+}</code></pre>
+<p><strong>Decision 1:</strong> Require agreement on both the interpreted reading and the underlying window evidence—not just the word “negative.”</p>
+<pre data-kind="actual-source"><code>for (const [diseaseKey, result] of Object.entries(reading.results)) {
+  if (result !== "positive" &amp;&amp; rawHasTestBandForDisease(pass.raw, diseaseKey)) {
+    throw new ReadingError("low_confidence");
+  }
+}</code></pre>
+<p><strong>Decision 2:</strong> Even after two observations agree, another observation reporting a possible test band blocks an accepted non-positive reading. The backend requests a retake instead of simply trusting the majority.</p>
+<p class="note">The surrounding code also checks exact reading/window evidence and label inventories. This excerpt alone is not the full validator, does not apply to the separate geometric pathway, and does not establish clinical accuracy or worldwide originality.</p>
+</article>
+<article class="card" style="margin-top:18px">
+<div class="label">Opening code card B · Implemented in the current backend</div>
+<h2>A panel-layout algorithm—not a fixed disease lookup</h2>
+<p><strong>Source:</strong> <code>server/cassette-vision.ts</code>, inside <code>readHorizontalPanelFromPixelEvidence()</code>. These exact excerpts show part of the geometric pathway:</p>
+<pre data-kind="actual-source"><code>const medianHeight = candidates.map((candidate) =&gt; candidate.y1 - candidate.y0)
+  .sort((a, b) =&gt; a - b)[Math.floor(candidates.length / 2)];
+const rowTolerance = Math.max(0.012, Math.min(0.03, medianHeight * 0.7));</code></pre>
+<p><strong>Decision 1:</strong> Derive a bounded row-grouping tolerance from candidate band height, rather than use only fixed image coordinates.</p>
+<pre data-kind="actual-source"><code>const controlRow = rows[0];
+if (!controlRow || controlRow.candidates.length !== first.windowCount) return undefined;</code></pre>
+<p><strong>Decision 2:</strong> Require exactly one candidate control band for each agreed window in the assumed top control row. Later code assigns lower bands to columns and rejects ambiguous or duplicate assignments.</p>
+<p><strong>Why this is engineering work:</strong> The implementation combines label-inventory agreement, geometric grouping, bounded column matching and rejection conditions for this cassette workflow. OpenAI and the database do not supply that algorithm.</p>
+<p class="note">This pathway assumes a narrow aligned layout and uses browser-supplied candidate coordinates. These heuristics are not clinically calibrated thresholds or evidence of a unique mathematical invention. It returns to standard consensus when reconstruction is rejected.</p>
+</article>
+<article class="card" style="margin-top:18px">
+<div class="label">Opening evidence card · How to substantiate the claim</div>
+<h2>Show the assessor the implementation, its tests and its development history</h2>
+<p><strong>Existing test evidence:</strong> <code>server/cassette-vision.test.ts</code> includes cases for “three-read consensus accepts matching band evidence but never votes away a seen HIV test band,” “printed abbreviations must match their spatially ordered result zones,” and “pixel-derived test bands remain positive when vision reads miss them.”</p>
+<p>These tests use constructed inputs to exercise the decision rules. They demonstrate software behaviour, not clinical performance or original authorship.</p>
+<ul>
+<li><strong>Show what was developed:</strong> Annotated source, design rationale and a demonstration of conflicting observations.</li>
+<li><strong>Show provenance:</strong> Development history, contributor/IP assignments and an inventory of reused libraries, examples and AI-assisted code. These records must be verified; this document does not establish them.</li>
+<li><strong>Show improvement:</strong> Compare this implementation against an AI-only baseline on a locked, independently labelled dataset. No such improvement is claimed here.</li>
+</ul>
+<p><strong>Suggested meeting answer:</strong> “Our contribution is the cassette-specific evidence-validation and constrained reconstruction code shown here, not OpenAI itself. We can demonstrate its decision rules and tests. We distinguish that implementation from third-party tools, and we still need comparative evidence to establish the extent of its novelty and performance advantage.”</p>
+<p class="note"><strong>Not presented as unique:</strong> HTTP routes, database storage, HMAC signatures, colour-space conversion or use of an AI service. Source code alone cannot establish that a product is not copied or that it satisfies SPII’s innovation requirements.</p>
+</article>
+<p>Copy-ready application answers and supporting code-level evidence follow below.</p>
+</header>
+<div class="cards">
+<article class="card wide">
+<div class="label">Card 1 · Application answer 1.1</div>
+<h2>Executive summary of technical uniqueness</h2>
+<p><strong>Existing technical contribution:</strong> NovaCheck adds cassette-specific acceptance rules around AI observations, including exact window-evidence agreement and a veto on accepted non-positive readings when another observation reports a test band. A separate constrained reconstruction algorithm maps candidate bands to agreed windows for supported aligned layouts. The opening code cards show the implemented logic; this is our evidence of custom functionality, not proof of worldwide novelty.</p>
+<p>We propose to develop NovaCheck into an integrated capture-and-analysis system for supported multiplex rapid-test cassettes. Its central R&amp;D feature is an <strong>Evidence Challenge engine</strong>: the backend identifies an unclear part of a scan, selects a targeted capture adjustment, and checks whether the additional photograph resolves the uncertainty.</p>
+<p>The proposed system combines a controlled optical holder, calibrated capture-device profiles, server-side line measurements and per-window control checks. It would compare observations across captures rather than depend only on a single AI answer. Unresolved evidence would trigger a retake or clinician review, not a forced result.</p>
+<p>Our technical contribution would be the experimentally developed rules connecting a particular image problem to a useful capture instruction and a safe acceptance decision.</p>
+<p class="note">Distinctiveness and performance must be established through a prior-art comparison and independent evaluation. We do not claim worldwide uniqueness or guaranteed accuracy.</p>
+</article>
+<article class="card">
+<div class="label">Card 2 · Application answer 1.2</div>
+<h2>Barriers to entry and defensibility</h2>
+<p>Our intended competitive advantage is the combination of device-and-kit calibration, an expert-labelled capture dataset, and validated evidence-selection rules.</p>
+<p>The dataset would link capture defects, corrective instructions and observed outcomes. Reproducing the interface would not provide another developer with these data, calibration records or validation evidence.</p>
+<p>Server-side deployment would limit direct distribution of the analysis code. Appropriate IP assignments, access controls and confidential development records would support protection.</p>
+<p class="note">These barriers must be developed. Server hosting does not make a system uncopyable, and standard computer-vision techniques alone do not establish proprietary novelty.</p>
+</article>
+<article class="card">
+<div class="label">Card 3 · Application answer 1.3</div>
+<h2>Technical mechanics of faint-line analysis</h2>
+<p>We propose to align the cassette image, locate the correct label and result window, and measure colour contrast across the expected control and test positions.</p>
+<p>Colour-space conversion and background-normalised intensity profiles would be investigated as measurement tools. Thresholds would be calibrated using expert-labelled images for each supported kit and capture setup, rather than selected arbitrarily.</p>
+<p>Uncertain marks would trigger additional evidence collection or review. Missing or uncertain control evidence would prevent a valid positive or negative interpretation for that window.</p>
+<p class="note">An image measurement is not proof of infection. We do not claim detection of invisible biomarkers or earlier-stage infection without clinical evidence.</p>
+</article>
+<article class="card">
+<div class="label">Card 4 · Why this is R&amp;D</div>
+<h2>More than digitising an existing process</h2>
+<p>The proposed engine would decide <strong>what to observe next</strong>, not merely record a human reading or display an AI response.</p>
+<p>For example, when glare hides a result window, it could request a defined change in camera position, align the new image with the first, and check whether the conflicting evidence has been resolved.</p>
+<p>The research uncertainty is whether targeted capture instructions can reduce unresolved readings and errors without increasing false reassurance. The answer must be measured, not assumed.</p>
+<p class="note">All captures must respect the manufacturer’s reading period. Repeated captures cannot repair an expired or invalid test.</p>
+</article>
+<article class="card">
+<div class="label">Card 5 · Proposed hardware and security</div>
+<h2>Controlled capture and device authentication</h2>
+<p>We propose to investigate a holder with controlled illumination and repeatable positioning. Supported device profiles would constrain exposure, white balance and focus where the hardware permits.</p>
+<p>Device authentication would require enrolled cryptographic keys and fresh, server-issued challenges bound to capture submissions—not a reusable identifier embedded in the app. Hardware-backed keys and attestation would be assessed on supported devices.</p>
+<p class="note">No custom holder or firmware-locked device is established by the current prototype. Authentication can support provenance; it does not prove that a photograph contains a real, correctly performed test.</p>
+</article>
+<article class="card wide">
+<div class="label">Card 6 · Backend architecture</div>
+<h2>How the proposed backend would work</h2>
+<p class="flow">Controlled capture → Authenticated API → Image quality and window mapping → Pixel measurements and AI observations → Evidence Challenge → Validity decision → Structured record → Clinician review</p>
+<ol>
+<li><strong>Capture and ingestion:</strong> Check permitted device credentials, request freshness, file type and size.</li>
+<li><strong>Image analysis:</strong> Align the cassette, map supported labels to windows, and measure control/test evidence.</li>
+<li><strong>Evidence Challenge:</strong> Identify unresolved evidence and choose a bounded additional capture request. Stop if the time limit or attempt limit is reached.</li>
+<li><strong>Decision and record:</strong> Apply versioned, validated acceptance rules and retain a traceable record of observations and decisions.</li>
+<li><strong>Clinical handoff:</strong> Keep experimental outputs separate from patient-facing results until approved for that use. Preserve authenticated clinician approval for treatment instructions.</li>
+</ol>
+<p class="note">Existing signed result fields protect against alteration; they do not certify medical correctness. The proposed processing and device-security components still require implementation and testing.</p>
+</article>
+<article class="card">
+<div class="label">Card 7 · APIs and cloud services</div>
+<h2>What is used now—and what is proposed?</h2>
+<p><strong>Current:</strong> OpenAI Chat Completions with GPT-4o supplies image observations. NovaCheck’s Express/TypeScript REST API applies reading checks. Neon PostgreSQL stores structured scan records. Browser <code>getUserMedia()</code> supports camera capture.</p>
+<p>Existing routes include <code>POST /api/analyze-cassette</code> and <code>POST /api/patient-scan-sessions</code>, with separate authenticated clinician review routes.</p>
+<p><strong>Proposed:</strong> New APIs for device enrolment and challenge sessions. AWS S3 could hold permissioned research images; SQS/Lambda could support background dataset work; SageMaker could support later experiments.</p>
+<p class="note">AWS is not currently integrated. Service availability, access controls, retention, consent and processing locations must be assessed before use.</p>
+</article>
+<article class="card">
+<div class="label">Card 8 · Development milestones and evidence</div>
+<h2>How we would prove the improvement</h2>
+<ol>
+<li><strong>Define:</strong> Select supported kits and devices, review alternatives, establish expert labelling rules and baseline measurements.</li>
+<li><strong>Develop:</strong> Prototype the holder, calibrate measurements, and implement challenge selection and bounded stopping rules.</li>
+<li><strong>Evaluate:</strong> Compare single-photo, controlled-capture and adaptive-capture methods on a locked, separate dataset.</li>
+<li><strong>Review:</strong> Assess security, clinical safety, usability and applicable regulatory requirements before patient deployment.</li>
+</ol>
+<p>Measures would include false-positive and false-negative readings, invalid-control detection, unresolved scans, capture attempts and completion time.</p>
+<p class="note">Numerical targets, costs and schedules remain to be agreed. Expert image labels assess reading agreement; diagnostic claims require an appropriate clinical reference.</p>
+</article>
+<article class="card wide">
+<div class="label">Card 9 · Current progress and funding purpose</div>
+<h2>What exists, and what funding would develop</h2>
+<p><strong>Existing foundation:</strong> A software prototype with AI-assisted image reading, custom consistency and validity checks, structured scan records and a clinician-review workflow. Its limited geometric pathway currently uses browser-supplied line coordinates; this is not a calibrated server-side densitometry engine.</p>
+<p><strong>Proposed funded development:</strong> Controlled-capture hardware experiments, independently extracted server-side image measurements, device authentication, the Evidence Challenge engine, permissioned expert-labelled datasets and independent performance evaluation.</p>
+<p><strong>Intended outcome:</strong> A documented, reproducible technical system whose advantages over the baseline are supported by evidence. It would assist interpretation and clinical handoff—not independently prescribe treatment.</p>
+<p class="note">Before submission, confirm the applicant’s ownership, team, budget, development location and current SPII requirements. This draft does not establish funding eligibility, medical-device approval or legal compliance.</p>
+</article>
+<article class="card wide">
+<div class="label">Card 10 · Existing code · Evidence-preserving consensus</div>
+<h2>Which code goes beyond a basic AI wrapper?</h2>
+<p><strong>Location:</strong> <code>server/cassette-vision.ts</code> — <code>consensusReading()</code>, <code>readingsAgree()</code>, <code>zoneEvidence()</code> and <code>rawHasTestBandForDisease()</code>.</p>
+<p>The standard reading pathway requires two matching, normalised readings and matching window evidence. It then checks the other observations for conflicting test inventories and possible test bands. A possible test band cannot simply be outvoted to produce a non-positive reading.</p>
+<p><strong>Actual source excerpt inside the per-pass check:</strong></p>
+<pre><code>for (const [diseaseKey, result] of Object.entries(reading.results)) {
+  if (result !== "positive" &amp;&amp; rawHasTestBandForDisease(pass.raw, diseaseKey)) {
+    throw new ReadingError("low_confidence");
+  }
+}</code></pre>
+<p><strong>Functional contribution:</strong> NovaCheck adds its own acceptance and rejection policy around AI observations instead of forwarding the model’s answer directly to the patient.</p>
+<p class="note">All three observations use the same model; this is not an independent-model ensemble. This veto belongs to the standard consensus pathway, not the separate geometric pathway. Its clinical benefit still requires testing.</p>
+</article>
+<article class="card">
+<div class="label">Card 11 · Existing code · Window reconstruction</div>
+<h2>How does NovaCheck connect lines to tests?</h2>
+<p><strong>Location:</strong> <code>server/cassette-vision.ts</code> — <code>readHorizontalPanelFromPixelEvidence()</code> and <code>normaliseReading()</code>.</p>
+<p>For supported aligned layouts, the geometric pathway first requires agreement on the label inventory. It groups candidate bands into rows, requires one candidate control per window in the top row, and assigns lower candidates to bounded columns. Ambiguous or duplicate assignments reject that reconstruction.</p>
+<p>The normalisation code separately checks label-to-window consistency and derives validity from per-window control evidence instead of blindly trusting the model’s summary.</p>
+<p class="note">This is app-specific integration, not proof of globally novel mathematics. Candidate coordinates currently come from the browser. The geometric assumptions do not support every cassette layout.</p>
+</article>
+<article class="card">
+<div class="label">Card 12 · Existing code · Scan-bound handoff</div>
+<h2>How are accepted readings protected?</h2>
+<p><strong>Location:</strong> <code>server/routes.ts</code> — <code>signClaims()</code>, <code>verifyClaims()</code>, and the patient-scan creation route.</p>
+<p>The backend signs disease, control and result fields using HMAC-SHA256, with an expiry and nonce. When a patient scan is saved, it checks that submitted fields match those signed claims.</p>
+<p>The active patient workflow then separates scan creation from authenticated clinician approval. A patient cannot publish clinician-approved instructions merely by submitting an AI result.</p>
+<p class="note">HMAC, expiry and authentication are standard techniques. The contribution is their integration into this scan workflow—not an uncopyable cryptographic invention. A valid signature does not establish a medically correct reading.</p>
+</article>
+<article class="card wide">
+<div class="label">Card 13 · Copy-ready answer · What can and cannot be replicated</div>
+<h2>What is the defensible code-level innovation claim?</h2>
+<p>“NovaCheck’s existing custom software combines structured window-evidence validation, evidence-preserving consensus, constrained panel reconstruction and a signed handoff into clinician review. These functions make the backend more than a generic image-upload interface to an AI service.</p>
+<p>“We do not claim that these algorithms cannot be independently reproduced. Our proposed R&amp;D would extend this foundation with an adaptive Evidence Challenge engine that selects additional observations to resolve a particular uncertainty. Its defensibility would depend on validated capture-selection rules, permissioned expert-labelled datasets, kit/device calibration and documented performance—not secrecy alone.</p>
+<p>“Third-party APIs and standard image-processing or security techniques are dependencies, not our exclusive invention. Any claim of patentable novelty or exclusive ownership would require prior-art and legal assessment.”</p>
+<p class="note"><strong>Not implemented:</strong> the adaptive challenge selector, calibrated server-side densitometry, custom device attestation and controlled-capture hardware. Do not present these as existing source code. Publicly share only the code excerpts needed for assessment; keep secrets and sensitive implementation material out of submissions.</p>
+</article>
+</div>
+<footer>Applicant-prepared draft. Current and proposed capabilities are deliberately separated. Code references were checked against the project source when this revision was prepared. This document is not an official SPII assessment or a clinical validation report.</footer>
+</main>
+</body>
+</html>

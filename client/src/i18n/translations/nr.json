@@ -1,0 +1,226 @@
+{
+  "app": {
+    "title": "NOVACHECK AI",
+    "tagline": "Hlola. Wazi. Lapha.",
+    "loading": "Kuyalayisha..."
+  },
+  "navigation": {
+    "back": "Emuva",
+    "continue": "Chubeka",
+    "next": "Okulandelako",
+    "finish": "Qedela",
+    "home": "Ekhaya"
+  },
+  "welcome": {
+    "title": "Siyanamukela e-NOVACHECK AI",
+    "subtitle": "Umngani wakho othembekileyo wokuhlola kwempilo yobufazi/bobudoda",
+    "description": "Ukuhlolwa okupheleleyo kwe-STI nemiphumela esheshayo, eqondileyo kanye nokulethwa kwamakhambi esitolo sakho osikhethileyo.",
+    "features": {
+      "comprehensive": "Ukuhlola Okupheleleyo kwe-STI",
+      "comprehensive_desc": "Hlola izifo eziyi-10 ezingafaniyo ngemumo wezokwelapha",
+      "fast": "Imiphumela Yamaminitshi Angama-30",
+      "fast_desc": "Thola imiphumela yakho namakhambi phakathi kwamaminitshi angama-30",
+      "convenient": "Ukulethwa Kwesitolo Samakhambi",
+      "convenient_desc": "Thatha amakhambi akho kunoma yisiphi isitolo samakhambi osisebenzisanayo ezweni lonke"
+    },
+    "start_button": "Qala Ukuhlola & Dala i-eScript",
+    "privacy_notice": "Ulwazi lwakho lwempilo luyimfihlo futhi luphephile ngokuphelele"
+  },
+  "personal_details": {
+    "title": "Ulwazi Lomuntu",
+    "step": "Imininingwane Yomuntu",
+    "basic_info": "Ulwazi Olusisiseko",
+    "first_name": "Igama Lokuqala",
+    "last_name": "Ibizo Lomndeni",
+    "date_of_birth": "Ilanga Lokuzalwa",
+    "phone_number": "Inombolo Yocingo",
+    "email": "Ikheli Le-imeyili",
+    "gender": "Ubulili",
+    "gender_options": {
+      "male": "Owesilisa",
+      "female": "Owesifazane",
+      "other": "Okunye"
+    },
+    "medical_history": "Umlando Wezokwelapha",
+    "chronic_conditions": "Unazo yini lezi zifo zesikhathi eside zempilo?",
+    "chronic_conditions_desc": "(Phawula konke okusebenza kuwe)",
+    "conditions": {
+      "diabetes": "Isifo sikashukela (ushukela ophezulu egazini)",
+      "hypertension": "Umfutho wegazi ophezulu",
+      "heart_disease": "Izinkinga zenhliziyo",
+      "kidney_disease": "Izinkinga zezinso",
+      "liver_disease": "Izinkinga zesibindi",
+      "hiv": "I-HIV ephozithivu",
+      "cancer": "Umdlavuza (noma yiluphi uhlobo)",
+      "autoimmune": "Izinkinga zohlelo lokuzivikela komzimba"
+    },
+    "current_medications": "Usebenzisa yimaphi amakhambi manje?",
+    "medications": {
+      "blood_thinners": "Amakhambi okucenga igazi",
+      "immunosuppressants": "Amakhambi ohlelo lokuzivikela",
+      "antibiotics": "Ama-antibiotics",
+      "art": "Ukwelashwa kwe-HIV (i-ARV/ART)",
+      "diabetes_meds": "Amakhambi esifo sikashukela",
+      "heart_meds": "Amakhambi enhliziyo",
+      "other_chronic": "Amanye amakhambi esikhathi eside"
+    },
+    "allergies": "Une-allergies kwamanye alamakhambi?",
+    "allergy_types": {
+      "penicillin": "I-Penicillin",
+      "sulfa": "Amakhambi e-Sulfa",
+      "tetracycline": "I-Tetracycline",
+      "fluoroquinolones": "Ama-Fluoroquinolone antibiotics",
+      "macrolides": "Ama-Macrolide antibiotics",
+      "other": "Okunye ukufingana namakhambi"
+    },
+    "pregnancy_section": "Kwabesifazane Kuphela",
+    "pregnancy": "Ukhulelwe manje?",
+    "breastfeeding": "Umunyisa manje?",
+    "consent": "Ngiyavuma ukuhlolwa kwezokwelapha nokwelashwa",
+    "privacy_consent": "Ngiyavuma inqubomgomo yobumfihlo nemigomo yenkonzo"
+  },
+  "test_selection": {
+    "title": "Khetha Amaphaneli Okuhlola",
+    "step": "Khetha Ukuhlola Kwakho",
+    "description": "Khetha amaphaneli okuhlola ofuna ukuwaqedela. Ungenza owodwa noma womabili amaphaneli.",
+    "panel1": {
+      "title": "I-STD Blood Panel 1",
+      "description": "Ukuhlola okuhlanganisile kwe-6 kwe-STI kusukela ku-genital swab",
+      "pathogens": ["I-Gonorrhea", "I-Gardnerella", "I-Trichomonas", "I-Candidiasis", "I-Chlamydia", "I-Mycoplasma"]
+    },
+    "panel2": {
+      "title": "I-STD Blood Panel 2",
+      "description": "Ukuhlola kwe-4 kwezifo ezithelelwayo ngegazi",
+      "pathogens": ["I-HSV1 (Herpes 1)", "I-HSV2 (Herpes 2)", "I-HIV", "I-Syphilis"]
+    },
+    "select_all": "Khetha Konke Ukuhlola",
+    "continue_button": "Chubeka Nokuhlola Okukhethiweyo"
+  },
+  "std_test": {
+    "title": "Imiphumela ye-STD Blood Panel 1",
+    "step": "Bhala Imiphumela ye-STD Blood Panel 1",
+    "upload_title": "Layisha Isithombe Sestrip Yokuhlola",
+    "upload_desc": "Thatha isithombe esicacileyo sestrip yakho yokuhlola i-STD esibonisa amafasitela wonke emiphumela",
+    "results_title": "Bhala Imiphumela Yakho Yokuhlola",
+    "results_desc": "Bheka ifasitela ngalinye lokuhlola bese ukhetha imphumela oyibonayo",
+    "pathogens": {
+      "gonorrhea": {
+        "name": "I-Gonorrhea",
+        "description": "Isifo samagciwane esibangela ukukhupha nobuhlungu"
+      },
+      "gardnerella": {
+        "name": "I-Gardnerella",
+        "description": "I-bacterial vaginosis ebangela ukukhupha okungajwayelekile"
+      },
+      "tv": {
+        "name": "I-TV (Trichomonas)",
+        "description": "Isihlava esibangela ukuqina nokuphuma"
+      },
+      "candidiasis": {
+        "name": "I-Candidiasis",
+        "description": "Isifo se-yeast esibangela ukuqina nokuphuma okunaminyez"
+      },
+      "ct": {
+        "name": "I-CT (Chlamydia)",
+        "description": "Isifo samagciwane esingavamise ukuba nezimpawu"
+      },
+      "mg": {
+        "name": "I-MG (Mycoplasma)",
+        "description": "Isifo samagciwane esibangela izimpawu zomchamo"
+      }
+    },
+    "result_options": {
+      "positive": "Positive (Umugqa Ukhona)",
+      "negative": "Negative (Awukho Umugqa)",
+      "invalid": "Awusebenzi/Awucacile"
+    },
+    "help_guide": "Udinga Usizo Ekufundeni Imiphumela?",
+    "continue_button": "Chubeka kuye kwi-STD Blood Panel 2"
+  },
+  "blood_test": {
+    "title": "I-STD Blood Panel 2",
+    "step": "Bhala Imiphumela ye-STD Blood Panel 2",
+    "upload_title": "Layisha Isithombe Sestrip Yokuhlola",
+    "upload_desc": "Thatha isithombe esicacileyo sestrip yakho yokuhlola igazi",
+    "results_title": "Bhala Imiphumela Yokuhlola",
+    "pathogens": {
+      "hsv1": {
+        "name": "I-HSV1 (Herpes Simplex Virus 1)",
+        "description": "Intwala ebangela i-herpes yomlomo neyezitho zobulili"
+      },
+      "hsv2": {
+        "name": "I-HSV2 (Herpes Simplex Virus 2)",
+        "description": "Intwala ebangela i-herpes yezitho zobulili"
+      },
+      "hiv": {
+        "name": "I-HIV (Human Immunodeficiency Virus)",
+        "description": "Intwala ethinta uhlelo lokuzivikela komzimba"
+      },
+      "syphilis": {
+        "name": "I-Syphilis (Treponema Pallidum)",
+        "description": "Isifo samagciwane esinezigangi eziningi"
+      }
+    },
+    "continue_button": "Chubeka Ekubuyekezeleni Imiphumela"
+  },
+  "review_results": {
+    "title": "Buyekeza Imiphumela",
+    "step": "Qinisekisa Ulwazi",
+    "summary_title": "Isifinyezo Semiphumela Yokuhlola",
+    "images_title": "Izithombe Ezilayishiweyo",
+    "panel1_image": "I-STD Blood Panel 1",
+    "panel2_image": "I-STD Blood Panel 2",
+    "results": {
+      "positive": "Positive",
+      "negative": "Negative",
+      "invalid": "Awusebenzi",
+      "not_set": "Awubekwanga"
+    },
+    "confirmation": "Ngiqinisekisa ukuthi yonke imiphumela nezithombe zilungile",
+    "confirmation_required": "Sicela uqinisekise ukuthi yonke imiphumela nezithombe zilungile.",
+    "continue_button": "Chubeka Ekukhetheni Isitolo"
+  },
+  "store_selection": {
+    "title": "Khetha Ikhemisi",
+    "step": "Khetha Indawo Yokulanda",
+    "description": "Khetha lapho ofuna ukulandela khona amakhambi akho abhaliweyo",
+    "search_placeholder": "Sesha ikhemisi noma indawo...",
+    "location_permission": "Vumela ukufinyelela kwindawo yamakhemisi aseduze",
+    "continue_button": "Qinisekisa Ukukhetha Ikhemisi"
+  },
+  "confirmation": {
+    "title": "I-Prescription Ithunyelwe",
+    "success_title": "Ukuhlola Kuqediwe!",
+    "doctor_review": "Inqubo Yokubuyekezwa Kodokotela",
+    "review_desc": "Imiphumela yakho yokuhlola manje ibuyekezwa udokotela oqeqeshiwe. Uzothola i-prescription yakho ngamaminitshi angama-30.",
+    "timeline": {
+      "submitted": "Imiphumela yokuhlola ithunyelwe",
+      "review": "Udokotela ubuyekeza imiphumela (amaminitshi ayi-15-20)",
+      "prescription": "I-prescription ithunyelwa ekhemisini (amaminitshi angama-30)",
+      "pickup": "Ilungile ukulanda isaziso"
+    },
+    "next_steps": "Yini ezakwenzeka okulandelayo?",
+    "steps": {
+      "doctor": "Udokotela oqeqeshiwe uzobuyekeza imiphumela yakho yokuhlola nomlando wakho wezokwelapha",
+      "prescription": "Uma ukwelashwa kudingeka, i-prescription izokwenziwa bese ithunyelwa ekhemisini lakho elikhethiweyo",
+      "notification": "Uzothola izaziso ze-SMS ne-imeyili uma i-prescription yakho isilungile",
+      "pickup": "Vakashela ikhemisi lakho elikhethiweyo ukuze uthathe amakhambi akho ne-ID esebenzayo"
+    },
+    "patient_id": "I-ID Yesiguli",
+    "reference": "Inombolo Yokubhekisela",
+    "pharmacy": "Ikhemisi Elikhethiweyo",
+    "estimated_time": "Isikhathi esiqikelelwe sokuqeda",
+    "new_test": "Qala Ukuhlola Okusha"
+  },
+  "errors": {
+    "incomplete_results": "Sicela ubhale imiphumela yamaphaneli wonke okuhlola ngaphambi kokuqhubeka.",
+    "image_required": "Sicela ulayishe isithombe sestrip yakho yokuhlola ngaphambi kokuqhubeka.",
+    "storage_warning": "Ayikwazi ukugcina idatha yokuhlola endaweni. Sicela uqhubeke ngokushesha ukuze uqede.",
+    "missing_fields": "Sicela ugcwalise zonke izikhala ezidingekayo.",
+    "network_error": "Iphutha lenethiwekhi. Sicela uhlole ukuxhumana kwakho bese uzama futhi."
+  },
+  "medical_info": {
+    "partner_safety": "Ulwazi Lokuphepha Kweqabane",
+    "treatment_recommendations": "Iziphakamiso Zokwelashwa"
+  }
+}

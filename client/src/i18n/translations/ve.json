@@ -1,0 +1,226 @@
+{
+  "app": {
+    "title": "NOVACHECK AI",
+    "tagline": "Dzhia. Divha. Alusa.",
+    "loading": "A khou dzhenisa..."
+  },
+  "navigation": {
+    "back": "Murahu",
+    "continue": "Kontinyu",
+    "next": "Tshidzhi",
+    "finish": "Fhedza",
+    "home": "Hayani"
+  },
+  "welcome": {
+    "title": "Ri khou ni tamba kha NOVACHECK AI",
+    "subtitle": "Vhaṅani vhaṅu vha vhutshilo vhunzhi",
+    "description": "Dzhia dzinḓo dzo fhedzhaho dza STI na zwinongo zwo fhambaho, zwo teaho na zwo rumelwaho kha tshitolo tshaṅu tsha zwithu zwa vhuphelo.",
+    "features": {
+      "comprehensive": "Dzhia STI Dzo Fhedzhaho",
+      "comprehensive_desc": "Dzhia zwithu zwi-10 zwo fhambahaho nga vhuthu ha vhukoni ha vhurandi",
+      "fast": "Zwinongo za Miniti dza 30",
+      "fast_desc": "Wana zwinongo zwaṅu na zwithu zwa vhuphelo nga ngomu ha miniti dza 30",
+      "convenient": "Rumelwa ya Tshitolo tsha Zwithu",
+      "convenient_desc": "Tamba zwithu zwaṅu kha tshitolo tshiṅwe na tshiṅwe tsha zwithu tsha vhaṱangani kha shango ḽoṱhe"
+    },
+    "start_button": "Thoma Dzhia & Ita eScript",
+    "privacy_notice": "Mafhungo aṅu a vhutshilo ndi o ṱukuwaho na o ṱeaho nga tshipikwa"
+  },
+  "personal_details": {
+    "title": "Mafhungo a Muthu",
+    "step": "Vhubva ha Muthu",
+    "basic_info": "Mafhungo a Ndima",
+    "first_name": "Dzina la u Thoma",
+    "last_name": "Sibidze",
+    "date_of_birth": "Datumu ya u Bebwa",
+    "phone_number": "Nomboro ya Lutingo",
+    "email": "Adresi ya E-mail",
+    "gender": "Mbeu",
+    "gender_options": {
+      "male": "Munna",
+      "female": "Mufumakadzi",
+      "other": "Tshiṅwe"
+    },
+    "medical_history": "Vhukoni Vhusaṅu",
+    "chronic_conditions": "Ni na tshiṅwe na tshiṅwe tsha ndo ngo dzi rongo ḓa telele dza vhutshilo vhulilo?",
+    "chronic_conditions_desc": "(Ṋambani tsiṅwe na tsiṅwe tshine ni ambaho)",
+    "conditions": {
+      "diabetes": "Vhurwere vha shugara (shugara yo nthaho malini)",
+      "hypertension": "Kharinḓa ya madi yo nthaho",
+      "heart_disease": "Thaidzo dza musimu",
+      "kidney_disease": "Thaidzo dza tshivhindi",
+      "liver_disease": "Thaidzo dza tshivhudzi",
+      "hiv": "HIV ye nthaho",
+      "cancer": "Khensara (muhuta munwe na munwe)",
+      "autoimmune": "Thaidzo dza vhubvo ha u songo"
+    },
+    "current_medications": "Ni khou dzhiiwa tshiṅwe na tshiṅwe tsha zwithu zweneizwi zwavhurandi zwino?",
+    "medications": {
+      "blood_thinners": "Zwithu zwa u fhifhisa madi",
+      "immunosuppressants": "Zwithu zwa vhubvo ha u songo",
+      "antibiotics": "Zwithu zwa antibiotics",
+      "art": "Vhulwadze vha HIV (ARV/ART)",
+      "diabetes_meds": "Zwithu zwa vhurwere ha shugara",
+      "heart_meds": "Zwithu zwa musimu",
+      "other_chronic": "Zwithu zwiṅwe zwa tshifhinga tshilapfu"
+    },
+    "allergies": "Ni na ndofhafho kha tshiṅwe na tshiṅwe tsha zwithu zweneizwi?",
+    "allergy_types": {
+      "penicillin": "Penicillin",
+      "sulfa": "Zwithu zwa Sulfa",
+      "tetracycline": "Tetracycline",
+      "fluoroquinolones": "Zwithu zwa antibiotics za Fluoroquinolone",
+      "macrolides": "Zwithu zwa antibiotics za Macrolide",
+      "other": "Zwiṅwe zwi sa tanganaho na zwithu"
+    },
+    "pregnancy_section": "Kha Vhafumakadzi Fhedzi",
+    "pregnancy": "Ni khou bebela zwino?",
+    "breastfeeding": "Ni khou fura zwino?",
+    "consent": "Ndi a tenda dzhia dza vhulwadze na vhulwadze",
+    "privacy_consent": "Ndi a tenda nga polisi ya u ṱukuwa na maitele a tshumelo"
+  },
+  "test_selection": {
+    "title": "Nanga Phanele dza Dzhia",
+    "step": "Nanga Dzhia Dzaṅu",
+    "description": "Nanga phanele dza dzhia dze ni ḓo ḓa dzitamba. Ni nga ita tshithihi kana dzo rathi.",
+    "panel1": {
+      "title": "STD Blood Panel 1",
+      "description": "Dzhia dzi-6 dzo fhedzhaho dza STI u bva kha genital swab",
+      "pathogens": ["Gonorrhea", "Gardnerella", "Trichomonas", "Candidiasis", "Chlamydia", "Mycoplasma"]
+    },
+    "panel2": {
+      "title": "STD Blood Panel 2",
+      "description": "Dzhia dza-4 dza zwithu zwo fhiriswaho nga madi",
+      "pathogens": ["HSV1 (Herpes 1)", "HSV2 (Herpes 2)", "HIV", "Syphilis"]
+    },
+    "select_all": "Nanga Dzhia Dzothe",
+    "continue_button": "Kontinyu na Dzhia Dzo Nangiweho"
+  },
+  "std_test": {
+    "title": "Zwinongo zwa STD Blood Panel 1",
+    "step": "Nyora Zwinongo zwa STD Blood Panel 1",
+    "upload_title": "Isa Tshifanyiso tsha Strip ya Dzhia",
+    "upload_desc": "Dzhia tshifanyiso tshine tsha pfufudzaho tsha strip yaṅu ya dzhia ya STD tshi bvisaho windo dzothe dza zwinongo",
+    "results_title": "Nyora Zwinongo Zwaṅu zwa Dzhia",
+    "results_desc": "Vhona windo iṅwe na iṅwe ya dzhia vbe ni nange zwinongo zwe ni zwi vonaho",
+    "pathogens": {
+      "gonorrhea": {
+        "name": "Gonorrhea",
+        "description": "Vhurwere vha bakitheriya vhuno baka u buda na vhudifhi"
+      },
+      "gardnerella": {
+        "name": "Gardnerella",
+        "description": "Bacterial vaginosis ino baka u buda ho sa dovhaho"
+      },
+      "tv": {
+        "name": "TV (Trichomonas)",
+        "description": "Tshiṅana tshine baka u kuḓa na u buda"
+      },
+      "candidiasis": {
+        "name": "Candidiasis",
+        "description": "Vhurwere vha yeast vhuno baka u kuḓa na u buda ho teteaho"
+      },
+      "ct": {
+        "name": "CT (Chlamydia)",
+        "description": "Vhurwere vha bakitheriya vhu sa dovhaho vhu na matshilo"
+      },
+      "mg": {
+        "name": "MG (Mycoplasma)",
+        "description": "Vhurwere vha bakitheriya vhuno baka matshilo a muvhili"
+      }
+    },
+    "result_options": {
+      "positive": "Ho fhishaho (Mutalo u hone)",
+      "negative": "A si ho fhishaho (A hu na Mutalo)",
+      "invalid": "A hu shumi/A hu pfesesehe"
+    },
+    "help_guide": "Ni ḓa Thuso ya u Vhala Zwinongo?",
+    "continue_button": "Kontinyu kha STD Blood Panel 2"
+  },
+  "blood_test": {
+    "title": "STD Blood Panel 2",
+    "step": "Nyora Zwinongo zwa STD Blood Panel 2",
+    "upload_title": "Isa Tshifanyiso tsha Strip ya Dzhia",
+    "upload_desc": "Dzhia tshifanyiso tshine tsha pfufudzaho tsha strip yaṅu ya dzhia ya madi",
+    "results_title": "Nyora Zwinongo zwa Dzhia",
+    "pathogens": {
+      "hsv1": {
+        "name": "HSV1 (Herpes Simplex Virus 1)",
+        "description": "Vaerasi ino baka herpes ya mulomo na ya dziṅwe ḓa u bebelana"
+      },
+      "hsv2": {
+        "name": "HSV2 (Herpes Simplex Virus 2)",
+        "description": "Vaerasi ino baka herpes ya dziṅwe ḓa u bebelana"
+      },
+      "hiv": {
+        "name": "HIV (Human Immunodeficiency Virus)",
+        "description": "Vaerasi ino amba vhubvo ha u songo"
+      },
+      "syphilis": {
+        "name": "Syphilis (Treponema Pallidum)",
+        "description": "Vhurwere vha bakitheriya vhune vha na zwitepe zwi-tshiṅwe"
+      }
+    },
+    "continue_button": "Kontinyu kha u Vhona Hafhu Zwinongo"
+  },
+  "review_results": {
+    "title": "Vhona Hafhu Zwinongo",
+    "step": "Khwaṱhisedza Mafhungo",
+    "summary_title": "Khulufhafhi ha Zwinongo zwa Dzhia",
+    "images_title": "Zwifanyiso Zwo Isiweho",
+    "panel1_image": "STD Blood Panel 1",
+    "panel2_image": "STD Blood Panel 2",
+    "results": {
+      "positive": "Ho fhishaho",
+      "negative": "A si ho fhishaho",
+      "invalid": "A hu shumi",
+      "not_set": "A huna vheiwa"
+    },
+    "confirmation": "Ndi a khwaṱhisedza uri zwinongo zwothe na zwifanyiso zwi ri vhukuma",
+    "confirmation_required": "Khwaṱhisedzani uri zwinongo zwothe na zwifanyiso zwi ri vhukuma.",
+    "continue_button": "Kontinyu kha u Nanga Tshitolo"
+  },
+  "store_selection": {
+    "title": "Nanga Tshitolo tsha Zwithu",
+    "step": "Nanga Vhundu ha u Dzhia",
+    "description": "Nanga vhune ni ḓo dzhia hone zwithu zwaṅu zwo ṅwaliwaho",
+    "search_placeholder": "Toda tshitolo tsha zwithu kana vhundu...",
+    "location_permission": "Tendelani u swikelela kha zwitolo zwa zwithu zwo tshilapfaho",
+    "continue_button": "Khwaṱhisedza u Nanga Tshitolo tsha Zwithu"
+  },
+  "confirmation": {
+    "title": "Prescription yo Rumela",
+    "success_title": "Dzhia yo Fhela!",
+    "doctor_review": "Muitele wa u Vhona ha Dokotela",
+    "review_desc": "Zwinongo zwaṅu zwa dzhia zwino zwi khou vhonwa nga dokotela wo zwineaho. Ni ḓo wana prescription yaṅu nga ngomu ha miniti dza 30.",
+    "timeline": {
+      "submitted": "Zwinongo zwa dzhia zwo rumela",
+      "review": "Dokotela u khou vhona zwinongo (miniti dza 15-20)",
+      "prescription": "Prescription yo rumela kha tshitolo tsha zwithu (miniti dza 30)",
+      "pickup": "I lugiselelwa u dzhiiwa khumbelo"
+    },
+    "next_steps": "Ndi zwiṅwani zwine zwa ḓo itea nṱha?",
+    "steps": {
+      "doctor": "Dokotela wo zwineaho o ḓo vhona zwinongo zwaṅu zwa dzhia na muvhuya waṅu wa vhulwadze",
+      "prescription": "Arali vhulwadze vhu tshi ḓivhea, prescription i ḓo itwa vhudzi i rumelwe kha tshitolo tshaṅu tsha zwithu tsho nangiweho",
+      "notification": "Ni ḓo wana khumbelo dza SMS na email arali prescription yaṅu yo lugela",
+      "pickup": "Sengelani tshitolo tshaṅu tsha zwithu tsho nangiweho u dzhia zwithu zwaṅu na ID yo shumulaho"
+    },
+    "patient_id": "ID ya Muṱhuhali",
+    "reference": "Nomboro ya Reference",
+    "pharmacy": "Tshitolo tsha Zwithu tsho Nangiweho",
+    "estimated_time": "Tshifhinga tshi linganwaho tsha u fhela",
+    "new_test": "Thoma Dzhia Iṅwe"
+  },
+  "errors": {
+    "incomplete_results": "Nyorani zwinongo zwa phanele dzothe dza dzhia sa ni tshi kontinyu.",
+    "image_required": "Isani tshifanyiso tsha strip yaṅu ya dzhia sa ni tshi kontinyu.",
+    "storage_warning": "A hu koni u vhiga data ya dzhia ngomu. Kontinyuni nga u fhambana u fhela.",
+    "missing_fields": "Luṱaasani zwitugwanya zwothe zwo ḓivheaho.",
+    "network_error": "Vhukhakhi vha netiweke. Vhonani khonanisano yaṅu vhudzi ni linge hafhu."
+  },
+  "medical_info": {
+    "partner_safety": "Mafhungo a Vhudzindele ha Muṅgani",
+    "treatment_recommendations": "Themendelo dza Vhulwadze"
+  }
+}

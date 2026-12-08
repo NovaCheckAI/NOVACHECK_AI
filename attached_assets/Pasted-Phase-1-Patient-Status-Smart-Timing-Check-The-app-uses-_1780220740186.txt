@@ -1,0 +1,104 @@
+Phase 1: Patient Status & Smart Timing Check
+The app uses simple language to determine if it is the correct time to run a multiplex test.
+Welcome Screen
+Hello. Let's process your health check. Please answer 3 quick questions before we guide you through reading your multiplex test strip.
+Step 1: Treatment History
+Have you taken or completed any medicine for an STI or discharge in the last few weeks?
+•	[ Yes, I finished it all ] \(\rightarrow \) Go to Step 2A
+•	[ No, I didn't take it / missed it ] \(\rightarrow \) Go to Step 3
+•	[ No, I haven't been treated yet ] \(\rightarrow \) Go to Step 3
+Step 2A (Conditional): Check Symptoms
+How are you feeling right now?
+•	[ I feel 100% better / no symptoms ]
+•	[ I still have discharge, itching, or pain ]
+Step 2B (Conditional): Log Date
+About what date did you take your last dose of medicine?
+•	[ Select Date Calendar ]
+🧠 Behind-the-Scenes AI Rule Engine (Timing Check)
+Before letting the patient upload the test, the app runs this check:
+•	Scenario 1 (Too Early/Risk of False Positive): If the patient has no symptoms and the treatment date was less than 28 days ago, the app blocks the upload and shows:
+🛑 Please Stop. Because you completed treatment less than 4 weeks ago and feel fine, running this test right now will show a false positive (remnants of dead bacteria can trigger a positive result). Please keep your kit and test again 3 months after your treatment date.
+•	Scenario 2 (Suspected Failure - Approved): If the patient has persistent symptoms, the app allows them to proceed to test, flag-tagging this internally as a "Suspected Treatment Failure / Test of Cure."
+•	Scenario 3 (Approved Check): If the patient has no symptoms but it has been more than 90 days, it is flagged as "Routine 3-Month Re-screening."
+________________________________________
+📸 Phase 2: Assisted Kit Scan & Image Capture
+Once cleared to test, the app guides the patient or rural health worker to capture an optimal image for the AI computer vision algorithm.
+Step 3: Camera Alignment Screen
+The app opens a custom camera overlay with a bounding box designed exactly for your multiplex kit's dimensions.
+•	On-Screen Indicators:
+o	“Place your multiplex cassette on a flat, well-lit surface.”
+o	“Avoid shadows. Line up the edges of the cassette with the green box on your screen.”
+•	AI Auto-Capture: The app waits until the frame is perfectly in focus, checks the ambient lighting (lux parameter), and automatically takes the picture to prevent shaky, unreadable inputs.
+________________________________________
+🔬 Phase 3: AI Computer Vision Processing
+The backend AI parses the control lines and test zones of the uploaded image.
+Processing Screen
+🔄 Analyzing your test cassette... Please do not close the app. (Takes 5–10 seconds)
+🧠 Behind-the-Scenes AI Reading Logic
+The system crops the image into four distinct test line regions (Gonorrhea, Trichomonas, Bacterial Vaginosis, Candida) plus the Control (C) line.
+•	Validation Rule: If the Control Line (C) is faint or missing \(\rightarrow \) Display Error: “Invalid Test: The control line did not appear. Please do not take any medicine. Use a new kit or visit your nearest clinic.”
+•	Line Intensities Evaluated: The app measures pixel contrast at each target line zone and assigns a binary value: Positive or Negative.
+________________________________________
+🏥 Phase 4: Combined Diagnostic & Prescribing Output
+The app merges the AI image analysis with the questionnaire data to provide the user with exact, NDOH-aligned next steps.
+Step 4: Medical Safety Check
+Before showing the final result, the user must answer one critical safety question:
+⚠️ Are you currently pregnant, breastfeeding, or do you have a severe allergy to Penicillin/Ceftriaxone antibiotics?
+•	[ No, none of these apply to me ]
+•	[ Yes, I am pregnant / breastfeeding ]
+•	[ Yes, I have a severe antibiotic allergy ]
+📊 Final Output Screen (Example Dynamic Scenarios)
+The app generates a clear summary based on the exact combination of positive tests.
++--------------------------------------------------------+
+
+|                  YOUR HEALTH RESULT                    |
++--------------------------------------------------------+
+
+| [✓] Control Line: Valid                                |
+| [●] Gonorrhea: POSITIVE                                |
+| [●] Trichomonas Vaginalis (TV): POSITIVE               |
+| [○] Bacterial Vaginosis (BV): Negative                 |
+| [○] Candidiasis (Thrush): Negative                     |
++--------------------------------------------------------+
+💊 Dynamic Prescription & Instruction Panel
+Based on the exact scenario above, the app generates clear instructions based on the user's profile:
+•	If the user is an Uncomplicated Female/Male:
+Your Recommended Treatment Plan:
+You have tested positive for Gonorrhea and Trichomonas. Please show this screen to your clinic nurse or pharmacist to get these exact medications:
+1.	Ceftriaxone 250 mg: One single injection at the clinic.
+2.	Azithromycin 1 g (1000 mg): Swallow tablets as a single oral dose.
+3.	Metronidazole 2 g (2000 mg): Swallow tablets as a single oral dose.
+⚠️ Important: Do not drink any alcohol for 24 hours after taking the Metronidazole tablets.
+•	If the user selected "Severe Antibiotic Allergy":
+⚠️ Allergy Alert Activated: Because you have a Penicillin allergy, you cannot take standard Gonorrhea medication. Please show this screen to the clinic clinician to receive the safe alternative regimen:
+o	Gentamicin 240 mg IM injection (Single Dose) + Azithromycin 2 g orally (Single Dose).
+•	If the user selected "Yes, I am Pregnant":
+🤰 Pregnancy Care Notice: Your medications are generally safe, but if you are using any vaginal creams or pessaries for thrush, do not use the plastic applicator. Insert them gently using your fingers only to protect your pregnancy.
+________________________________________
+🚨 Phase 5: Automatic Clinical Escalation Triggers
+The app screens for red-flag symptoms and triggers mandatory doctor oversight.
+Step 5: Symptom Triage Check
+Are you currently experiencing any of the following? (Select all that apply)
+•	Severe lower abdominal/stomach pain or fever
+•	Painful, swollen joints or unexpected skin spots
+•	None of the above
+🧠 Behind-the-Scenes AI Referral Engine
+•	Trigger 1 (Systemic Spread): If “Painful, swollen joints” is checked alongside a Positive Gonorrhea result \(\rightarrow \) Lock prescription screen and display:
+🚨 Doctor Referral Required Immediately. Your symptoms suggest the infection may be entering your joints or blood (Disseminated Gonococcal Infection). Please go immediately to a General Practitioner (GP) or regional hospital emergency room. Do not self-treat.
+•	Trigger 2 (Suspected Resistance): If the questionnaire in Phase 1 flagged this as a "Suspected Treatment Failure" (persistent symptoms despite recent compliance) AND the AI reads a Positive Gonorrhea result again \(\rightarrow \) Display Referral Notice:
+🔬 Laboratory Testing Needed. Your infection has not cleared after initial treatment. This could be antibiotic-resistant Gonorrhea. Please go to a clinic or GP immediately. Ask the clinician to take an endocervical/urethral charcoal culture swab for drug susceptibility testing.
+________________________________________
+📩 Phase 6: Contact Tracing & Partner Protection
+To stop the transmission cycle in the rural area, the app builds an automated loop for sexual partners.
+Post-Result Screen
+Protect Your Partner:
+The infections found can easily bounce back to you if your partner isn't treated at the exact same time, even if they have zero symptoms.
+[ 🔗 Generate Anonymous Treatment Link ]
+Click this button to copy a secure, private text message containing these exact dosing requirements to send to your partner so they can get treated immediately at their nearest pharmacy or clinic.
+
+
+
+
+
+
+To help your developers build this application, here is the complete technical wireframe, data model specification, and system architecture mapping the connection between the AI computer vision output and the National Department of Health (NDOH) clinical triage rules.

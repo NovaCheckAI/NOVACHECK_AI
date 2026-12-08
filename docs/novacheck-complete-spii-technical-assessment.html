@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaCheck — Complete SPII Technical Assessment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f5;color:#203044;font:15px/1.65 Arial,Helvetica,sans-serif}
+main{max-width:1000px;margin:32px auto;padding:46px 54px;background:#fff}header{border-bottom:4px solid #20516a;padding-bottom:22px}
+h1{font-size:32px;line-height:1.25;margin:10px 0 16px}h2{font-size:23px;line-height:1.35;color:#20516a;margin:36px 0 12px}h3{font-size:17px;margin:23px 0 8px}
+p{margin:10px 0}li{margin:7px 0}.label{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;font-weight:bold;color:#496779}
+.summary{background:#edf6f8;border-left:4px solid #28758b;padding:16px 20px;margin:22px 0}.note{background:#fff7e9;border-left:4px solid #ae741e;padding:14px 18px;font-size:14px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:5px 22px;font-size:14px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}
+th,td{border:1px solid #d5dfe6;padding:11px;vertical-align:top;text-align:left}th{background:#edf2f6}code{font-size:12px;overflow-wrap:anywhere}
+nav{padding:16px 20px;background:#f5f7fa;margin:24px 0}nav ol{columns:2;padding-left:22px}nav li{break-inside:avoid}a{color:#20516a;overflow-wrap:anywhere}
+.flow{padding:16px;background:#f0f4f8;border:1px solid #d5dfe6;font-weight:bold}.small,footer{font-size:12px;color:#526274}footer{border-top:1px solid #d5dfe6;margin-top:32px;padding-top:16px}
+@media(max-width:650px){main{margin:0;padding:25px 20px}h1{font-size:27px}.meta{grid-template-columns:1fr}nav ol{columns:1}}
+@media print{@page{size:A4;margin:17mm}body{background:#fff;font-size:11px}main{max-width:none;margin:0;padding:0}h1{font-size:27px}h2{font-size:19px;break-after:avoid}h3{font-size:13px;break-after:avoid}table{font-size:10px}th,td{padding:7px}.note{font-size:10px}tr,.summary{break-inside:avoid}thead{display:table-header-group}.table-wrap{overflow:visible}a{color:inherit;text-decoration:none}code{font-size:9px}footer,.small{font-size:9px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="label">NovaCheck · Consolidated plain-language document</div>
+<h1>Complete Technical Assessment for SPII Review</h1>
+<p><strong>Project:</strong> Developing and testing software that reads supported multiplex rapid-test cassettes from a photograph.</p>
+<div class="meta">
+<div><strong>Applicant:</strong> [South African company name]</div>
+<div><strong>Registration number:</strong> [To complete]</div>
+<div><strong>Technical lead:</strong> [Name and role]</div>
+<div><strong>Date:</strong> 21 October 2026</div>
+<div><strong>Funding requested:</strong> R[Amount]</div>
+<div><strong>Project duration:</strong> [Months]</div>
+</div>
+</header>
+
+<div class="summary"><strong>The main technical funding case:</strong> NovaCheck does not simply send a photograph to AI and display its answer. Its custom backend checks the AI’s observations against the structure of the cassette, compares readings, checks control and test-line evidence, and rejects specified contradictions. The proposed development would make image evidence independently verifiable on the server and measure whether these custom methods improve reliability.</div>
+<div class="note"><strong>How to read this assessment:</strong> “Implemented” means described in the existing code-based technical brief—not independently certified here. “Proposed” means future work, not a current capability. This document combines the earlier architecture, innovation, API, AWS, funding and assessor-review material in plain language. It is applicant-prepared, not an official SPII assessment or medical approval. Missing facts are shown in brackets.</div>
+
+<nav aria-label="Document contents">
+<strong>Contents</strong>
+<ol>
+<li><a href="#purpose">Purpose and problem</a></li>
+<li><a href="#architecture">How the backend works</a></li>
+<li><a href="#unique">What makes the backend distinctive</a></li>
+<li><a href="#stage">Current development stage</a></li>
+<li><a href="#apis">APIs and external services</a></li>
+<li><a href="#aws">Proposed AWS integration</a></li>
+<li><a href="#learning">Learning from images safely</a></li>
+<li><a href="#research">R&amp;D and technical uncertainty</a></li>
+<li><a href="#validation">Testing and acceptance</a></li>
+<li><a href="#security">Security and reliability</a></li>
+<li><a href="#milestones">Milestones and evidence</a></li>
+<li><a href="#budget">Budget and cash flow</a></li>
+<li><a href="#ip">IP and South African benefit</a></li>
+<li><a href="#market">Commercial case</a></li>
+<li><a href="#questions">Technical-review questions</a></li>
+<li><a href="#conclusion">Conclusion and submission checklist</a></li>
+</ol>
+</nav>
+
+<section id="purpose">
+<h2>1. Purpose and problem</h2>
+<p>NovaCheck is a mobile-first application intended to help interpret supported multiplex STI rapid tests. A <strong>cassette</strong> is the plastic test device. <strong>Multiplex</strong> means that several infections can be represented in separate windows on one device.</p>
+<p>Reading a cassette requires more than finding a colored line. Each printed infection label must be matched to the correct window, and the control and test lines must be interpreted correctly. Faint lines, glare, blur, camera differences and changing layouts can cause mistakes.</p>
+<p>The <strong>control line</strong> indicates whether a window’s test worked. A missing control must not produce a reassuring negative result. NovaCheck aims to produce structured readings, request a retake when evidence is insufficient, and keep clinical approval separate from automated interpretation.</p>
+</section>
+
+<section id="architecture">
+<h2>2. How the backend works</h2>
+<p>The <strong>backend</strong> is the software running on the server. It applies the reading rules, communicates with external services and stores records.</p>
+<div class="flow">Photograph → request checks → three AI reads → supported geometric method or standard consistency/consensus method → signed result fields → confirmed scan record → patient summary and eligible clinician review.</div>
+<ol>
+<li><strong>Capture:</strong> The browser prepares the photograph and can extract possible colored-line positions.</li>
+<li><strong>Validate:</strong> The Express/TypeScript server checks the request, image type, size and supplied evidence structure.</li>
+<li><strong>Observe:</strong> The server requests three differently instructed readings from the same OpenAI vision model.</li>
+<li><strong>Interpret:</strong> Custom code checks labels, windows, bands and result consistency. A separate geometric method is attempted for supported aligned layouts; otherwise the standard consensus method is used when possible.</li>
+<li><strong>Protect the handoff:</strong> Accepted per-disease result fields are signed so changes can be detected when a scan is confirmed.</li>
+<li><strong>Record and review:</strong> Structured information is stored in PostgreSQL. Results stay tied to the scan. Eligible positive, valid scans can enter authenticated clinician review.</li>
+</ol>
+<p>An AI reading does not itself authorize a prescription. Clinical guidance, an automated interpretation and clinician-issued approval are different things.</p>
+</section>
+
+<section id="unique">
+<h2>3. What makes the backend distinctive?</h2>
+<p><strong>The project-created contribution is the combination of cassette-specific interpretation and verification rules around the external AI model.</strong> NovaCheck has not invented OpenAI’s model, PostgreSQL or AWS.</p>
+<h3>A. It checks structured evidence, not just the final answer</h3>
+<p>The backend checks that <strong>window count = printed-label count = reported-zone count</strong>. It checks label order, recognized disease names, duplicate supported diseases, allowed line positions and whether reported control visibility agrees with the line evidence. It calculates line totals from the individual windows instead of trusting a summary.</p>
+<p><strong>Why it matters:</strong> A convincing AI answer can still omit a window or contradict its own observations. These checks reject specified inconsistencies. However, matching labels spatially to windows is still mainly model-inferred, not independently verified geometric registration.</p>
+<h3>B. Its standard consensus method is stricter than majority voting</h3>
+<p>Two readings must agree on normalized results and detailed window evidence. Other successfully normalized readings must not contradict the disease inventory. If any raw reading reports a test-position band for a disease whose accepted result would be non-positive, this method rejects the reading for retake instead of voting that possible band away.</p>
+<p><strong>Why it matters:</strong> A possible test line should not disappear merely because two other readings missed it. Whether this policy actually improves outcomes must still be measured, including the number of unnecessary retakes.</p>
+<h3>C. It has a separate line-geometry method for supported layouts</h3>
+<p>For a narrow group of aligned horizontal cassettes, the backend groups red/magenta line candidates into rows and columns. It uses typical line height to set row tolerances, requires one candidate per window in the presumed top control row, assigns lower candidates to nearby columns and rejects ambiguous or duplicate assignments.</p>
+<p><strong>Why it matters:</strong> This combines label observations with line positions rather than relying entirely on an AI-generated result.</p>
+<div class="note"><strong>Important boundaries:</strong> This method assumes a particular layout and top control row; it does not support arbitrary cassette designs. The coordinates currently come from browser processing and are not independently extracted again by the server. The standard consensus method’s possible-test-line rejection rule does not apply to this separate method. Both require their own tests.</div>
+<h3>D. It derives control-aware results for each window</h3>
+<p>The interpretation rules distinguish control-only, control-plus-test and missing-control evidence. Invalid and uncertain readings must not be converted into reassuring negatives or used to authorize treatment.</p>
+<h3>E. It protects the connection between a result and its scan</h3>
+<p>Signed result fields and scan-bound access reduce the risk of altered results or mixing records during handoff. Authorized clinicians publish approvals through the review process.</p>
+<p>This is supporting engineering, not proof of clinical correctness. A digital signature does not prove that the image is authentic or that the AI read it correctly.</p>
+<div class="summary"><strong>Technical statement for assessors:</strong> “Our custom backend turns AI observations into checked, per-window evidence. It combines structural rules, control-aware interpretation, a risk-sensitive consensus method and constrained line geometry for supported layouts. The proposed R&amp;D makes image evidence independently reproducible on the server and tests the benefit over AI-only reading.”</div>
+<p><strong>Uniqueness qualification:</strong> Specific custom engineering is implemented, but first-in-South-Africa, global uniqueness, patentability and superior accuracy are not established. Named competitor comparisons, prior-art research and measured improvement are still required. Three calls to the same model are not independent classifiers and can agree incorrectly.</p>
+</section>
+
+<section id="stage">
+<h2>4. Current development stage</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Implemented in the documented prototype</th><th>Remaining or unproven</th></tr></thead>
+<tbody>
+<tr><td>Image-analysis endpoint; three model reads; structured checks; consensus; limited geometric reading.</td><td>Server-side line extraction, independently verified label/window matching and broader proven kit support.</td></tr>
+<tr><td>Structured scan records, signed result claims, patient summaries and authenticated clinician approvals.</td><td>Full access-control, audit, security and operational acceptance, including older routes.</td></tr>
+<tr><td>Software tests and previously reported example-image checks.</td><td>Independent reference dataset, locked evaluation, comparative accuracy study and controlled pilot.</td></tr>
+<tr><td>Existing application and Neon database.</td><td>AWS integration, research dataset, expert-labeling system and training pipeline.</td></tr>
+</tbody></table></div>
+<p><strong>Stage:</strong> Functional software prototype. No formal Alpha/Beta or technology-readiness rating is assigned here. Earlier software checks were not rerun for this document and are not clinical evidence.</p>
+<p><strong>Completion:</strong> Agree the total project scope and weight each work package. Count accepted deliverables against those weights and report spending separately. Completion percentage [ ]; basis/date [ ]. Do not guess a percentage or change the scope merely to fit a scheme cutoff.</p>
+</section>
+
+<section id="apis">
+<h2>5. APIs and external services</h2>
+<p>An <strong>API</strong> is a connection that lets software exchange information with another system.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Service / interface</th><th>Current use</th><th>Important distinction</th></tr></thead>
+<tbody>
+<tr><td><strong>OpenAI Chat Completions API</strong></td><td>Server calls <code>chat.completions.create</code> using <code>gpt-4o</code>, high-detail images and JSON output.</td><td>Images leave the application for inference. No NovaCheck-trained foundation model, fine-tuning or automatic learning is implemented. Provider retention, location and terms require confirmation.</td></tr>
+<tr><td><strong>Neon PostgreSQL</strong></td><td>Structured records through the Neon serverless pool over WebSocket and Drizzle ORM.</td><td>A database connection, not a medical-reading REST API. Region and backup/security settings need verification. Drizzle is a library.</td></tr>
+<tr><td><strong>SMTP through Nodemailer</strong></td><td>Email functions in older prescription/e-script flows.</td><td>Live delivery was not verified. Transport, recipients and sensitive content require review.</td></tr>
+<tr><td><strong>Browser camera/image APIs</strong></td><td>Capture, preparation and line-candidate extraction.</td><td>Device capabilities, not a medical-recognition service. Camera framing does not certify a cassette.</td></tr>
+<tr><td><strong>QR and PDF functions</strong></td><td>Locally generated QR codes and result PDFs.</td><td>Not external QR or laboratory APIs.</td></tr>
+</tbody></table></div>
+<h3>NovaCheck’s own server endpoints</h3>
+<ul>
+<li><strong>Analyze and confirm:</strong> <code>POST /api/analyze-cassette</code> and <code>POST /api/patient-scan-sessions</code>.</li>
+<li><strong>Patient scan:</strong> Scan-specific summary and clinical-context routes.</li>
+<li><strong>Clinician:</strong> Verification, selected reading, session and analytics routes.</li>
+<li><strong>Review:</strong> <code>GET /api/doctor/patient-scan-reviews/pending</code> and <code>POST /api/doctor/patient-scan-reviews/:id/approve</code>.</li>
+<li><strong>Other application functions:</strong> Accounts, admin reports, pharmacy records and separate legacy image/prescription routes.</li>
+</ul>
+<p>SendGrid appears as an installed dependency, but active server use was not identified in the underlying review. No active AWS, external EHR/FHIR, laboratory-result, SMS or payment integration was established. Older routes must not be assumed production-ready simply because they exist.</p>
+</section>
+
+<section id="aws">
+<h2>6. How Amazon Web Services could be integrated</h2>
+<p><strong>All AWS items below are proposed, not connected.</strong> Keep the existing application and Neon database initially. AWS would support secure research data and operations; it is not the core novelty claim.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>AWS service</th><th>Proposed purpose</th><th>Controls needed</th></tr></thead>
+<tbody>
+<tr><td>S3 + KMS + IAM</td><td>Private image storage, encryption-key controls and restricted access.</td><td>Block public access, minimize identifiers, validate uploads, use short-lived signed links and test deletion. Store object references rather than image bytes in PostgreSQL.</td></tr>
+<tr><td>SQS + Lambda or worker</td><td>Background research-image checks and processing.</td><td>Handle duplicate messages safely, limit retries, isolate failed jobs and avoid event loops. Do not hold up patient care.</td></tr>
+<tr><td>Private review portal / optional SageMaker Ground Truth</td><td>Expert labeling and disagreement review.</td><td>Restricted reviewers, audit logs, data-use agreements and verified regional availability.</td></tr>
+<tr><td>Optional SageMaker</td><td>Later model experiments, training and evaluation.</td><td>Permitted, human-verified data; separate development and final test sets; release approval.</td></tr>
+<tr><td>Optional Bedrock</td><td>Evaluate another AI inference provider.</td><td>Not a drop-in GPT-4o replacement. Revalidate output format, performance, safety and processing geography.</td></tr>
+<tr><td>CloudWatch + CloudTrail</td><td>Performance monitoring and access auditing.</td><td>Remove patient data/tokens from logs; set retention and budget alerts; configure S3 object data events explicitly.</td></tr>
+<tr><td>Optional SES</td><td>Replace the existing email transport if selected.</td><td>Verified sender, delivery/bounce handling, authorized recipients and minimal health information.</td></tr>
+</tbody></table></div>
+<h3>Practical integration sequence</h3>
+<ol>
+<li>Approve data use, retention, security responsibilities and regional requirements.</li>
+<li>Create private storage and limited server permissions. Signed URLs are reusable bearer access until expiry, not automatically single-use.</li>
+<li>Add proposed dataset APIs for requesting an upload, confirming it, expert labeling and deletion. These APIs are not yet implemented.</li>
+<li>Connect background validation and a restricted expert-review workflow.</li>
+<li>Run offline evaluation before considering any training or model change.</li>
+</ol>
+<p>Assess Africa (Cape Town), <code>af-south-1</code>, service by service. South African S3 storage does not make OpenAI, Neon, hosting, email and reviewers South Africa-resident. Some model routing can cross regions. POPIA responsibilities require a complete data-flow assessment.</p>
+<p>Moving the whole application, adopting Cognito or replacing Neon with RDS would be separate decisions. RDS would require driver/migration, backup and cutover work; no such change is included here.</p>
+</section>
+
+<section id="learning">
+<h2>7. Learning from images safely</h2>
+<p><strong>Today:</strong> The active patient scan flow analyzes the image and stores confirmed structured records, not a cassette-image field. The app does not currently build a training dataset, fine-tune a model or learn automatically from uploads. This does not establish what the external provider retains; its terms must be checked.</p>
+<p>A separate older image route stores images in the database and has access-control gaps. It must not be reused as the research dataset without remediation.</p>
+<ol>
+<li><strong>Obtain separate opt-in:</strong> Record permitted research use separately from access to care.</li>
+<li><strong>Store privately:</strong> Minimize identifiers; restrict access; define retention and deletion.</li>
+<li><strong>Get expert labels:</strong> Review kit type, window labels, control/test lines, ambiguity and result. Resolve disagreements. Never treat an AI prediction as ground truth.</li>
+<li><strong>Separate the data:</strong> Keep related patient/capture images out of both development and final testing. Preserve a locked test set not used for tuning.</li>
+<li><strong>Release only after evidence:</strong> Record image-processing, prompt, model and dataset versions; approve results; stage the release with monitoring and rollback.</li>
+</ol>
+<p>Deletion must address raw objects, versions, derived files and dataset references. Deleting an image does not automatically remove its influence from an already trained model.</p>
+</section>
+
+<section id="research">
+<h2>8. R&amp;D and technical uncertainty</h2>
+<p>The proposed research and development is applied work to resolve uncertain performance—not invention of test chemistry or a foundation model.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Unresolved question</th><th>Development experiment</th></tr></thead>
+<tbody>
+<tr><td>Can the server verify actual image evidence?</td><td>Extract lines from submitted pixels and test missing, altered and conflicting browser hints.</td></tr>
+<tr><td>Can labels be matched reliably across defined kits?</td><td>Develop registration and measure label/window errors for each supported layout.</td></tr>
+<tr><td>Can faint lines and missing controls be handled reliably?</td><td>Evaluate independently reviewed images across phones, lighting, blur and line strength.</td></tr>
+<tr><td>When should the reader refuse an answer?</td><td>Measure incorrect readings versus retakes for each reading method and set acceptance rules.</td></tr>
+<tr><td>Do custom checks improve on AI alone?</td><td>Compare AI-only, geometric and combined methods on the same locked evaluation set.</td></tr>
+</tbody></table></div>
+<p><strong>Routine work to separate:</strong> General screens/forms, ordinary authentication/database setup, generic reporting, standard hosting and routine API/cloud connections. These can support the product but are not automatically R&amp;D or eligible funding costs.</p>
+</section>
+
+<section id="validation">
+<h2>9. Testing and acceptance</h2>
+<ul>
+<li><strong>Define first:</strong> Supported kits, intended users/use, reference standard, sample-size basis, data split and responsible clinical/technical reviewers.</li>
+<li><strong>Measure reading performance:</strong> Missed positives, false positives, correct negatives, missing-control detection, label/window errors and retake rate. Report results per disease, kit and capture condition, with uncertainty intervals.</li>
+<li><strong>Test difficult cases:</strong> Faint bands, missing controls, inconsistent labels, duplicate windows, unexpected layouts, altered coordinates and expired/modified signed claims.</li>
+<li><strong>Measure operation:</strong> Typical and slow-end response times, simultaneous requests, throughput, memory, database load, provider limits and failure rate.</li>
+<li><strong>Compare methods:</strong> Show which custom components help, which add cost or retakes, and where failures remain.</li>
+</ul>
+<p>Expert image labels can test reading agreement; they do not by themselves establish diagnostic accuracy against clinical ground truth. Clinical claims require an appropriate reference standard and qualified oversight.</p>
+<p>The existing <strong>0.55 score cutoff is not 55% accuracy</strong> or a calibrated probability. Illustrative “90% test coverage” or “200 ms response time” figures are not measured results or adopted targets. Agree final criteria before evaluation: [Targets and approvers].</p>
+</section>
+
+<section id="security">
+<h2>10. Security and reliability</h2>
+<p>Current controls include request validation, signed result handoff, scan-bound patient access and authenticated clinician approval. These do not establish complete security, POPIA compliance or clinical safety.</p>
+<ul>
+<li><strong>Data protection:</strong> Verify access permissions, encryption in transit/at rest, credential handling, consent/lawful basis, provider agreements, cross-border processing and retention.</li>
+<li><strong>Older routes and logs:</strong> Harden legacy image/data access and remove sensitive information from response logs before expanding retention.</li>
+<li><strong>Provider failures:</strong> Expected unreadable/uncertain reads return a retake response (HTTP 422); other analysis failures return an error (HTTP 502), not a fabricated answer. Outage resilience still needs testing.</li>
+<li><strong>Limits:</strong> The analysis route has a process-local 20-attempts/minute/IP limit. It is not shared between server copies or durable across restarts. The estimated decoded-image cap is 6 MiB within a 10 MB body limit.</li>
+<li><strong>Scale:</strong> Three concurrent model requests per scan consume quota and memory. No proven user-capacity or end-to-end speed guarantee is supplied. Explicit deadlines, retry budgets, shared rate limits and bounded concurrency are proposed.</li>
+<li><strong>Recovery:</strong> Test provider/database outages, backups, restoration, incident response and rollback. Do not silently substitute another model or an old patient result.</li>
+</ul>
+</section>
+
+<section id="milestones">
+<h2>11. Milestones and evidence</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Milestone</th><th>Deliverable and acceptance evidence</th><th>Inputs to complete</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Baseline and specification</strong></td><td>Supported-kit specification; architecture/data-flow diagrams; data permissions; label protocol; reference dataset manifest; repeatable baseline report.</td><td>Owner [ ]; duration [ ]; cost R[ ]; signed acceptance criteria [ ].</td></tr>
+<tr><td><strong>2. Core reader development</strong></td><td>Server evidence extraction; tested registration; branch-specific checks; AI-only/geometric/hybrid comparison; control/faint-band and load reports.</td><td>Owner [ ]; duration [ ]; cost R[ ]; performance thresholds [ ].</td></tr>
+<tr><td><strong>3. Controlled pilot and pre-production readiness</strong></td><td>Approved South African pilot; results and known limitations; access/security/outage checks; restore/rollback evidence; release and operating instructions.</td><td>Owner [ ]; duration [ ]; cost R[ ]; clinical/technical sign-off [ ].</td></tr>
+</tbody></table></div>
+<p>For every deliverable keep its owner, version/date, evidence location, reproduction steps, acceptance criterion and decision. A demonstration or code-activity count is not independent proof that a milestone is complete.</p>
+</section>
+
+<section id="budget">
+<h2>12. Budget and cash flow</h2>
+<p>Estimate costs per work package. For each person record role, qualifications/CV, output, hours, rate, estimation basis and milestone. <strong>Personnel cost = hours × supported eligible rate.</strong> Reconcile totals and avoid double-counting.</p>
+<ul>
+<li>Provide timesheets linked to outputs, quotations, invoices and payment evidence as applicable.</li>
+<li>Identify management/shareholder time, uncertainty allowances, taxes and ordinary operating costs separately for eligibility review.</li>
+<li>For subcontractors attach supplier selection/rate basis, related-party declaration, scope, acceptance terms and IP assignment.</li>
+<li>Plan funds needed before any reimbursement. Confirm current scheme reimbursement mechanics, contribution rates, caps and eligible costs; no percentages are assumed here.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>Funding input</th><th>Applicant entry</th></tr></thead>
+<tbody>
+<tr><td>Total project cost / SPII request / applicant contribution</td><td>R[ ] / R[ ] / R[ ]</td></tr>
+<tr><td>Milestone costs and spend dates</td><td>[Detailed schedule]</td></tr>
+<tr><td>Available cash, funding source and reimbursement assumptions</td><td>[Evidence and cash-flow schedule]</td></tr>
+<tr><td>Start date, duration and work already completed</td><td>[Dates, accepted work and documented completion calculation]</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="ip">
+<h2>13. IP and South African benefit</h2>
+<p><strong>Potential project-created intellectual property:</strong> Cassette-specific interpretation and validation code, subsequent server extraction/registration methods, uncertainty policies, evaluation protocols and assignable dataset/annotation assets.</p>
+<p>Provide the South African entity details and founder, employee and contractor agreements establishing ownership. Review third-party library licences and provider terms. Rights to use patient images and expert labels are separate from code ownership. Do not claim ownership of OpenAI’s models or AWS technology.</p>
+<p><strong>Applicant evidence:</strong> Legal entity/registration [ ]; assignments [ ]; development and operations locations [ ]; local technical/clinical partners [ ]; jobs and skills-transfer plan [ ]; verified ownership/B-BBEE information where relevant [ ]. Confirm current SPII local-development and IP requirements.</p>
+</section>
+
+<section id="market">
+<h2>14. Commercial case</h2>
+<p>The proposed value is more consistent cassette reading and a structured clinical handoff. The code does not prove buyer demand or market size.</p>
+<ul>
+<li><strong>Potential customers, not confirmed buyers:</strong> Clinics, diagnostic services, pharmacies and community screening programmes.</li>
+<li><strong>Alternatives to investigate:</strong> Manual reading, kit-specific readers and other digital point-of-care workflows. Supply named products and documented capabilities.</li>
+<li><strong>Potential advantage to measure:</strong> Reading accuracy, kit coverage, time, retakes, cost and workflow fit—not an unsupported “first” claim.</li>
+<li><strong>Applicant to complete:</strong> Primary buyer/user [ ]; pilot letters [ ]; pricing and revenue model [ ]; sales channel [ ]; three-year adoption/revenue assumptions [ ]; regulatory and rollout requirements [ ].</li>
+</ul>
+</section>
+
+<section id="questions">
+<h2>15. Technical-review questions and short answers</h2>
+<h3>1. Is this core technology or just connecting existing tools?</h3>
+<p>The AI model is external. The custom contribution is cassette-specific evidence normalization, result rules, risk-sensitive consensus and limited geometric reconstruction. Comparative tests must show whether these components add meaningful value.</p>
+<h3>2. Could a developer build this in two or three weeks?</h3>
+<p>A basic upload-and-AI demo can be quick. The proposed challenge is proving reliable label mapping, faint/control-line handling and retake rules across supported conditions. That needs verified data and experiments, not just more screens.</p>
+<h3>3. What stage is the project at?</h3>
+<p>A functional software prototype with limited documented engineering checks. Formal readiness, completion percentage and clinical performance remain to be established. AWS and the learning pipeline are proposals.</p>
+<h3>4. Where is the R&amp;D rather than routine development?</h3>
+<p>In resolving uncertain reading performance through server-side evidence extraction, verified registration, controlled comparisons and acceptance-policy testing. General hosting, forms and account plumbing are separate supporting work.</p>
+<h3>5. How do you handle edge cases and trust boundaries?</h3>
+<p>Treat browser input as untrusted, check model observations and signed handoff fields, and keep clinician approval authorized. Test missing controls, faint bands, conflicting labels and altered coordinates for each reading method separately.</p>
+<h3>6. How fast is it, and how many users can it support?</h3>
+<p>No audited capacity result is supplied. Three model calls run concurrently; provider time and limits matter. Benchmark typical and slow-end times, concurrency and resource usage before making capacity claims.</p>
+<h3>7. What happens if OpenAI, the database or email fails?</h3>
+<p>Reading failures must not become fabricated results. Add explicit timeout/retry rules, tested outage behavior and monitored dependencies. A replacement model needs validation; it must not be switched silently.</p>
+<h3>8. Is the app secure and POPIA-compliant?</h3>
+<p>Some controls exist, but full compliance is not established. Supply a data map, access tests, encryption/provider evidence, retention/deletion procedures, redacted logs and recovery records. Fix older access gaps.</p>
+<h3>9. How can an assessor verify progress?</h3>
+<p>Use the three milestones above with versioned source/builds, datasets, test commands, dated reports and signed acceptance decisions. Do not rely on arbitrary code-completion or test-coverage percentages.</p>
+<h3>10. How are developer and subcontractor costs justified?</h3>
+<p>Link named people and supported hours/rates to defined work outputs. Attach CVs, estimation rationale, timesheets, quotations and contracts. Declare related parties and confirm eligible cost rules.</p>
+<h3>11. Who owns the technology?</h3>
+<p>The applicant must identify and prove ownership of project-created assets through assignments. Third-party models, libraries and cloud services remain subject to their owners’ terms. Data-use rights require separate evidence.</p>
+</section>
+
+<section id="conclusion">
+<h2>16. Conclusion and submission checklist</h2>
+<div class="summary"><strong>Overall technical assessment:</strong> NovaCheck has a specific custom backend and a credible applied-development hypothesis. The strongest funding case is to make cassette-image evidence independently verifiable and demonstrate the value of its interpretation and uncertainty rules. Global uniqueness, superior accuracy, clinical readiness and SPII eligibility remain to be substantiated.</div>
+<h3>Suggested opening statement</h3>
+<p>“NovaCheck combines AI observations with our own cassette-reading checks. We check labels, windows, control lines and test-line evidence instead of accepting a single AI answer. The proposed development makes these checks independently verifiable on the server, improves supported-layout reading and measures performance against expert-reviewed data and simpler alternatives. We are seeking support for that technical development and validation—not merely for building an app.”</p>
+<h3>Complete before submission</h3>
+<ul>
+<li>Applicant/company, IP assignments, team CVs and local-development evidence.</li>
+<li>Named competitor/prior-art comparison and a clearly bounded novelty claim.</li>
+<li>Supported-kit scope, clinical oversight, data permissions and evaluation protocol.</li>
+<li>Measurable milestone criteria, owners, timeline, evidence register and cost schedule.</li>
+<li>Applicant cash contribution, cash-flow plan and confirmed current scheme conditions.</li>
+<li>Security/data-risk disposition, pilot evidence or plan, market evidence and commercialization assumptions.</li>
+</ul>
+<p><strong>Technical representative:</strong> [Name / date]<br><strong>Clinical evaluation lead:</strong> [Name / credentials / date]<br><strong>Independent reviewer, if appointed:</strong> [Name / scope / date]</p>
+</section>
+
+<footer>
+<p><strong>Evidence basis:</strong> This document consolidates the earlier NovaCheck architecture meeting brief, detailed and simplified assessments, and applicant-supplied SPII review notes. No fresh code audit, benchmark, clinical study or independent review was performed for this consolidation. Source modules identified in the earlier review include <code>server/cassette-vision.ts</code>, <code>client/src/lib/scan-image.ts</code>, <code>server/routes.ts</code> and scan-evidence/storage/database modules. Attach versioned evidence for assessor reproduction.</p>
+<p><strong>Official programme references:</strong> <a href="https://www.thedtic.gov.za/financial-and-non-financial-support/incentives/support-programme-for-industrial-innovation-spii/">The dtic SPII programme overview</a> · <a href="https://www.thedtic.gov.za/wp-content/uploads/SPII_Guidelines_Matching_Scheme.pdf">linked Matching Scheme Guidelines</a>. Confirm current conditions; the linked detailed guide was previously noted to carry 2015 file metadata.</p>
+<p><strong>AWS references:</strong> <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html">S3 signed uploads</a> · <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html">S3 events</a> · <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/sms-workforce-private.html">private labeling workforce</a> · <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html">Bedrock regional compatibility</a>.</p>
+<p>Applicant-prepared draft · 21 October 2026 · Not an official government form, independent certification, legal opinion or approval to deploy a medical product. Earlier documents are retained separately.</p>
+</footer>
+</main>
+</body>
+</html>

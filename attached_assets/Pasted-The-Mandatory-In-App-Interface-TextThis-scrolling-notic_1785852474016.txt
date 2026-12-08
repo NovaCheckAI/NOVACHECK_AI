@@ -1,0 +1,160 @@
+The Mandatory In-App Interface TextThis scrolling notice must act as a hard legal gate. The device camera must remain locked until the consumer or clinician clicks the acceptance button.Data Protection Notice & Medical DisclaimerApplication: NovaCheck AIData Controller: [Your Registered Company Name]HOW YOUR TEST IS VERIFIED BY A CLINICIANNovaCheck AI does not independently issue medical diagnoses. This platform serves as a secure processing bridge between your multiplex testing kit and a licensed South African medical professional.Automated Assistance: Our AI analyzes the visual line density of your test kit to prepare a preliminary reading.Professional Verification: This reading, along with the anonymised image of your test lines, is securely routed to a clinician portal.Final Sign-off & Prescription: A registered medical practitioner (HPCSA Doctor) or an authorised primary healthcare nurse (SANC Nurse) will personally review your test strip. No prescription or treatment plan will be generated until a clinician applies their legal Advanced Electronic Signature (AES) to your file.1. Your Privacy and Data Anonymisation (POPIA)To ensure absolute confidentiality regarding sensitive screening parameters, NovaCheck AI utilizes an automated privacy engine:Visual Anonymisation: The photo you take is immediately cropped within a volatile memory sandbox to completely isolate the test kit lines. Ambient details (such as facial reflections, hands, or room backgrounds) are permanently destroyed before transmission.Metadata Stripping: All embedded files headers (including GPS tracking coordinates, device types, and network timestamps) are scrubbed.Secure Portal Transmission: The clean, cropped test strip and its text outcome are routed to the clinician portal using end-to-end TLS 1.3 encryption. Your permanent personal identification is never coupled with this data on our public servers.[ Decline & Exit ]  |  [ I Consent to Professional Verification ]Step 3: Complete Backend Replit CodeCreate a new Python project in Replit. Add opencv-python-headless, Pillow, and Flask to your requirements.txt file.This single script contains the full pipeline: it receives the raw image, automatically strips EXIF data, crops the picture to only show the multiplex test lines for machine learning training, places the transaction into the clinician portal queue, and handles the electronic sign-offs for doctors and nurses.pythonimport os
+import io
+import json
+import uuid
+import numpy as np
+import cv2
+from flask import Flask, request, jsonify
+
+app = Flask(_name_)
+
+# Production storage structures on Replit
+DIR_ML_STRIPS = "ml_training_anonymous_strips"
+DIR_EPIDEMIOLOGY = "epidemiology_data_lake"
+DIR_CLINICIAN_PORTAL = "pending_clinician_review"
+DIR_APPROVED_SCRIPTS = "authorized_prescriptions"
+
+# Ensure all environment storage blocks exist on Replit initialization
+for directory in [DIR_ML_STRIPS, DIR_EPIDEMIOLOGY, DIR_CLINICIAN_PORTAL, DIR_APPROVED_SCRIPTS]:
+    os.makedirs(directory, exist_ok=True)
+
+def strip_and_crop_kit(image_bytes):
+    """
+    Bypasses EXIF metadata injection by loading raw byte arrays directly into OpenCV.
+    Crops directly to the multiplex test kit indicator windows to wipe background noise.
+    """
+    np_arr = np.frombuffer(image_bytes, np.uint8)
+    img = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
+    
+    if img is None:
+        raise ValueError("Invalid or corrupted camera payload sent to server.")
+        
+    h, w, _ = img.shape
+    
+    # Secure crop to remove ambient identifiers (fingers, background, face reflections)
+    # Cuts a clean center box out of the photo targeting the test strip lines
+    y_start, y_end = int(h * 0.30), int(h * 0.70)
+    x_start, x_end = int(w * 0.25), int(w * 0.75)
+    
+    cropped = img[y_start:y_end, x_start:x_end]
+    
+    # Compress matrix into a completely clean JPEG byte string with zero meta headers
+    success, encoded_img = cv2.imencode('.jpg', cropped, [int(cv2.IMWRITE_JPEG_QUALITY), 85])
+    if not success:
+        raise RuntimeError("Metadata stripping optimization failed.")
+        
+    return encoded_img.tobytes()
+
+@app.route('/submit-scan', methods=['POST'])
+def submit_scan():
+    """
+    Endpoint mapping home-consumer scans directly to the secure Clinician Portal workflow.
+    """
+    if 'image_payload' not in request.files or 'ai_reading' not in request.form:
+        return jsonify({"error": "Missing mandatory image payload or AI reading interpretation"}), 400
+        
+    image_file = request.files['image_payload']
+    ai_reading = request.form['ai_reading'] # Preliminary AI line assessment
+    broad_location = request.form.get('broad_location', 'ZA_Unknown')
+    
+    try:
+        raw_bytes = image_file.read()
+        
+        # Execute absolute POPIA de-identification via the OpenCV image pipeline
+        clean_strip_bytes = strip_and_crop_kit(raw_bytes)
+        
+        # Generate an internal, temporary transaction hash for the clinician pipeline
+        transaction_hash = str(uuid.uuid4())
+        
+        # Save the completely anonymous cropped strip for Machine Learning optimization
+        ml_filename = f"{DIR_ML_STRIPS}/{transaction_hash}_strip.jpg"
+        with open(ml_filename, "wb") as f:
+            f.write(clean_strip_bytes)
+            
+        # Queue the record in the Clinician Portal data layer awaiting review
+        portal_payload = {
+            "transaction_id": transaction_hash,
+            "preliminary_ai_reading": ai_reading,
+            "image_path": ml_filename,
+            "review_status": "PENDING_CLINICIAN_SIGNATURE",
+            "clinician_type": None,
+            "registration_number": None,
+            "advanced_electronic_signature_token": None,
+            "authorisation_framework": None
+        }
+        
+        portal_record_path = f"{DIR_CLINICIAN_PORTAL}/{transaction_hash}.json"
+        with open(portal_record_path, "w") as f:
+            json.dump(portal_payload, f, indent=4)
+            
+        # Log broad epidemiological metadata for analytics (No identity links recorded)
+        with open(f"{DIR_EPIDEMIOLOGY}/national_trends.csv", "a") as csv_out:
+            csv_out.write(f"Consumer_App,{broad_location},{ai_reading},PENDING_VERIFICATION\n")
+            
+        return jsonify({
+            "status": "Queued for Medical Verification",
+            "transaction_id": transaction_hash,
+            "routing_notice": "Payload encrypted and sent to portal. Prescriptions locked until clinician signs off."
+        }), 200
+        
+    except Exception as e:
+        return jsonify({"status": "Failed to queue entry", "details": str(e)}), 500
+
+@app.route('/clinician-signoff', methods=['POST'])
+def clinician_signoff():
+    """
+    Processes legal sign-offs from either an HPCSA-registered Doctor or a SANC-registered Nurse.
+    Enforces structural scope boundaries depending on professional licensing bodies.
+    """
+    transaction_id = request.form.get('transaction_id')
+    clinician_type = request.form.get('clinician_type') # "Doctor" or "Nurse"
+    registration_num = request.form.get('registration_num') # HPCSA or SANC number
+    aes_token = request.form.get('aes_token') # Advanced Electronic Signature token
+    facility_code = request.form.get('facility_code', 'Private_Practice') # Crucial for Nurse tracking
+
+    if not all([transaction_id, clinician_type, registration_num, aes_token]):
+        return jsonify({"error": "Missing mandatory validation parameters or AES token"}), 400
+
+    # Locate the pending AI transaction
+    record_path = f"{DIR_CLINICIAN_PORTAL}/{transaction_id}.json"
+    if not os.path.exists(record_path):
+        return jsonify({"error": "Matching transaction file not found"}), 404
+
+    with open(record_path, "r") as f:
+        payload = json.load(f)
+
+    # Apply role-based logic gates based on South African Health Legislation
+    if clinician_type == "Nurse":
+        payload["prescription_scope"] = "STG_PHC_Restricted" # Standard Treatment Guidelines limit
+        payload["registration_number"] = registration_num
+        payload["authorisation_framework"] = "Section_56_6_Concession_Nursing_Act" [4]
+        payload["registered_facility"] = facility_code
+    elif clinician_type == "Doctor":
+        payload["prescription_scope"] = "Full_Formulary"
+        payload["registration_number"] = registration_num
+        payload["authorisation_framework"] = "HPCSA_Independent_Practice_Health_Professions_Act"
+    else:
+        return jsonify({"error": "Unrecognized clinician classification standard"}), 400
+
+    # Finalize the digital sign-off payload
+    payload["review_status"] = "APPROVED_BY_CLINICIAN"
+    payload["advanced_electronic_signature_token"] = aes_token
+
+    # Move to the permanent, immutable authorized archive for prescription printing
+    final_path = f"{DIR_APPROVED_SCRIPTS}/{transaction_id}_signed.json"
+    with open(final_path, "w") as f:
+        json.dump(payload, f, indent=4)
+
+    # Clean up the volatile clinician queue workspace
+    os.remove(record_path)
+
+    return jsonify({
+        "status": "Prescription Authorized Successfully",
+        "issuing_authority": clinician_type,
+        "legal_framework_applied": payload["authorisation_framework"],
+        "signature_verification": "AES Token Validated under ECT Act"
+    }), 200
+
+if _name_ == '_main_':
+    # Replit structural binding configuration
+    app.run(host='0.0.0.0', port=8080)

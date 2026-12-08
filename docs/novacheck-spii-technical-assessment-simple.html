@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaCheck — Simplified SPII Technical Assessment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f5;color:#203044;font:16px/1.65 Arial,Helvetica,sans-serif}main{max-width:900px;margin:32px auto;padding:44px 50px;background:white}header{border-bottom:4px solid #20516a;padding-bottom:20px}h1{font-size:30px;line-height:1.25;margin:8px 0 14px}h2{font-size:21px;color:#20516a;margin-top:30px}p{margin:10px 0}li{margin:7px 0}.label{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:#486779;font-weight:bold}.summary{background:#edf6f8;border-left:4px solid #28758b;padding:16px 20px;margin:22px 0}.note{background:#fff7e9;padding:14px 18px;font-size:14px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}th,td{border:1px solid #d5dfe6;padding:11px;vertical-align:top;text-align:left}th{background:#edf2f6}footer{border-top:1px solid #d5dfe6;margin-top:30px;padding-top:16px;font-size:12px;color:#526274}a{color:#20516a;overflow-wrap:anywhere}
+@media(max-width:600px){main{margin:0;padding:25px 20px}h1{font-size:26px}}
+@media print{@page{size:A4;margin:17mm}body{background:white;font-size:11px}main{margin:0;padding:0;max-width:none}h1{font-size:25px}h2{font-size:17px;break-after:avoid}table{font-size:10px}.note{font-size:10px}tr,.summary{break-inside:avoid}thead{display:table-header-group}.table-wrap{overflow:visible}a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="label">NovaCheck · Plain-language version</div>
+<h1>Technical Assessment for SPII</h1>
+<p><strong>Project:</strong> Software that helps read rapid tests with several test windows from one photograph.</p>
+<p><strong>Applicant:</strong> [Company name] &nbsp;·&nbsp; <strong>Date:</strong> 21 October 2026<br><strong>Funding requested:</strong> R[Amount] &nbsp;·&nbsp; <strong>Project duration:</strong> [Months]</p>
+</header>
+
+<div class="summary"><strong>The main technical idea:</strong> NovaCheck does not simply ask AI for a result and display the answer. Its backend—the software running on the server—checks whether the AI’s observations fit the structure and rules of the test. The proposed funding would help make these checks more reliable and prove how well they work.</div>
+
+<section>
+<h2>1. What problem does the app address?</h2>
+<p>A rapid-test cassette is the plastic device containing the test strips. Some cassettes have several windows for different infections. Faint lines, poor lighting and different layouts can make the result difficult to read.</p>
+<p>NovaCheck aims to match each printed infection label to the correct window, check the control and test lines, and ask for another photograph when the evidence is not clear enough. A control line indicates whether that window’s test worked; a missing control must not be treated as a negative result.</p>
+</section>
+
+<section>
+<h2>2. What is technically different?</h2>
+<p>The custom work is in how NovaCheck checks and interprets the image—not in inventing AI or cloud storage.</p>
+<ul>
+<li><strong>Checks each window separately:</strong> It checks that the number of labels, windows and reported readings agree, and looks for contradictions.</li>
+<li><strong>Compares three AI readings:</strong> In its standard reading method, two readings must agree on the result and line evidence. If any reading reports a possible test line that the agreed non-positive result would ignore, it asks for a retake instead.</li>
+<li><strong>Checks line positions for certain layouts:</strong> A separate method groups colored line candidates into rows and columns to help reconstruct results for supported, aligned cassettes.</li>
+<li><strong>Separates results from clinical approval:</strong> Structured results can enter an authorized clinician-review process. An AI reading alone does not authorize a prescription.</li>
+</ul>
+<p><strong>Important limits:</strong> The three readings use the same AI model, so they can agree and still be wrong. The separate line-position method has different checks and only supports a narrow layout. Its line coordinates currently come from the browser; the server does not independently extract them from the photograph.</p>
+<p><strong>Novelty assessment:</strong> These are specific custom software features. NovaCheck still needs comparisons with existing readers and measured results before claiming it is unique or better.</p>
+</section>
+
+<section>
+<h2>3. What works now, and what still needs development?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Implemented in the documented prototype</th><th>Still to be developed or proven</th></tr></thead>
+<tbody>
+<tr><td>Photograph analysis, AI reading checks and limited line-position analysis.</td><td>Independent server-side line extraction and reliable support for defined cassette layouts.</td></tr>
+<tr><td>Stored scan records and an authenticated clinician-approval process.</td><td>Full security testing, older-route hardening and operational checks.</td></tr>
+<tr><td>A working software prototype.</td><td>Independent accuracy testing, comparison with alternatives and a controlled pilot.</td></tr>
+</tbody></table></div>
+<p>No verified clinical accuracy, user-capacity figure or project-completion percentage is claimed in this assessment.</p>
+</section>
+
+<section>
+<h2>4. Which APIs and services does it use?</h2>
+<p>An <strong>API</strong> is a connection that lets software exchange information with another system.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Technology</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><strong>OpenAI API — GPT-4o</strong></td><td>Examines the photograph and returns observations about labels and lines. NovaCheck then checks those observations. The image is sent to this external service.</td></tr>
+<tr><td><strong>Neon PostgreSQL database</strong></td><td>Stores structured patient, scan and review records. This is a database connection, not a medical-reading API.</td></tr>
+<tr><td><strong>SMTP email through Nodemailer</strong></td><td>Email functions exist in older prescription workflows. Successful live delivery has not been verified for this assessment.</td></tr>
+<tr><td><strong>NovaCheck’s own APIs</strong></td><td>Connect the app screens to image analysis, scan records and clinician review.</td></tr>
+</tbody></table></div>
+<p>The app has not been shown to have an active AWS connection or an external hospital/laboratory-record integration. Using these services is not itself the innovation.</p>
+</section>
+
+<section>
+<h2>5. How could Amazon Web Services help?</h2>
+<p><strong>This is a future option, not an existing integration.</strong> The current app and database could remain in place.</p>
+<ul>
+<li><strong>Amazon S3:</strong> Privately store photographs approved for research, with suitable permission, access and deletion rules.</li>
+<li><strong>SQS and Lambda:</strong> Process research images in the background without holding up the patient’s scan.</li>
+<li><strong>SageMaker:</strong> Support expert labeling and later model experiments once suitable data and permissions exist.</li>
+<li><strong>CloudWatch:</strong> Monitor errors and service performance without exposing patient information in logs.</li>
+<li><strong>Optional Bedrock:</strong> Test another AI service, but only after checking its accuracy, safety and data-processing arrangements.</li>
+</ul>
+<p>South African hosting options must be checked service by service. Storing images in South Africa does not mean all AI processing and other services stay in South Africa, or automatically establish POPIA compliance.</p>
+</section>
+
+<section>
+<h2>6. What would the proposed funding develop?</h2>
+<ol>
+<li><strong>Verify the image evidence:</strong> Make the server find and check line positions itself instead of relying on browser coordinates.</li>
+<li><strong>Improve supported-layout reading:</strong> Test correct label-to-window matching, faint lines and missing controls across agreed kits, phones and lighting conditions.</li>
+<li><strong>Test when to accept or reject a reading:</strong> Measure both incorrect readings and unnecessary retakes.</li>
+<li><strong>Prove the value of the custom checks:</strong> Compare AI-only reading with NovaCheck’s combined methods on the same independently reviewed images.</li>
+</ol>
+<p>This is the proposed research and development work: resolving uncertainty through experiments. Ordinary screen changes, account setup and cloud installation should be costed separately.</p>
+</section>
+
+<section>
+<h2>7. How would progress be assessed?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Stage</th><th>Evidence to deliver</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Define and measure</strong></td><td>Agree supported kits, data permissions, expert labeling rules and success targets. Record how the current prototype performs.</td></tr>
+<tr><td><strong>2. Develop and compare</strong></td><td>Build the improved reader. Use images kept separate from development to measure errors, control-line checks, retakes and reading time.</td></tr>
+<tr><td><strong>3. Controlled pilot</strong></td><td>Test in an approved setting. Deliver results, security and failure checks, remaining limitations and a release recommendation.</td></tr>
+</tbody></table></div>
+<p>Targets must be agreed before final testing. A working demonstration or passing code tests does not prove medical accuracy. Clinical claims require an appropriate reference standard and qualified oversight.</p>
+</section>
+
+<section>
+<h2>8. What must the applicant still provide?</h2>
+<ul>
+<li><strong>Costs:</strong> Work packages, responsible people, qualifications, estimated hours, supported rates and milestone budgets.</li>
+<li><strong>Ownership:</strong> The South African company details and agreements showing who owns the project-created code and other assets. OpenAI’s models and AWS technology remain third-party property.</li>
+<li><strong>Data and safety:</strong> Data-use rights, privacy arrangements, access controls, deletion rules and clinical oversight. Older image/data routes need hardening before reuse.</li>
+<li><strong>Business evidence:</strong> Named alternatives, intended customers, pilot partners, local development benefits and the applicant’s funding contribution.</li>
+</ul>
+<p>Current SPII eligibility, cost rules and funding conditions must be confirmed. This document does not establish eligibility.</p>
+</section>
+
+<section>
+<h2>9. Overall assessment</h2>
+<div class="summary"><strong>NovaCheck has a clear technical development case:</strong> it combines AI observations with custom checks for rapid-test windows and line evidence. The funding case is to make that process independently verifiable and demonstrate reliable performance—not simply to connect AI to an app.</div>
+<p>The prototype supports further assessment, but claims of uniqueness, improved accuracy, clinical readiness and funding eligibility still need evidence.</p>
+</section>
+
+<div class="note"><strong>Document status:</strong> Applicant-prepared, plain-language assessment based on the existing technical brief. No new code audit, accuracy study or independent assessment was performed for this version. It is not an official SPII decision or medical approval.</div>
+<footer>
+<p><strong>References:</strong> NovaCheck’s detailed technical assessment and architecture brief; applicant-supplied review notes; <a href="https://www.thedtic.gov.za/financial-and-non-financial-support/incentives/support-programme-for-industrial-innovation-spii/">the dtic SPII programme information</a>.</p>
+<p>The detailed assessment is retained separately. Bracketed fields require applicant input.</p>
+</footer>
+</main>
+</body>
+</html>
